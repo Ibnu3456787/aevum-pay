@@ -35,6 +35,15 @@ on-chain in [ONCHAIN-EVIDENCE.md](ONCHAIN-EVIDENCE.md) §D (pay txs
 manifest: [`web/demo-shots/`](web/demo-shots/) · narration:
 [`web/demo-narration.txt`](web/demo-narration.txt).
 
+## Live demo
+
+[https://aevum-jmjprdj90-james-projects-319fda44.vercel.app](https://aevum-jmjprdj90-james-projects-319fda44.vercel.app)
+— the full app on Vercel, connected to the deployed AevumPay contract on
+the Aevum testnet. Try every flow in the browser, no local setup needed:
+create an invoice, pay it (standard or gasless), register an agent, check
+the dashboard and receipts. Testnet only — get tQDAY + tUSD8 from the QDay
+Discord faucet first.
+
 ## Live on testnet — what was actually proven
 
 | Flow | Result | Gas |
@@ -100,7 +109,7 @@ builds (builds stay open until 11 Dec, so this table can move).
 |  | Aevum Pay | Brake | Lamplight Escrow | AutoTasker Hub | x402-aevum | SurePay |
 | --- | --- | --- | --- | --- | --- | --- |
 | Focus | invoices + agents | payroll stop-payment | escrow | x402 data sales | HTTP-402 gate | payee-verified invoices |
-| Live public demo | deploying (Vercel) | ✅ app.brake.edycu.dev | — (video only) | ✅ Vercel + tunnel | — | not found |
+| Live public demo | ✅ https://aevum-jmjprdj90-james-projects-319fda44.vercel.app | ✅ app.brake.edycu.dev | — (video only) | ✅ Vercel + tunnel | — | not found |
 | Contract deployed | ✅ + verified | ✅ | ✅ | ✅ (2 contracts) | — (blocked on gas) | ✅ (2 contracts, 30 Nov) |
 | Invoices + receipts | ✅ | — | — | — | — | ✅ (claimed) |
 | Agent payments with spend limit + revoke | ✅ | veto-only (cancel) | escrow release | per-request x402 | — | unknown |
