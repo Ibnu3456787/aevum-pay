@@ -92,6 +92,47 @@ flow, not one step of it.
 | Live activity feed from contract events | ✅ | — | — |
 | No escrow (funds never held) | ✅ | — (holds funds) | ✅ |
 
+### How it compares to the other Challenge builds
+
+Checked 30 Nov 2026 against the public pages/repos of the other submitted
+builds (builds stay open until 11 Dec, so this table can move).
+
+|  | Aevum Pay | Brake | Lamplight Escrow | AutoTasker Hub | x402-aevum | SurePay |
+| --- | --- | --- | --- | --- | --- | --- |
+| Focus | invoices + agents | payroll stop-payment | escrow | x402 data sales | HTTP-402 gate | payee-verified invoices |
+| Live public demo | deploying (Vercel) | ✅ app.brake.edycu.dev | — (video only) | ✅ Vercel + tunnel | — | not found |
+| Contract deployed | ✅ + verified | ✅ | ✅ | ✅ (2 contracts) | — (blocked on gas) | ✅ (2 contracts, 30 Nov) |
+| Invoices + receipts | ✅ | — | — | — | — | ✅ (claimed) |
+| Agent payments with spend limit + revoke | ✅ | veto-only (cancel) | escrow release | per-request x402 | — | unknown |
+| Gasless EIP-3009 | ✅ human + agent | — | — | ✅ (x402 settle) | ✅ (not live) | unknown |
+| Demo video | ✅ 2:03, real testnet UI | ✅ 3:00 YouTube | ✅ | unknown | unknown | not found |
+| On-chain evidence doc | ✅ §A–E | ✅ tx hashes in writeup | ✅ E2E claimed | ✅ ONCHAIN-EVIDENCE | — | not found |
+
+Brake's idea is genuinely different and good — the agent gets the *cancel*,
+not a key that can pay (EIP-3009 `cancelAuthorization`), with a measured
+injection suite. Aevum Pay answers the same safety question differently:
+the agent never holds the payer's key either — see below.
+
+### Safety: least privilege by design
+
+- **The agent never holds the payer's key.** Agents are registered on-chain
+  with a spend limit + expiry, pay only through `payAsAgent` /
+  `payAsAgentWithAuthorization`, and the owner can revoke instantly. A
+  compromised agent can at most spend up to its remaining limit — and only
+  on invoices, never arbitrary transfers.
+- **No escrow:** the contract never holds funds, so there is no honeypot to
+  drain and no release dispute to adjudicate.
+- **The gasless relayer** (`/api/relay`) only submits
+  `payWithAuthorization` / `payAsAgentWithAuthorization` to our own
+  contract, reads the amount from the invoice on-chain, refuses
+  already-paid / cancelled / expired invoices, simulates first, and
+  rate-limits per IP / payer with a daily cap. It holds only a throwaway
+  testnet key funded with 0.1 tQDAY; on serverless the in-memory limits
+  reset per instance, so worst case gasless pauses until the relayer is
+  refilled — standard pay is unaffected.
+- **Every payment leaves an on-chain receipt** (`Paid` event + per-invoice
+  receipt page) anyone can verify in the explorer.
+
 ## Repo layout
 
 ```
