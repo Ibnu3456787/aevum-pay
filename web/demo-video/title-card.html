@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1280px; height: 720px; background: #07070c; color: #f4f4f6;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; }
+  body::before { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(700px 420px at 50% 30%, rgba(59,130,246,.28), transparent 70%),
+                radial-gradient(500px 300px at 75% 80%, rgba(34,211,238,.16), transparent 70%); }
+  .logo { width: 84px; height: 84px; border-radius: 20px; margin-bottom: 28px;
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px; font-weight: 800; color: #fff; position: relative; }
+  h1 { font-size: 92px; font-weight: 800; letter-spacing: -2px; position: relative; }
+  h1 span { background: linear-gradient(90deg, #60a5fa, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  p.sub { font-size: 30px; color: #a1a1aa; margin-top: 18px; position: relative; }
+  .meta { position: absolute; bottom: 44px; font-size: 19px; color: #71717a; position: absolute; }
+  .meta code { color: #93c5fd; }
+</style></head>
+<body>
+  <div class="logo">A</div>
+  <h1>Aevum <span>Pay</span></h1>
+  <p class="sub">Stablecoin invoices for humans and AI agents</p>
+  <div class="meta">Aevum testnet &middot; chain 44005 &middot; contract <code>0x711D&hellip;7C13</code> &middot; source-verified</div>
+</body>
+</html>

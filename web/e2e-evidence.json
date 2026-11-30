@@ -1,0 +1,122 @@
+{
+  "network": "local anvil (chain 31337) + MockUSD8 — fork-equivalent E2E, NOT testnet",
+  "contracts": {
+    "token": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
+    "aevumPay": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+    "deployBlock": "6"
+  },
+  "totals": {
+    "invoicesCreated": 48,
+    "paid": 30,
+    "agentPayments": 12,
+    "agentsRegistered": 11,
+    "agentsRevoked": 6,
+    "refunded": 5,
+    "cancelled": 5,
+    "volumeTusd8": "325",
+    "transactions": 105,
+    "totalGasUsed": "11462689",
+    "gaslessRelaySubmissions": 17
+  },
+  "samplePaid": [
+    {
+      "invoiceId": "0x46a33e2e462c1ad8506fe0cefa62530cf545e13821d3acbf0bc2332c5061cdc1",
+      "payer": "0x471Bd3010Cb6ac2eCA3251d0A4AEEb91C36F6f81",
+      "amount": "10",
+      "tx": "0x28d2e524b919404452ac01e96e4de257c0a22d4763e0c2204baded674b9a5e7c",
+      "block": "11"
+    },
+    {
+      "invoiceId": "0xc3b93158dbe3e1bbed6b43ac204a3711234eb9febc84f33f3e1891364337cd22",
+      "payer": "0xa0673233480dea04DD793b13f87FFFcC1E56b5C7",
+      "amount": "10",
+      "tx": "0x9a33612e7f77ddc97282d233e4d5a621c16dc3e8c730f57d92c892a9dfe0920e",
+      "block": "21"
+    },
+    {
+      "invoiceId": "0x159d71c991dac076fdf4a04c32aeec9317f30cc743a8518ed7fb186a77a696ab",
+      "payer": "0xa0673233480dea04DD793b13f87FFFcC1E56b5C7",
+      "amount": "5",
+      "tx": "0x42289fc8cbc93d769f0d10f443eecb7a63160ddae9e18ff77759540ea8b906a6",
+      "block": "23"
+    },
+    {
+      "invoiceId": "0xe249dffb1ca026482cfd3d0c9d72d94903b7b0e8467011fd317750b84fc46553",
+      "payer": "0xEbDB668f89F385B22E72E3781f2dBdDA56722383",
+      "amount": "20",
+      "tx": "0xaa5d3077b4d1e50fd04892c11bf0b9ec31e00c2653a83ae46570f120d8f7fd96",
+      "block": "27"
+    },
+    {
+      "invoiceId": "0xc5b5482a0e5ce33f9b79a1dad4b7bd9f1e35262249dfb39919f4a175fb5efc54",
+      "payer": "0xEbDB668f89F385B22E72E3781f2dBdDA56722383",
+      "amount": "15",
+      "tx": "0xecc460af7de46fef118423f323493b16f3012af4544ad1c38f0093bc0cc49f85",
+      "block": "29"
+    }
+  ],
+  "sampleGaslessRelayTx": [
+    {
+      "hash": "0x42289fc8cbc93d769f0d10f443eecb7a63160ddae9e18ff77759540ea8b906a6",
+      "gasUsed": "128461",
+      "status": "success"
+    },
+    {
+      "hash": "0xecc460af7de46fef118423f323493b16f3012af4544ad1c38f0093bc0cc49f85",
+      "gasUsed": "145954",
+      "status": "success"
+    },
+    {
+      "hash": "0x177ef35a2baea5a69ac86e6983c8d6d3ec7b66da8c053f9a5268a0f46cd8a741",
+      "gasUsed": "128461",
+      "status": "success"
+    },
+    {
+      "hash": "0xb15e389dfa8f88b41ec5314688aec7e072f0313b4441f3ceea275ffb798f916f",
+      "gasUsed": "128461",
+      "status": "success"
+    },
+    {
+      "hash": "0xe595dc889ed5c4087c1028ce5c41aa9d6bbdd43fc3ffc8c3d8e02969f0000615",
+      "gasUsed": "145930",
+      "status": "success"
+    }
+  ],
+  "sampleAgentPayments": [
+    {
+      "invoiceId": "0xe249dffb1ca026482cfd3d0c9d72d94903b7b0e8467011fd317750b84fc46553",
+      "agent": "0x6B28eab4aD8090a993cc7B62815fB2ACce108201",
+      "owner": "0xEbDB668f89F385B22E72E3781f2dBdDA56722383",
+      "amount": "20",
+      "tx": "0xaa5d3077b4d1e50fd04892c11bf0b9ec31e00c2653a83ae46570f120d8f7fd96"
+    },
+    {
+      "invoiceId": "0xc5b5482a0e5ce33f9b79a1dad4b7bd9f1e35262249dfb39919f4a175fb5efc54",
+      "agent": "0x6B28eab4aD8090a993cc7B62815fB2ACce108201",
+      "owner": "0xEbDB668f89F385B22E72E3781f2dBdDA56722383",
+      "amount": "15",
+      "tx": "0xecc460af7de46fef118423f323493b16f3012af4544ad1c38f0093bc0cc49f85"
+    },
+    {
+      "invoiceId": "0xf603d52ebae86c11589e7df01f28a206b17876b57a6e705f55e7855e70b0c1b2",
+      "agent": "0xD24aB26b021a897A865B8f26f77745AE3352251F",
+      "owner": "0x69bA17553c3795505263ca912FB972eBA04Bc6d5",
+      "amount": "20",
+      "tx": "0x3c8c071f9482cd41aed3a748be386922577e9b4867122fda0611fe3ed8c3bc95"
+    },
+    {
+      "invoiceId": "0xbf968e331d95ff9b2807c700be3bea041b1e14bad30cd378206a44aeeeaf6ca4",
+      "agent": "0xD24aB26b021a897A865B8f26f77745AE3352251F",
+      "owner": "0x69bA17553c3795505263ca912FB972eBA04Bc6d5",
+      "amount": "15",
+      "tx": "0xe595dc889ed5c4087c1028ce5c41aa9d6bbdd43fc3ffc8c3d8e02969f0000615"
+    },
+    {
+      "invoiceId": "0xc6a9f7531fd204558a2a7b89fd6226d72a996e5d4d2e62248c16ab81fccbc95a",
+      "agent": "0x4837851824699c61930e20e207225ba947241B42",
+      "owner": "0x9A376423f06FEABA9665b8CADd9Be6328935ED45",
+      "amount": "20",
+      "tx": "0x97647b43407a841524faaebd1bfb0734bbc09253aeba9db2138709fd0524f4e7"
+    }
+  ]
+}

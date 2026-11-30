@@ -1,0 +1,91 @@
+{
+  "invoices": {
+    "v1": "0xa353484f24acdd83d472debd870cbd117d6a4c45f3a879c81bce7095c14ab408",
+    "v2": "0xcba885cbf521292f13e793de198ae030eecf074a931a425d056aaeb4692b06b9",
+    "v3": "0xaed7943464245be0a870b75a5e0522adc6f12019d0b17bbe63e1c901ee38fe4a"
+  },
+  "shots": [
+    {
+      "file": "demo-shots/01-landing.png",
+      "note": "Landing \u2014 Aevum Pay hero"
+    },
+    {
+      "file": "demo-shots/01b-landing-connected.png",
+      "note": "Landing \u2014 wallet connected (deployer)"
+    },
+    {
+      "file": "demo-shots/02-create-form.png",
+      "note": "Create invoice form \u2014 0.5 tUSD8, memo filled"
+    },
+    {
+      "file": "demo-shots/03-invoice-qr.png",
+      "note": "Invoice created \u2014 payment link + QR code"
+    },
+    {
+      "file": "demo-shots/04-pay-standard.png",
+      "note": "Pay page \u2014 Standard mode (approve + pay)"
+    },
+    {
+      "file": "demo-shots/04b-pay-standard-progress.png",
+      "note": "Standard pay \u2014 approve step in progress"
+    },
+    {
+      "file": "demo-shots/05-paid-standard.png",
+      "note": "Standard pay \u2014 Paid 0.5 tUSD8, confirmed in block 4,490,330 (V1 pay tx 0xb5d1ba0239db62faacc391a66f1a8551c070f512cd808e2ac5920c60d592906c; retaken after a false-positive wait cut the first attempt short)"
+    },
+    {
+      "file": "demo-shots/06-pay-gasless.png",
+      "note": "Pay page \u2014 Gasless mode (sign once, relayer submits)"
+    },
+    {
+      "file": "demo-shots/07-paid-gasless.png",
+      "note": "Gasless pay \u2014 invoice Paid: Paid badge, Paid by buyer, Paid at 5:27:28 AM (gasless tx 0xa593f65f2f8422bdb174d04f625608bee53f26b67964793e3ec7f14ad4f212d6, block 4,489,857). Retaken as a revisit \u2014 the original frame caught the relayer mid-flight."
+    },
+    {
+      "file": "demo-shots/08-agents-register.png",
+      "note": "Register agent \u2014 demo-bot, limit 2 tUSD8, 7 days"
+    },
+    {
+      "file": "demo-shots/09-agents-list.png",
+      "note": "Agents list \u2014 demo-bot registered, approve next"
+    },
+    {
+      "file": "demo-shots/09b-agents-approved.png",
+      "note": "Agents list \u2014 owner approval done"
+    },
+    {
+      "file": "demo-shots/10-agent-pay.png",
+      "note": "Pay page \u2014 As agent mode, demo-bot 0.5 / 2 tUSD8"
+    },
+    {
+      "file": "demo-shots/11-agent-paid.png",
+      "note": "Agent pay \u2014 invoice Paid: Paid badge, Paid by owner 0xC4dB\u2026 (agent pays from owner funds), Paid at 5:28:15 AM (agent pay tx 0x339b8d322074e1d14f9f330f0254583211547fc5da62b0152e42418e041055c5, block 4,489,903). Retaken as a revisit."
+    },
+    {
+      "file": "demo-shots/12-agents-before-revoke.png",
+      "note": "Agents list \u2014 demo-bot spent 0.5 / 2 tUSD8"
+    },
+    {
+      "file": "demo-shots/13-agents-revoked.png",
+      "note": "Agents list \u2014 demo-bot Revoked, stops immediately"
+    },
+    {
+      "file": "demo-shots/14-dashboard.png",
+      "note": "Dashboard \u2014 totals from contract events (retaken after V1 paid)"
+    },
+    {
+      "file": "demo-shots/15-activity.png",
+      "note": "Activity feed \u2014 live contract events (retaken after V1 paid)"
+    },
+    {
+      "file": "demo-shots/16-receipt.png",
+      "note": "Receipt \u2014 on-chain proof for invoice V1 (retaken after V1 paid)"
+    }
+  ],
+  "pay_txs": {
+    "V1-standard": "0xb5d1ba0239db62faacc391a66f1a8551c070f512cd808e2ac5920c60d592906c",
+    "V2-gasless": "0xa593f65f2f8422bdb174d04f625608bee53f26b67964793e3ec7f14ad4f212d6",
+    "V3-agent": "0x339b8d322074e1d14f9f330f0254583211547fc5da62b0152e42418e041055c5"
+  },
+  "note": "All footage is the real production UI on Aevum testnet (chain 44005). V1 standard pay was retaken after the first attempt was cut short by a false-positive wait (the word Paid in the static step text); the retake shows the genuine on-chain Paid state. 07/11 were retaken as revisits to the already-paid invoices \u2014 they show the true Paid badge, payer and timestamp."
+}

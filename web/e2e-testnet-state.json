@@ -1,0 +1,16 @@
+{
+  "relayer": {
+    "address": "0x62AEBdbf390d8FC5128488e3C90Dd5D7E44D6F3E"
+  },
+  "buyer": {
+    "address": "0x4A4FFa0dF91Eb4889a61e4A9f685C0cCcfbB4069"
+  },
+  "invoices": {
+    "standard": "0xf89869d02d63efaf18892a26417787808568d98d0fb7fc47bba51515db30a99c",
+    "agent": "0xf7250ef515bd18df77e3d9e4fc37b63d358c3febbf59934cf67b76b4b610f314",
+    "refund": "0x40e62de035566ca957d00df095669c9ed5a3e81c749174ea01db7c42b9adf460",
+    "cancel": "0x5761ca13caced8e6ff399b6a904f602fd0b6dbafd249047ab1e8704eef75c428",
+    "gasless": "0xf3dc9372eee30e7b2129a82a39c079f707e90ef82fe7949fd272c9d4e4bb9d4c",
+    "agentGasless": "0x5dc3c4b15e3f42d6be9496712b1243d235310e13fa9784c13721ed6b865f0249"
+  }
+}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1280px; height: 720px; background: #07070c; color: #f4f4f6;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; text-align: center; }
+  body::before { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(700px 420px at 50% 35%, rgba(34,197,94,.20), transparent 70%),
+                radial-gradient(500px 300px at 25% 85%, rgba(59,130,246,.18), transparent 70%); }
+  .check { width: 76px; height: 76px; border-radius: 50%; margin-bottom: 26px;
+    background: rgba(34,197,94,.15); border: 2px solid #22c55e; color: #4ade80;
+    display: flex; align-items: center; justify-content: center; font-size: 40px; position: relative; }
+  h1 { font-size: 54px; font-weight: 800; letter-spacing: -1px; line-height: 1.2; position: relative; max-width: 1000px; }
+  p.sub { font-size: 26px; color: #a1a1aa; margin-top: 20px; line-height: 1.5; position: relative; max-width: 980px; }
+  .meta { position: absolute; bottom: 44px; font-size: 19px; color: #71717a; }
+  .meta code { color: #93c5fd; }
+</style></head>
+<body>
+  <div class="check">&#10003;</div>
+  <h1>Everything in this video happened<br>on the real Aevum testnet.</h1>
+  <p class="sub">Contract deployed &amp; source-verified. Every flow has its transaction hash<br>in ONCHAIN-EVIDENCE.md &mdash; check them yourself.</p>
+  <div class="meta">Aevum Pay &middot; Aevum Builder Challenge #1 &middot; <code>explorer-test.qday.info/address/0x711DAF19FE981C46Ca05CaA8cDaea43136e17C13</code></div>
+</body>
+</html>

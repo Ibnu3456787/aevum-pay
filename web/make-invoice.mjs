@@ -1,0 +1,15 @@
+import { createPublicClient, createWalletClient, http, parseUnits, parseEventLogs } from "viem";
+import { privateKeyToAccount } from "viem/accounts";
+const saved = JSON.parse((await import("node:fs")).readFileSync("/home/hatch/workspace/qday-aevum/aevum-pay/web/e2e-contracts.json", "utf8"));
+const payArt = JSON.parse((await import("node:fs")).readFileSync("/home/hatch/workspace/qday-aevum/aevum-pay/contracts/out/AevumPay.sol/AevumPay.json", "utf8"));
+const chain = { id: 31337, name: "Local (anvil)", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: { default: { http: ["http://127.0.0.1:8545"] } } };
+const transport = http("http://127.0.0.1:8545");
+const pc = createPublicClient({ chain, transport });
+const seller = privateKeyToAccount("0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d");
+const wc = createWalletClient({ account: seller, chain, transport });
+const due = BigInt(Math.floor(Date.now() / 1000) + 3 * 86400);
+const h = await wc.writeContract({ address: saved.aevumPay, abi: payArt.abi, functionName: "createInvoice", args: [parseUnits("25", 6), "Logo design — final delivery", due] });
+const rc = await pc.waitForTransactionReceipt({ hash: h });
+const [log] = parseEventLogs({ abi: payArt.abi, logs: rc.logs, eventName: "InvoiceCreated" });
+console.log("OPEN_INVOICE=" + log.args.invoiceId);
+console.log("PAID_INVOICE=0xe249dffb1ca026482cfd3d0c9d72d94903b7b0e8467011fd317750b84fc46553");

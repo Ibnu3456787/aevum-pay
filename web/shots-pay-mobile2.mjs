@@ -1,0 +1,15 @@
+import { chromium } from "playwright-core";
+const exe = "/home/hatch/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell";
+const browser = await chromium.launch({ executablePath: exe });
+const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.log("[console]", m.type(), m.text().slice(0, 200)); });
+page.on("pageerror", (e) => console.log("[pageerror]", e.message.slice(0, 200)));
+page.on("requestfailed", (r) => console.log("[reqfail]", r.url().slice(0, 140), r.failure()?.errorText));
+page.on("response", (r) => { if (r.status() >= 400) console.log("[bad-res]", r.status(), r.url().slice(0, 140)); });
+await page.goto("http://127.0.0.1:3001/pay/0xa279197a1d7a4b7398aa0248e95b8fcc6cdfb43220ade05d01add9c5468ea097", { waitUntil: "networkidle", timeout: 60000 });
+await page.waitForTimeout(3000);
+const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+const loaded = await page.evaluate(() => document.body.innerText.includes("25 tUSD8"));
+console.log(`overflow=${overflow}px invoiceLoaded=${loaded}`);
+await page.screenshot({ path: "./shots-prod/pay-open-mobile.png", fullPage: true });
+await browser.close();

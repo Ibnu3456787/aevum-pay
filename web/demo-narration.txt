@@ -1,0 +1,30 @@
+# Aevum Pay — demo video narration (English, ~2:30 total)
+# One line per scene; each is synthesized separately so audio aligns with footage.
+# Scenes map to demo-shots/ manifest order.
+
+[title]
+Aevum Pay. Stablecoin invoices for humans and AI agents.
+
+[landing]
+Aevum Pay runs on the QDay Aevum testnet. A merchant creates an invoice — amount, memo, due date — and shares a payment link or QR code. No account, no escrow: money moves straight from buyer to merchant.
+
+[create]
+Here is an invoice for half a tUSD8. The payment link and QR code are ready to share — anyone with the link can pay.
+
+[standard]
+Paying is exact-amount only. In Standard mode, the buyer approves the exact amount, then pays. Two transactions — the buyer pays the gas.
+
+[gasless]
+Or go gasless. The buyer just signs once, off chain. Our relayer submits the payment and pays the gas. The buyer needs no tQDAY at all.
+
+[agents]
+For AI agents, the owner registers an agent on chain, with a spending limit and an expiry — then approves that limit once.
+
+[agent-pay]
+The agent pays invoices by itself, from the owner's approval, never more than its limit. And the owner can revoke it instantly.
+
+[dashboard]
+Every payment leaves an on-chain receipt, a live activity feed, and a dashboard — all read from the contract's own events.
+
+[end]
+Everything in this video happened on the real Aevum testnet. The contract is deployed and source-verified, and every flow has its transaction hash in ONCHAIN-EVIDENCE.md. Aevum Pay — built for the Aevum Builder Challenge.

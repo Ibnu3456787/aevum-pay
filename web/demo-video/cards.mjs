@@ -1,0 +1,12 @@
+import { chromium } from "playwright-core";
+const EXE = `${process.env.HOME}/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell`;
+const browser = await chromium.launch({ executablePath: EXE, args: ["--no-sandbox"] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+await page.goto("file://" + process.cwd() + "/demo-video/title-card.html");
+await page.waitForTimeout(500);
+await page.screenshot({ path: "demo-shots/title-card.png" });
+await page.goto("file://" + process.cwd() + "/demo-video/end-card.html");
+await page.waitForTimeout(500);
+await page.screenshot({ path: "demo-shots/end-card.png" });
+await browser.close();
+console.log("cards done");
