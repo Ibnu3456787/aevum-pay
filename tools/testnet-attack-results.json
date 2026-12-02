@@ -1,0 +1,295 @@
+{
+  "date": "2026-12-02T02:28:52.847Z",
+  "contract": "0x711DAF19FE981C46Ca05CaA8cDaea43136e17C13",
+  "chainId": 44005,
+  "deployer": "0xC4dB483AF4A058a331186F3721cdc5eEB2d9A83C",
+  "agent": "0x2b750468F4F3411BA854791facCdbfec8BD0e535",
+  "attacksTotal": 17,
+  "attacksRefused": 17,
+  "honestTotal": 10,
+  "honestPassed": 10,
+  "deployerTusd8After": "5000000",
+  "contractTusd8After": "0",
+  "results": [
+    {
+      "label": "fund agent gas 0.01 tQDAY",
+      "kind": "honest",
+      "tx": "0x42af41c94f78900f9a0568ccec49e9ed6699a21599cb6982d731aace536d9b13",
+      "status": "success",
+      "block": 4649662,
+      "gasUsed": "21000",
+      "pass": true
+    },
+    {
+      "label": "createInvoice attack-suite honest pay",
+      "kind": "honest",
+      "tx": "0x852267e3ea06092139427212a235b33c0c0810e6374d3e224eeeff056e00a3e5",
+      "status": "success",
+      "block": 4649667,
+      "gasUsed": "103234",
+      "pass": true,
+      "invoiceId": "0x55933ab1cc8be35e9c4c60c593ac03cb02941ec3cac3494a82ea73ab8803b374"
+    },
+    {
+      "label": "createInvoice attack-suite target",
+      "kind": "honest",
+      "tx": "0xb1ed7e33a0ee6578263ae54ce8ba97b620bd897652b5778d2f2dd855c65353ef",
+      "status": "success",
+      "block": 4649669,
+      "gasUsed": "103186",
+      "pass": true,
+      "invoiceId": "0xb17fe3ebda54c40c95f8a6383457b92fe9f4a5452a2299f7c76ddd92c1d35ea1"
+    },
+    {
+      "label": "createInvoice attack-suite over-limit",
+      "kind": "honest",
+      "tx": "0xaa387993fdf482ba1dce27fca1300eeb28c9b6a709c931e72d24f33961bd9527",
+      "status": "success",
+      "block": 4649674,
+      "gasUsed": "103234",
+      "pass": true,
+      "invoiceId": "0xeff40c278aef77908dfde968446882c82257710e3515b83b59478447c9d3eeb0"
+    },
+    {
+      "label": "approve tUSD8",
+      "kind": "honest",
+      "tx": "0xd1d94c32636d29401e05faa125daeada9c795db25148e23c48dfc2b1b7df61e3",
+      "status": "success",
+      "block": 4649679,
+      "gasUsed": "38480",
+      "pass": true
+    },
+    {
+      "label": "pay id1 (honest)",
+      "kind": "honest",
+      "tx": "0x1a3ff514a5c28b6c57ce6b79a0402706443f814eb9c7d808f00cb5159515d1bf",
+      "status": "success",
+      "block": 4649681,
+      "gasUsed": "102944",
+      "pass": true
+    },
+    {
+      "label": "registerAgent limit 1 tUSD8",
+      "kind": "honest",
+      "tx": "0x746f4ac272dfadcbbea2ec37fefd0d673984fada4b5934c9935d521a8c439b68",
+      "status": "success",
+      "block": 4649686,
+      "gasUsed": "163159",
+      "pass": true
+    },
+    {
+      "label": "pay wrong amount +1",
+      "kind": "attack",
+      "expectedError": "AmountMismatch",
+      "observedError": "AmountMismatch",
+      "tx": "0x641bde9b26fdf38caf88af6fa07511ca3b319e038ae0b5b656bc38557a03d2df",
+      "status": "reverted",
+      "block": 4649692,
+      "gasUsed": "34302",
+      "pass": true
+    },
+    {
+      "label": "pay zero amount",
+      "kind": "attack",
+      "expectedError": "AmountMismatch",
+      "observedError": "AmountMismatch",
+      "tx": "0xfa439dba8c2f7306d23d061683afe210f3c8aa4cfd2dc64e5648a042e8095cc4",
+      "status": "reverted",
+      "block": 4649697,
+      "gasUsed": "34266",
+      "pass": true
+    },
+    {
+      "label": "pay nonexistent invoice",
+      "kind": "attack",
+      "expectedError": "InvoiceNotFound",
+      "observedError": "InvoiceNotFound",
+      "tx": "0x528d27b1c7f23aebc69e0dc85731f2e42b36c011e155993c55810c17884e3be3",
+      "status": "reverted",
+      "block": 4649699,
+      "gasUsed": "29363",
+      "pass": true
+    },
+    {
+      "label": "pay already-paid invoice",
+      "kind": "attack",
+      "expectedError": "AlreadyPaid",
+      "observedError": "AlreadyPaid",
+      "tx": "0x71fbed2c6904f580f13054351daa186fc7977780c065df87d8fba3199c7bf45a",
+      "status": "reverted",
+      "block": 4649704,
+      "gasUsed": "31617",
+      "pass": true
+    },
+    {
+      "label": "payAsAgent impersonation by non-agent",
+      "kind": "attack",
+      "expectedError": "NotAgentOwner",
+      "observedError": "NotAgentOwner",
+      "tx": "0x72e2862f80a63990d8b23c02f3f7c6b7778d0df38542b8265eb2edc72b5de21d",
+      "status": "reverted",
+      "block": 4649706,
+      "gasUsed": "27513",
+      "pass": true
+    },
+    {
+      "label": "agent pays over-limit invoice (2 > 1 limit)",
+      "kind": "attack",
+      "expectedError": "SpendLimitExceeded",
+      "observedError": "SpendLimitExceeded",
+      "tx": "0x045c2ecb6ef3deb67090eebbf9c6e97234d64f84e0218770e52a42929f1e744c",
+      "status": "reverted",
+      "block": 4649708,
+      "gasUsed": "43703",
+      "pass": true
+    },
+    {
+      "label": "refund unpaid invoice",
+      "kind": "attack",
+      "expectedError": "NotPaid",
+      "observedError": "NotPaid",
+      "tx": "0x4f5f013e2f58b120ece9e90679a9133b502c6412a90ad4ff62060bb7e0243160",
+      "status": "reverted",
+      "block": 4649714,
+      "gasUsed": "31531",
+      "pass": true
+    },
+    {
+      "label": "cancel paid invoice",
+      "kind": "attack",
+      "expectedError": "InvoiceNotOpen",
+      "observedError": "InvoiceNotOpen",
+      "tx": "0xc41a685916b08373e1d9abb91d13241de3ef0948ac656d258a1dff1af676990c",
+      "status": "reverted",
+      "block": 4649719,
+      "gasUsed": "26501",
+      "pass": true
+    },
+    {
+      "label": "gasless pay with garbage signature",
+      "kind": "attack",
+      "expectedError": "InvalidSignature",
+      "observedError": "FiatTokenV2: invalid signature",
+      "tx": "0x8180448de5be7253ad15711b5f931f913ba30c4e7299530da33920098090bb44",
+      "status": "reverted",
+      "block": 4649721,
+      "gasUsed": "111273",
+      "pass": true
+    },
+    {
+      "label": "register duplicate agent name",
+      "kind": "attack",
+      "expectedError": "NameTaken",
+      "observedError": "NameTaken",
+      "tx": "0xd464e2d2945ab7737f9e8b64a8d253a571b88edafd4e85a515afc495e4eb7717",
+      "status": "reverted",
+      "block": 4649726,
+      "gasUsed": "28232",
+      "pass": true
+    },
+    {
+      "label": "create zero-amount invoice",
+      "kind": "attack",
+      "expectedError": "ZeroAmount",
+      "observedError": "ZeroAmount",
+      "tx": "0x44134051ca89bc680d9a123ccb6e553405bc987a0d2bb35f58b90deaa2efe3c1",
+      "status": "reverted",
+      "block": 4649728,
+      "gasUsed": "22449",
+      "pass": true
+    },
+    {
+      "label": "register agent with past expiry",
+      "kind": "attack",
+      "expectedError": "InvalidExpiry",
+      "observedError": "InvalidExpiry",
+      "tx": "0xa820ca21e478e22bf3ed72c9b50cee7f967a264fade273f24ef60b6d40fc6598",
+      "status": "reverted",
+      "block": 4649734,
+      "gasUsed": "23231",
+      "pass": true
+    },
+    {
+      "label": "revokeAgent",
+      "kind": "honest",
+      "tx": "0x8632ef01f90a82bed9e3a316272350a1e43de39f130afe68167148aab92998b0",
+      "status": "success",
+      "block": 4649739,
+      "gasUsed": "33664",
+      "pass": true
+    },
+    {
+      "label": "revoked agent pays",
+      "kind": "attack",
+      "expectedError": "AgentIsRevoked",
+      "observedError": "AgentIsRevoked",
+      "tx": "0x0988002115ca1505ff777389a88771c3ac88e7137fd1406cc0b1bd96633cfe91",
+      "status": "reverted",
+      "block": 4649745,
+      "gasUsed": "36739",
+      "pass": true
+    },
+    {
+      "label": "gasless agent pay after revoke (pre-signed)",
+      "kind": "attack",
+      "expectedError": "AgentIsRevoked",
+      "observedError": "AgentIsRevoked",
+      "tx": "0xe7855ec0c012f3d0a266bc15a707f34bb275e9b72caafee5c4af537cb6c8e52e",
+      "status": "reverted",
+      "block": 4649750,
+      "gasUsed": "38853",
+      "pass": true
+    },
+    {
+      "label": "cancel id2",
+      "kind": "honest",
+      "tx": "0x53013823f991d0d43950406a708b353b404644fab3680d4ec3fbf19337846838",
+      "status": "success",
+      "block": 4649752,
+      "gasUsed": "47933",
+      "pass": true
+    },
+    {
+      "label": "pay cancelled invoice",
+      "kind": "attack",
+      "expectedError": "InvoiceNotOpen",
+      "observedError": "InvoiceNotOpen",
+      "tx": "0x9f5da133759c3acfd219363eb3a934b99ee41f4a4572c4d5b9404b032f207bad",
+      "status": "reverted",
+      "block": 4649757,
+      "gasUsed": "31794",
+      "pass": true
+    },
+    {
+      "label": "refund id1",
+      "kind": "honest",
+      "tx": "0x5b085a564c5d3859848aae6f56b72e3147a63526b74b81234fb026e2f5b1c628",
+      "status": "success",
+      "block": 4649759,
+      "gasUsed": "64991",
+      "pass": true
+    },
+    {
+      "label": "double refund",
+      "kind": "attack",
+      "expectedError": "NotPaid",
+      "observedError": "NotPaid",
+      "tx": "0xf472937ec38cd99d35158ab1a229b52df4dd156c216d6d365a40da40c48ee147",
+      "status": "reverted",
+      "block": 4649764,
+      "gasUsed": "31531",
+      "pass": true
+    },
+    {
+      "label": "pay refunded invoice",
+      "kind": "attack",
+      "expectedError": "InvoiceNotOpen",
+      "observedError": "InvoiceNotOpen",
+      "tx": "0xa3a37d2cac96ed7a7ac85411c6b7340ccdc5f764bf79417876230531a116b0c6",
+      "status": "reverted",
+      "block": 4649766,
+      "gasUsed": "31794",
+      "pass": true
+    }
+  ]
+}

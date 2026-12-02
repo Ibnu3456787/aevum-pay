@@ -14,12 +14,16 @@ testnet — built for **Aevum Builder Challenge #1** (DoraHacks, QDay).
 > Status: contract **deployed + verified on Aevum testnet** — AevumPay
 > `0x711DAF19FE981C46Ca05CaA8cDaea43136e17C13` ([explorer](https://explorer-test.qday.info/address/0x711DAF19FE981C46Ca05CaA8cDaea43136e17C13)),
 > deploy tx `0x8c3f46dd3cd333aabedcdbe329736abfb2e487e12e76b1f40a3a2c4814871109`
-> (block 4,483,675; 2,393,946 gas @ 1 gwei). `forge test` 100% passing (45 unit
-> + 6 fork), 0 warnings, Shanghai-safe bytecode. Frontend: `pnpm typecheck` +
-> `pnpm build` green, 13/13 local E2E checks passing. **All 6 testnet flows
-> verified on-chain** (standard pay, gasless pay, agent pay, agent gasless,
-> refund, cancel — see [ONCHAIN-EVIDENCE.md](ONCHAIN-EVIDENCE.md) §C) and
-> **demo video recorded on the real testnet UI** (see below).
+> (block 4,483,675; 2,393,946 gas @ 1 gwei). `forge test` 100% passing —
+> **116 tests, 0 failures** (45 unit + 64 adversarial incl. 6 fuzzers at
+> 10,000 runs + 4 stateful invariants over 128,000 calls + 6 fork vs real
+> tUSD8; see [docs/ATTACK-TEST.md](docs/ATTACK-TEST.md)), 0 warnings,
+> Shanghai-safe bytecode. Frontend: `pnpm typecheck` + `pnpm build` green,
+> 13/13 local E2E checks passing. **All 6 testnet flows verified on-chain**
+> (standard pay, gasless pay, agent pay, agent gasless, refund, cancel — see
+> [ONCHAIN-EVIDENCE.md](ONCHAIN-EVIDENCE.md) §C), **17/17 live attack
+> transactions refused on-chain** (2 Dec 2026, §F), and **demo video
+> recorded on the real testnet UI** (see below).
 
 ## Demo video (2:03)
 
@@ -59,6 +63,19 @@ All flows run twice: once in the local E2E suite (§B, anvil + MockUSD8,
 13/13) and once against the deployed contract + real tUSD8 (§C, 30 Nov
 2026). Full tx hashes, blocks and explorer links:
 [ONCHAIN-EVIDENCE.md](ONCHAIN-EVIDENCE.md).
+
+### And the attacks that failed
+
+Proving the honest path is half the job. On 2 Dec 2026 we fired **17 attack
+transactions at the deployed contract** — wrong amounts, double payments,
+agent impersonation, over-limit agent spends, garbage signatures, revoked
+agents (including a pre-signed gasless authorization submitted *after* the
+revoke), double refunds — and **17/17 were refused on-chain** with a named
+error each, while the 10 honest transactions in the same run all succeeded
+and the contract's tUSD8 balance stayed 0. Every refusal is a failed
+transaction you can open in the explorer:
+[docs/ATTACK-TEST.md](docs/ATTACK-TEST.md) ·
+[ONCHAIN-EVIDENCE.md](ONCHAIN-EVIDENCE.md) §F.
 
 ## What Aevum Pay does
 
@@ -103,32 +120,53 @@ flow, not one step of it.
 
 ### How it compares to the other Challenge builds
 
-Checked 30 Nov 2026 against the public pages/repos of the other submitted
-builds (builds stay open until 11 Dec, so this table can move).
+Checked 30 Nov 2026, updated 2 Dec 2026 (PayWarden added) against the public
+pages/repos of the other builds (builds stay open until 11 Dec, so this
+table can move).
 
-|  | Aevum Pay | Brake | Lamplight Escrow | AutoTasker Hub | x402-aevum | SurePay |
-| --- | --- | --- | --- | --- | --- | --- |
-| Focus | invoices + agents | payroll stop-payment | escrow | x402 data sales | HTTP-402 gate | payee-verified invoices |
-| Live public demo | ✅ https://aevum-jmjprdj90-james-projects-319fda44.vercel.app | ✅ app.brake.edycu.dev | — (video only) | ✅ Vercel + tunnel | — | not found |
-| Contract deployed | ✅ + verified | ✅ | ✅ | ✅ (2 contracts) | — (blocked on gas) | ✅ (2 contracts, 30 Nov) |
-| Invoices + receipts | ✅ | — | — | — | — | ✅ (claimed) |
-| Agent payments with spend limit + revoke | ✅ | veto-only (cancel) | escrow release | per-request x402 | — | unknown |
-| Gasless EIP-3009 | ✅ human + agent | — | — | ✅ (x402 settle) | ✅ (not live) | unknown |
-| Demo video | ✅ 2:03, real testnet UI | ✅ 3:00 YouTube | ✅ | unknown | unknown | not found |
-| On-chain evidence doc | ✅ §A–E | ✅ tx hashes in writeup | ✅ E2E claimed | ✅ ONCHAIN-EVIDENCE | — | not found |
+|  | Aevum Pay | PayWarden | Brake | Lamplight Escrow | AutoTasker Hub | x402-aevum | SurePay |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Focus | invoices + agents | AI payroll | payroll stop-payment | escrow | x402 data sales | HTTP-402 gate | payee-verified invoices |
+| Live public demo | ✅ https://aevum-jmjprdj90-james-projects-319fda44.vercel.app | ✅ paywarden.me | ✅ app.brake.edycu.dev | — (video only) | ✅ Vercel + tunnel | — | not found |
+| Contract deployed | ✅ + verified | ✅ | ✅ | ✅ | ✅ (2 contracts) | — (blocked on gas) | ✅ (2 contracts, 30 Nov) |
+| Invoices + receipts | ✅ link + QR + receipt page | payslip NFT (payroll) | — | — | — | — | ✅ (claimed) |
+| Agent payments with spend limit + revoke | ✅ | propose-only + owner signs | veto-only (cancel) | escrow release | per-request x402 | — | unknown |
+| Gasless EIP-3009 | ✅ human + agent | — | — | — | ✅ (x402 settle) | ✅ (not live) | unknown |
+| Adversarial proof | ✅ 17/17 live attack txs refused + 56 attack tests + fuzz 10k + invariants | ✅ 71/71 attack txs refused + 138 tests | ✅ injection suite | E2E claimed | — | — | not found |
+| Demo video | ✅ 2:03, real testnet UI | not found | ✅ 3:00 YouTube | ✅ | unknown | unknown | not found |
+| On-chain evidence doc | ✅ §A–F + ATTACK-TEST | ✅ ATTACK-TEST + security review | ✅ tx hashes in writeup | ✅ E2E claimed | ✅ ONCHAIN-EVIDENCE | — | not found |
 
 Brake's idea is genuinely different and good — the agent gets the *cancel*,
 not a key that can pay (EIP-3009 `cancelAuthorization`), with a measured
-injection suite. Aevum Pay answers the same safety question differently:
-the agent never holds the payer's key either — see below.
+injection suite. PayWarden makes the strongest payroll case in the field:
+workers sign their own pay lines, so an injected line is impossible rather
+than capped. Aevum Pay answers the same question for invoices — the merchant
+fixes the invoice terms on-chain, so an agent (hijacked or prompt-injected)
+cannot invent a payee or an amount; it can only settle real invoices at
+their exact amounts, inside its session rails. The attack evidence for that
+claim is in [docs/ATTACK-TEST.md](docs/ATTACK-TEST.md) — see below.
 
 ### Safety: least privilege by design
 
+- **The agent cannot invent a payment.** A cap says "you can lose at most
+  this much"; AevumPay goes further. `payAsAgent` takes only an `invoiceId`
+  — no recipient, no amount. The payee and amount were fixed by the merchant
+  in `createInvoice`, the contract reads them from storage, enforces the
+  exact amount, and flips the invoice to Paid before any token moves. A
+  prompt-injected agent cannot redirect funds to an attacker address or
+  inflate an amount, because the contract gives it no field to set. The
+  spend limit, expiry and instant revoke then bound *which* real invoices it
+  may settle, and revoke kills even authorizations signed before it.
 - **The agent never holds the payer's key.** Agents are registered on-chain
   with a spend limit + expiry, pay only through `payAsAgent` /
   `payAsAgentWithAuthorization`, and the owner can revoke instantly. A
   compromised agent can at most spend up to its remaining limit — and only
   on invoices, never arbitrary transfers.
+- **Proven, not claimed.** 17/17 live attack transactions refused on-chain
+  (2 Dec 2026), 56 adversarial Foundry tests, 7 fuzzers at 10,000 runs and
+  4 stateful invariants over 128,000 calls — including malleable-signature,
+  cross-contract replay and reentrant-token attacks. Full record:
+  [docs/ATTACK-TEST.md](docs/ATTACK-TEST.md).
 - **No escrow:** the contract never holds funds, so there is no honeypot to
   drain and no release dispute to adjudicate.
 - **The gasless relayer** (`/api/relay`) only submits
@@ -150,6 +188,8 @@ aevum-pay/
 │   ├── src/AevumPay.sol
 │   ├── src/mocks/MockUSD8.sol   # local tUSD8 stand-in (test only)
 │   ├── test/AevumPay.t.sol      # unit tests
+│   ├── test/AttackSuite.t.sol   # 56 adversarial tests + 6 fuzzers
+│   ├── test/Invariant.t.sol     # stateful invariants (128k handler calls)
 │   ├── test/fork/AevumFork.t.sol# fork tests vs real tUSD8
 │   └── script/Deploy.s.sol     # deploy script (broadcast 30 Nov 2026)
 ├── tools/check-shanghai.mjs    # Shanghai opcode check
@@ -159,9 +199,9 @@ aevum-pay/
 │   ├── src/lib/aevumPayAbi.ts  # ABI generated from contracts/out (do not hand-edit)
 │   ├── e2e-local.mjs   # 10-flow E2E vs local anvil + MockUSD8
 │   └── e2e-evidence.mjs# collect tx hashes + gas from the E2E chain
-├── ONCHAIN-EVIDENCE.md # deploy proof + E2E tx hashes + gas numbers
+├── ONCHAIN-EVIDENCE.md # deploy proof + E2E tx hashes + gas numbers (§A–F)
 ├── examples/           # agent-pay.ts (separate worker)
-└── docs/               # architecture, security, on-chain proof
+└── docs/               # ATTACK-TEST.md — adversarial proof (live + local)
 ```
 
 ## Contracts quickstart

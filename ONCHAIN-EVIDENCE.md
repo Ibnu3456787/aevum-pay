@@ -191,3 +191,42 @@ higher than the real demo volume.
 
 - `forge test`: **45 unit + 6 fork tests passing, 0 warnings** (see
   `contracts/test/`), Shanghai-safe bytecode (`tools/check-shanghai.mjs`).
+
+## F. Live attack suite (real testnet, 2 Dec 2026 — 17/17 attacks refused)
+
+Seventeen attack transactions were fired at the deployed contract
+(`0x711DAF19FE981C46Ca05CaA8cDaea43136e17C13`) from the deployer and a
+freshly funded agent wallet. Every attack mined with **status 0** and the
+named revert below; the 10 honest transactions in the same run (fund agent,
+create ×3, approve, pay, register agent, revoke, cancel, refund) all
+succeeded. Contract tUSD8 balance after the run: **0**. Deployer tUSD8
+after: **5.0** (self-pay and refund net to zero — no funds created or lost).
+Full record: `tools/testnet-attack-results.json`; rerun:
+`node web/testnet-attack-suite.mjs`. Narrative:
+[docs/ATTACK-TEST.md](docs/ATTACK-TEST.md).
+
+| # | Attack | Revert | Block | Tx |
+| --- | --- | --- | --- | --- |
+| 1 | pay wrong amount +1 | `AmountMismatch` | 4649692 | [0x641bde9b…](https://explorer-test.qday.info/tx/0x641bde9b26fdf38caf88af6fa07511ca3b319e038ae0b5b656bc38557a03d2df) |
+| 2 | pay zero amount | `AmountMismatch` | 4649697 | [0xfa439dba…](https://explorer-test.qday.info/tx/0xfa439dba8c2f7306d23d061683afe210f3c8aa4cfd2dc64e5648a042e8095cc4) |
+| 3 | pay nonexistent invoice | `InvoiceNotFound` | 4649699 | [0x528d27b1…](https://explorer-test.qday.info/tx/0x528d27b1c7f23aebc69e0dc85731f2e42b36c011e155993c55810c17884e3be3) |
+| 4 | pay already-paid invoice | `AlreadyPaid` | 4649704 | [0x71fbed2c…](https://explorer-test.qday.info/tx/0x71fbed2c6904f580f13054351daa186fc7977780c065df87d8fba3199c7bf45a) |
+| 5 | payAsAgent impersonation by non-agent | `NotAgentOwner` | 4649706 | [0x72e2862f…](https://explorer-test.qday.info/tx/0x72e2862f80a63990d8b23c02f3f7c6b7778d0df38542b8265eb2edc72b5de21d) |
+| 6 | agent pays over-limit invoice (2 > 1 limit) | `SpendLimitExceeded` | 4649708 | [0x045c2ecb…](https://explorer-test.qday.info/tx/0x045c2ecb6ef3deb67090eebbf9c6e97234d64f84e0218770e52a42929f1e744c) |
+| 7 | refund unpaid invoice | `NotPaid` | 4649714 | [0x4f5f013e…](https://explorer-test.qday.info/tx/0x4f5f013e2f58b120ece9e90679a9133b502c6412a90ad4ff62060bb7e0243160) |
+| 8 | cancel paid invoice | `InvoiceNotOpen` | 4649719 | [0xc41a6859…](https://explorer-test.qday.info/tx/0xc41a685916b08373e1d9abb91d13241de3ef0948ac656d258a1dff1af676990c) |
+| 9 | gasless pay with garbage signature | `FiatTokenV2: invalid signature` | 4649721 | [0x8180448d…](https://explorer-test.qday.info/tx/0x8180448de5be7253ad15711b5f931f913ba30c4e7299530da33920098090bb44) |
+| 10 | register duplicate agent name | `NameTaken` | 4649726 | [0xd464e2d2…](https://explorer-test.qday.info/tx/0xd464e2d2945ab7737f9e8b64a8d253a571b88edafd4e85a515afc495e4eb7717) |
+| 11 | create zero-amount invoice | `ZeroAmount` | 4649728 | [0x44134051…](https://explorer-test.qday.info/tx/0x44134051ca89bc680d9a123ccb6e553405bc987a0d2bb35f58b90deaa2efe3c1) |
+| 12 | register agent with past expiry | `InvalidExpiry` | 4649734 | [0xa820ca21…](https://explorer-test.qday.info/tx/0xa820ca21e478e22bf3ed72c9b50cee7f967a264fade273f24ef60b6d40fc6598) |
+| 13 | revoked agent pays | `AgentIsRevoked` | 4649745 | [0x09880021…](https://explorer-test.qday.info/tx/0x0988002115ca1505ff777389a88771c3ac88e7137fd1406cc0b1bd96633cfe91) |
+| 14 | gasless agent pay after revoke (pre-signed) | `AgentIsRevoked` | 4649750 | [0xe7855ec0…](https://explorer-test.qday.info/tx/0xe7855ec0c012f3d0a266bc15a707f34bb275e9b72caafee5c4af537cb6c8e52e) |
+| 15 | pay cancelled invoice | `InvoiceNotOpen` | 4649757 | [0x9f5da133…](https://explorer-test.qday.info/tx/0x9f5da133759c3acfd219363eb3a934b99ee41f4a4572c4d5b9404b032f207bad) |
+| 16 | double refund | `NotPaid` | 4649764 | [0xf472937e…](https://explorer-test.qday.info/tx/0xf472937ec38cd99d35158ab1a229b52df4dd156c216d6d365a40da40c48ee147) |
+| 17 | pay refunded invoice | `InvoiceNotOpen` | 4649766 | [0xa3a37d2c…](https://explorer-test.qday.info/tx/0xa3a37d2cac96ed7a7ac85411c6b7340ccdc5f764bf79417876230531a116b0c6) |
+
+The local suite grew at the same revision (§E superseded): **116 tests
+passing, 0 failing** — 45 unit + 64 adversarial (56 attack tests + 6
+fuzzers, verified at 10,000 runs each) + 1 invariant campaign (4 invariants,
+128,000 handler calls) + 6 fork tests vs real tUSD8. The deployed contract
+is unchanged; only tests and documentation were added.
