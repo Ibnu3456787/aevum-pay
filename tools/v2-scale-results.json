@@ -1,0 +1,1931 @@
+{
+  "settlements": [
+    {
+      "label": "scale-e1-ring",
+      "tx": "0x7d605558d9815b24e3fe7f7f931718711b4c90f34ef2b6cdfc01266b031fa61f",
+      "block": "4742472",
+      "gas": "1649797",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0xf4356ac0745f1e5e0a8a01c0e0f925d3f566309236ebaec72e389863eb118a73",
+        "0x1fddee511805de53530a3e7ab67d8fb5dd5b645892a9a6a40a1b726dc30d8978",
+        "0x69b16c26ece84a1ffa6f97ca04b0f5d6d84c59e76dc1b06bed52097d83131880",
+        "0x54dd17e0c9afca85aab8ec1b7461785914f6ba7d9583591e375032ad503292a6",
+        "0x9e6b60b7ea2df163d8dc35718075905713e4841378dee9691ffb8b4416b95243",
+        "0xeb7a6761ad76dbde4fc3378027dcb61329fbfb95eec90c304ccdd51cfd6f2bc1",
+        "0x4a6ca17f111ba0a78df4ebbb5a732073a61356fc38e22e14a986c30823bee4c2",
+        "0xaacb58f8e76350103c8e323647b82e8e32627655601678e2e17e022b8b957e70",
+        "0xca16c67f029f0da3862944e2361a9049038f599f784c1cb23f4190c02a55f550",
+        "0xee0b0b32d645c72d807ac18f1fadb73f473caf8f6d5cd881e9902b85c9e8c5f4",
+        "0x0fc16f218089c74d68743e098029a8c2cbf5f2a12ee15f0d33cf335decd19c4f",
+        "0x715773474aa0bca53f19f05d5f64aacb720b3ff125a3c35706028895a001596b",
+        "0x2e197437ad9d950753bc78baa60323f06e9695b7aa689606cd710c0f4ccbc8f3",
+        "0x3db2e5e5f7fc1a31a846f5962d9f015235d268c5b123217b6f28fdb000f6a31c",
+        "0x0b7bbe9ada12952ed1436d812e34fef31e01a0d0195e80f454ad7ca6fa520490",
+        "0xbb02322e364e4884bcc0db1eff8e1596d4a69b97ab8cc0740f6a7a6622f4ebe9",
+        "0xa369d0fabb0b0dc1a9793ac05bd7f84f0cb797df1bae94f927e485c856d850e4",
+        "0x4c6319659cc4ad0e7b1f7c5de2c863bdc722c4ac2c77c159306cb1e16be9b560",
+        "0x9feca1df729e4c0aa42fb67d388b0801bef9de78d5edc7e025930de3f8252016",
+        "0x0ea71199855e01a6eec68c2f2b468c2f0ea8c148068bac81e49d4ac2478897b9"
+      ]
+    },
+    {
+      "label": "scale-e1-mesh",
+      "tx": "0x49a4fc83856319e46fd43989684310ef1a27c3cd1a251fdc5a8af8968c18097b",
+      "block": "4742489",
+      "gas": "702397",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "11000",
+      "createTxs": [
+        "0xd52596e183e864b99eca434f9073e683321cac35ddcf01a62a6266e5c43da870",
+        "0x6d878e4195e4ba6c371b62852f1ce3f353bc27ed35f8f6d16af5da7ad2824117",
+        "0x13231ee8fed70fae4a0b9117d9af63f69dabdae3ac45e21e4e047741c818d064",
+        "0x23c9becae87f2b2dec5fcc749bf125ad479ef8bede9f0c30d305bb86332ebec9",
+        "0x0ea5c36ebafe04cdf3e20012975d6a3efd254c311a1da1484fe9fea7913287d9",
+        "0x49ece11fb7c3079a142f4e7bf3f2894f17764518a6d168ce0613e74a0b898d7a",
+        "0x670122a64a020ae14354e971a1a72ebf798092988dbe646a1da567765295e27f",
+        "0x71cd781f57a10bb4e914b4750e58f27a412237a3e536937f2b04b71de7541075"
+      ]
+    },
+    {
+      "label": "scale-e1-pair1",
+      "tx": "0x44ef3a20b3652343aefb599ef20b5ce4b84857820e9b86a2f05514334b2382de",
+      "block": "4742502",
+      "gas": "190223",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x3318b1c102153021d67fd3074b4d64b687a6df807e287442de0d1e672f368d39",
+        "0x3007a927c399b3a172970a7db894032ba1a07e3b9761a7404dcbdbdfea2c2e83"
+      ]
+    },
+    {
+      "label": "scale-e1-pair2",
+      "tx": "0x9c14bad3848c91efaca22dcac85e842fd13b9f371b03b939ee392b37501cca0a",
+      "block": "4742514",
+      "gas": "190223",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x477b360ef490559e59de108500423c21297bc32e80a157071d165787bb4eaa4c",
+        "0x25c226e671eae9e822c164ce4458cfdbe1c0ce694bf5745d971e5e43cfd8cd1b"
+      ]
+    },
+    {
+      "label": "scale-e2-ring",
+      "tx": "0xd1d26df97b8636716272ce768714b9e18d900522438afa4f91ed6e3fdff31f2d",
+      "block": "4742585",
+      "gas": "1652357",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0x14392e6b93c0873bd0d5e214991f735078ea75ee279d2fc7171ae189c98ae6ff",
+        "0x9bf2a35bee09d302e141926273664954f3000f80f4b18ba1588aafa1b4db22f7",
+        "0x024616272b9cf2a00040e1765f854952bac77303e9fa742df9e711a4bc7deb07",
+        "0xcfdaf48bb9998ee3aaecbb1f5e8665d3b8fd7469c7dbd28707bd8cca8d993c3e",
+        "0x43cc26c30f892559021d9659641a675996057a32df1915d915aefc1b912b4341",
+        "0xad35154d4df15449dff2687e6afff48f66435fc59eb35c701e81a51c92439db2",
+        "0xad51dbc19f0a676e22455d625161eee0956ed3a110915f3b1fd2cd5182450777",
+        "0xf605cb15cbd74a8b1c3a6ff172ef638e5830f96c4146478d950349b8e188e5cd",
+        "0x9833dbfe3ec28f8adbc0b988be48f63e9ee05f7ec7bd7a0c3c98a4fb82fe2906",
+        "0xf85f90c056665a8393a54c7cc6800722ce82a29175f4620487e612146e50a995",
+        "0xbaf2e783994afbb5d9a780972828ade5114d85c13f86f30909f20a0d1d2cdddb",
+        "0xe7f0c2211be8b8151879644c83246ab7d25bae45d0f9bc6eb635ceebb2472f0d",
+        "0xc48431917fa9f3797a82658a497fa3f14e758532940fafb753cce6d1589c0cc5",
+        "0xc66b8e6b653f7c71241a99fbfb1cb5644d5cb3a3d2c9816e837575fed8c9d7f1",
+        "0xea854c46e4e4076a2bb203529a111613144e14456faabe5d3d0eba7914114426",
+        "0xbc79008331493fe2ebe171652fb95f5dbe3e6a930297c9e0e56b81447c57806e",
+        "0xb4412e7efc2e2439de69fc28508025d68ff0d6541926bdc9700161efcb5035a7",
+        "0x224da0d17e2d31ee7dda0cab823c97b665ab9813de20dcf43a24b20937887d4f",
+        "0x696704ab99934f3781b2b761ea4eeb821d768be307c184121485c522eebcc97f",
+        "0xe40b544c03ce2c76d3f00a125cc5f74a493f54e2c7addae82b4669f60f61f00e"
+      ]
+    },
+    {
+      "label": "scale-e2-mesh",
+      "tx": "0xf2708a80577afb2c5e6eaa5b9da189fd73860a003c3aebb5534e6a6ead84a013",
+      "block": "4742605",
+      "gas": "702349",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "10000",
+      "createTxs": [
+        "0xa9b95c93e16cff0638797fab72aa33067409cc853d7157f24e2ea13b0bdde985",
+        "0x73d07a25d0756b8dc20581c81a9ed41e94f162eebacf3a01982aa5e805991dd7",
+        "0x5a8be1412a8b969050d3facb9f4c6b2122f9b9036392ef2174bafa05d64becec",
+        "0x89d4981d57db78cf5b3ac0b2773cb3f0561b959506ab59f06cab954966c6c18a",
+        "0xa19bf51b262bfe516d8ac988b77b60e12712f84e864c5cee660cf737da13c05b",
+        "0x6ca49878f425b93a6cc8312600127b3e1d61845fe705bdd198f9bec1591fd66b",
+        "0x3d481266fb579ac2153e07e9e5e0e027d03a7ca766d1e66c509cf60925f04e32",
+        "0x3b31747269373206f1035f4cf5cfea08b5af3e4315e3284d089c75ea089e9f90"
+      ]
+    },
+    {
+      "label": "scale-e2-pair1",
+      "tx": "0x7608f02f0b520dee9155abdb2bcb538b8f50747af3f2e7c46ba6659a38f4869e",
+      "block": "4742616",
+      "gas": "190235",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x43149f10cc06f6480f05df1cb0a0ebad20ae9cb42ecdf526f742548e378e28d0",
+        "0x520bf56226256c6731245e784dd811dfe4e2e2b80b40996e7329262aed329472"
+      ]
+    },
+    {
+      "label": "scale-e2-pair2",
+      "tx": "0x4b721ce229f7f6c87b80d55ddb4cc53084de57f89aa11c8b5821659bf663c395",
+      "block": "4742628",
+      "gas": "190223",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x665c2a3ace09175359e2b87e7895454a7b81c9131b886bdad4f13dffa4fc7eed",
+        "0xd0f5af7f3388db20a45049e2ecdb029c0efd6a4c5483166d7a040f6f6e30a122"
+      ]
+    },
+    {
+      "label": "scale-e3-ring",
+      "tx": "0x56a623d5ba190ea7093aac745c3ab5e0a5029ec5fd7b0d9de71c334a4daa4f8b",
+      "block": "4742694",
+      "gas": "1652237",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0x4d15648876c155a4061815840d9f7f12745c4a8db81255c0bcb83acf27f80b9d",
+        "0x04ceb25a306ec0d43d5e0ee7e7f9e2329a1ba96e6803deff2a03b820d37a28d4",
+        "0xcb8fe79a924ff2e39e81aa030f1a411416b6198925f842144793a05df825b13b",
+        "0xa0bc7007ae00e6ed5dcf3d282b917935ead6dbfd8160e4d7e542ac44c0ccdb64",
+        "0xf2785d7eb7deaa72413968c962c4405bf4c3e85da5234a2d78ec90b88a3df61f",
+        "0x1c2ef66f5b7fcdaa19250302c5b5b51f8a16d9a04dc07fe855bb27bb6d673dfc",
+        "0x6a08a96ffc6c0b00c7e0b55c9046d166e60a524b12af735ff8907df23a58f702",
+        "0xaa4dea4fccc6150581c77c6815efa6d156baa7420dc7d2cf0e30534f35bb94be",
+        "0xd7de4944f07678367590d9269874b3877d0ed0844d45427f64a5cdde84b03d5c",
+        "0xf299eed8af79cbddded591c753ac2aeafc1babe2ca9b932f506b6b6ae410a099",
+        "0x4f1156dbd0e20c4a7f05128686b0c963db642ac472d1a0e91ee58353ca93d4bd",
+        "0xe651a370014b659494b4d90298cc05dd1bb835bb8ab99950a6626a0d2f2d8b87",
+        "0xf1c17be474f6196ae808e29aa7e79b66cc45d48633f6c8ba7e0c3329908979a8",
+        "0xf0d7011b6b8651a16561549ddc3d17377fc752a779fffa95398085ea7883c622",
+        "0x02787d5f2daa2be71dab54577f97ea3d8cfb5fd41386101598b4606a3d9927ca",
+        "0x9185e0862ec593ca737039516730fb9e8879b0355ef8060f01efb2f6dd52a9e1",
+        "0x9f75775b324cdacd7cd63207f1b7dfb85d9068d00c813fb6907bc14371860e85",
+        "0x1391bba0412e79f2140a549d15b83e33cda67a87c511152fff8a04d8dce0ba02",
+        "0xf729bf13344f0aeed39f9a703117f63b5e9867781a853a496501dc07c903b0cd",
+        "0xbed56fc6c6d74344ba2471e561b0824ff37622df447a5a4bb8a5647b700661d8"
+      ]
+    },
+    {
+      "label": "scale-e3-mesh",
+      "tx": "0x9e8060ef638315b1b81dd7e336526eb946efcdbd3347392bd6bbbc60e7da0c35",
+      "block": "4742713",
+      "gas": "725590",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "12000",
+      "createTxs": [
+        "0x8dfc21bd4fcffd8b69382295f77c5fe56c33b65e5f6a609507c6d3cf96b12cde",
+        "0xc0d676cf35ef63189ebc34ba69f6e3dd3b338466ca09cd52a516b84d1bb23055",
+        "0x8884f0bc4247c8ddfe6a559679ebc96a06ff846a0062ce822ba99c72d1a0be13",
+        "0xcbfd3bfe9cdb86bb0c9d123a6c378a08ec90045808e7ae5187e0c382e5f81795",
+        "0x075be8a03ad48778c6cd977ef1aa7d23ad00fe37ab57a10efdb1ff681df99f64",
+        "0x7e2b8f7b6331bc3dc09d9929146dbeea71a9ea997eed513e7f7db178c763a650",
+        "0x61eb2692ad22b7d217823422c29d190bc3ac3193cd3c6fd042b49a5616704de1",
+        "0x3a061768033a0479fd90424a0f6fc9f0bb4e46efa952fd14a3cfeaf86eee9862"
+      ]
+    },
+    {
+      "label": "scale-e3-pair1",
+      "tx": "0xd56c3b9030ce0107ee0ebedf2f122e1a429e891763f64f67357d4128ccf9a02b",
+      "block": "4742722",
+      "gas": "190223",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0xf675133485d42bc6897c377578e7d5e97b6aa3bc25096470d66a51be6dce89e5",
+        "0x7eb1275f82df2d43454690da0e12a13c25f5dd1e09dc410cade40ffbd4d80237"
+      ]
+    },
+    {
+      "label": "scale-e3-pair2",
+      "tx": "0x203e242412c6e16bd36dd29b75cdc3b3f89f05bc84b6c4bdac7f02dd38211494",
+      "block": "4742735",
+      "gas": "190223",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0xbcd395be9dc8cf7a4a38af407d35de0aa7fa2ae4a3296464e59723a7dfe43b8c",
+        "0x83a1ae6cd51d3e1a99df5055514eb2246fdd590f17a87497bc9513d1a0ad34a7"
+      ]
+    },
+    {
+      "label": "scale-e4-ring",
+      "tx": "0x245e046ee102bc17d3e80fffda9dc308d49709fd762c58cf52410a33d157c028",
+      "block": "4742802",
+      "gas": "1652213",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0x00ed2e0a73bab2fc6fe57e1adac1f3d2e44ab6068391cdf9890e702b2d013a7c",
+        "0x0c088b0b6e67082ce6ee00842c53a66a33c6134b31f15b2085b179beae0c8baf",
+        "0xfa8a8d05a7b91a6efdc4295889ce13bb698d681fe898cb5eb7edc06db48c1517",
+        "0x5519849193464a6496d55722ec44e941496185926c8ea88e83b296d6f2c677ce",
+        "0xba09d4a2e0b6138f916cc7ca202fbb130ba00e87f43d5e49ab07477582fb48c2",
+        "0x050fc4d1cf7736141822bbde56b8594299d97c31ea2e71680c4a3b99c9cfbff2",
+        "0xe382bebe618ac74d83b2bc8d4ae6683905e71068847eb1f121d00638b955cf8a",
+        "0xe4b21d16d848db6236cdfc3e38ac9de16b65ee2a902359be60a4c028521dd230",
+        "0x901ed39ea55f7ae482034fe3724fc6bef2b119051375785d3a688e07d06dc60a",
+        "0xac55f67dd580655a1793f59629a194d6a1c007bd5f09ac0a2d4a7e9f9b11d9ba",
+        "0x1e23ca787497fbc97478c8a11f4597435eaab79e3b75482a9ee581be091376d3",
+        "0x6d4f61f964d9f8020910214a273fecf1896f6b4e1fe4608791399459b260fa55",
+        "0xc6745d4b3f14d1b924f1af811c857361dd23007bf5c40ea464bed03aec6b90b9",
+        "0x9c1b8272f408ff66dde25d4fe164ea561eda9e0a819fc8c4d1eceea1049ea965",
+        "0x5d37a19d8029fb3fd319227e7f2aae6eafa685161b54fdfaa7b16d6629346a69",
+        "0xe46b4be20e0ed1bdf3f9a01f9c5388efa36c293fa83d0a3b373d853d58613c40",
+        "0x7804da3d30f88e4f252d3631fffe5696f20f6c2f7df6b4940b340512ebc2a8e8",
+        "0xada8b4891d0acd0c943e69fc5147415f5e468bcd8f967cd2dcc2e5a8a20ba250",
+        "0xdb186979a3fc999a80d5adb7195939cd254a64338d2bfd84b5e5a8ea28c58375",
+        "0x3ca416d3f8f92440ab4ac2a4726f52460bbe75fcc4a8ca571f396c83b640363e"
+      ]
+    },
+    {
+      "label": "scale-e4-mesh",
+      "tx": "0x4090cd9d79d30f2a9cc96f51c7bdd54e85997973d1aa33d78c18d94886488b35",
+      "block": "4742819",
+      "gas": "707984",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "12000",
+      "createTxs": [
+        "0xb530fec0bb5c556f2c52d26c8ee9806e5aa8e3adf62dd83448c6eda4b4186ce2",
+        "0x8e92098d7b5881c28973f95093c652541704fba60fada49c5f526bfa65cc92eb",
+        "0x3ff909d0fc9660fc75fbdb9322d0def84e9677447de73c3ea44414f618f4802c",
+        "0x4e04211faa77aca796edcd603bb667f26ff54f132e6c1c1e0be65550a972266b",
+        "0xdc7b59e6b72da5f13cab5db99fb6bd64364abde15cae83121d24d0c71ae6158a",
+        "0xd1d27a3ecdf7c72ffe1607998d78c0fe2ce18bba4960bff5db979443973f3b14",
+        "0x9e3b8a9747dd99ae59245430e495e63814988d13ddbdd0335322e6049e134178",
+        "0x6ce20027af3797e54a80589d85f4fb269fdeba3e001161e478f5f2cb04193ca7"
+      ]
+    },
+    {
+      "label": "scale-e4-pair1",
+      "tx": "0x1f5e68036aee21cea2c486333020709d1f82c0bda024ca87224ceaa73eda2e9b",
+      "block": "4742831",
+      "gas": "190235",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x2836a6e900e44b7f4af00f4196a24546ac4cd9dd8a1af062966290cea7ec48f3",
+        "0x59b921c220e820bdd00c5f43569613579cfc6e5b514457da1bdde993ec543200"
+      ]
+    },
+    {
+      "label": "scale-e4-pair2",
+      "tx": "0x10d7cfa9499873ae9c990070f0011129550c44448e140dc0bba891c09a4c2c57",
+      "block": "4742839",
+      "gas": "190235",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0xd203be4f173d2dd516993338b83d1a6b295b17cb90cd48ffbb03962498a330d0",
+        "0x35538bab61d86617066b5a266f2a8344543ec7d147dc8f15edb1f391ce68bb22"
+      ]
+    },
+    {
+      "label": "scale-e5-ring",
+      "tx": "0xe001f3fd5f72cc38a62d5d4c33d2295d428aa373d04e099c40a52437952ec6af",
+      "block": "4742909",
+      "gas": "1649893",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0x88f57a73cd4f1d083812bec479a845d0e5bb855245ee6ebbaacc77fec11658d9",
+        "0x540bb57f4ccb9a36630656518638fd3433903a68ddfbce211e8076213a55c8ac",
+        "0xf004c52b4b72d767b366a046a8b3754db16e73117884ace74ea5829dc816dece",
+        "0x942bf039331b9382efe0fc056efe996ddaec85867c0a5b11538d76f15b79fbb7",
+        "0x610bb94730c6e1c3176680f51bc1ca3965e777ffee100e05404ef154535e8a06",
+        "0x5b6e2b8cad4a1dcbd8e83c2470e233d1536ff41169fae343e8222262149c85fe",
+        "0x09cc8fec606f11d623d6e5bf47725c97a4ee1cdfed1250de36cf366000fa7755",
+        "0xd28b4f46bdd7035c5658a59611559af559df094da17d2aa4c478059f81c11fb9",
+        "0xede8b6927e8093036a5c00aa44556611a04657ca15ad357653315d90feaeb96e",
+        "0x1827db92f16b82525016ec28fa81eb8309dab5f972fa93b8b251e81830457e15",
+        "0xba204e4355da0720602ff25b717a2405e8d24ca9078bcf293a8d9192a02a6e8b",
+        "0x815d19a591f8862c4b70ab2f4f3dc99c5be0346a5ecb82feabdd18323884e53a",
+        "0xd138974892c8cb6dad2c10030c75e59f5bc14bd19a6c3d185865ed5c31c171b0",
+        "0x3b0fa5aad87732c9baade0831e53dfca9fb5c4ed6013b2a434c186c9a4cfb90b",
+        "0x0d537917e0683c35f6719967a1c825c41784c2125e5806204591952cce8fd7cc",
+        "0x225eebe13f6697a1847b6a56ee93feaf376cd04b2447638ced7f50d15ee9ffd6",
+        "0x6bb09ef22339981e84dd134e5a37339ec9c1844393151cf62c7b799fa203f954",
+        "0x7fc98d7d9c99efad0f504fc3060c93c6a3220ef0d5fd24df14137846a6154c83",
+        "0x0bdbbd6a75920e39ad2ac93bdcf46971e541735fad15d77286bf83924caf4344",
+        "0x6cea65d6300a2343dd60b9b5d92eee83e94ec2f90234a3add8cf617d278b940d"
+      ]
+    },
+    {
+      "label": "scale-e5-mesh",
+      "tx": "0x91de8dcf6ba50c93d96d5e8bd5e58c24fb1a8a8ef9f48b3eaeb4bf85c5ad8a5c",
+      "block": "4742928",
+      "gas": "699909",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "11000",
+      "createTxs": [
+        "0x127ddd8b3c36f50ec8c3a6c4d47965ffa9dcbb82443b752d35bd974138701659",
+        "0x20788d9df0b88298a8f38fa160b09c00842dbf74b6e244cadb560440ad2c1a48",
+        "0xe63ca17176c658d9e7e3f33c15fc759a5b1896f03278ff0953cb8727262d4a44",
+        "0x78a7f0902a0f460d2e08459bfdbfcb15120edce2a12f4dc3fb6b56ac1965d1de",
+        "0x0a3a2c75f69f3b49d708447b121cb892b94037005ced242a70969de6e18da2df",
+        "0xd7dd7f2c0a1cae1bbcfc63a082f496a87b6db03403bfbe3dbd1962988f20b4e6",
+        "0x58dde6337f30664c2d7f653a3a336693420f77bcbac5eb8bd6f45e7e3088a4f6",
+        "0x85174b266934b63ebaecaaf12f9d7cd01db0281d2adb40bc4ca9ff8f0913badb"
+      ]
+    },
+    {
+      "label": "scale-e5-pair1",
+      "tx": "0x6de0e5f661b5aedf7f21aff108e7c9324d8812a848dad206d1c864de5a4ee560",
+      "block": "4742940",
+      "gas": "190223",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x5b9ffbc199b60824b425fdf438153f46520ecce2587b15a713ae63dee10cb608",
+        "0xbd1e6e8b4fbc08497ac2f091d59af3d88e5efa1edd3952b7fb3ebcbc2ad0518d"
+      ]
+    },
+    {
+      "label": "scale-e5-pair2",
+      "tx": "0x5320b531847f49c84d9061e354c7bb8220bc20ebf4833fa4547f44ede77a4eaa",
+      "block": "4742952",
+      "gas": "190247",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x6ff3e3b8663b78d27a46a970fc59e61da7e3590f81691bc6444de6f58bfe622c",
+        "0x25c104fda2931278d25585390661b9efb5e8fe4d4bf88cb220248b3ef23b3ed5"
+      ]
+    },
+    {
+      "label": "scale-e6-ring",
+      "tx": "0xecb921d9a8752363e81c236d64c1bb8247de19a998e55fbed9107a8839ce4c6a",
+      "block": "4743017",
+      "gas": "1649857",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0xf34dcc67f02ca06c64ec9856630044832a214b3981a2b2276b8cdf1cba77a72b",
+        "0x54a88bbca72f3ad3c8739248ff47a3e4ccca554caf700ac48031178511372205",
+        "0x9a3ac3e4ddc53d00e2e9e1510c29cfe44698daae4af78262b7b18b9414613234",
+        "0xb3d97ca69e5dbe4c731be24bbc8ff76d82366b8b68351a66f9f14cc1e9f7baf2",
+        "0x8f2ce29c6d871745a16b4869d7b1a7a30fa646d7b2b20657f3475f78384cb024",
+        "0xede2e58fb74c2335d0eff260786839497cab272c5f2808a7edb58cd994279ce8",
+        "0xbc59fd281b68bd8c660c7c4d8f6f6f8aa31cc9729714c140707f5dbf50cacdab",
+        "0x0c488cf33329ea4fbcd8de3c81107beaa4200ef61f7c2bfd5d3e8b2e3f424f58",
+        "0xb37642dca4c2c97f4120f753a511d94c93269e1d07aca364dc79379f4510c0b3",
+        "0x1f0878dc2f48f917de26b4bd6a3edc780d63272ced01149faf2a519b531a4e0c",
+        "0x93f1fbd4536c9c400bc09d841dbb5114bceacfeccbd561f30bf02b08bc555724",
+        "0x0b109cab94a9c6c0efe50ef5f8563f09cc31baa22fd1085f1b89f46a7ed51060",
+        "0xaf44830130f27717c42423ee1fd7c2585cf7c97460873fecf79e8f70452c15a4",
+        "0x08e3a69bc68bbcd7212248acc5f6a2bf8fb8f8638ce970f05dab8df1262052bd",
+        "0x974f17f75c72c9b245b22c51cd4547de8ad29ce25e127318d0e2f4e442e41c8c",
+        "0xe44316a74b66bc137f65724c233c369e9580e8a06ec2ffbf286fe08efeb6b98a",
+        "0xadf3cbb3393e26cb87fce7d6b5d4b1f199590c4c47958ffc6976060676a8c7d8",
+        "0x3081371dcff0afd03c8e448e07d647c6aea1db02673959a735179874d030b21f",
+        "0x1f3a2292bdb27372c9d4e947eed2cf52ca3beb890ee3c050cded42a75bb9d986",
+        "0x2eecd1130df7c00d85e556141a80c891287d9953e6cfee018eef5a54af9e5f82"
+      ]
+    },
+    {
+      "label": "scale-e6-mesh",
+      "tx": "0x82cb17490847d777d727b625c618dfecbc86f8feea30160eb7d8405e6e47afef",
+      "block": "4743034",
+      "gas": "702409",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "10000",
+      "createTxs": [
+        "0xb0603699b0751a4323ae467aaa0732b45dc2a7b975250d89a033a7756278e466",
+        "0x026f87a360b75ebb55aebde2e78bbceada791d925c620fc2a03c64e31dc8ee84",
+        "0x2107f207c435735d00b6b49184c4309d917d1554b76518fdc8996c83a610870f",
+        "0x5c2f3edd53cec67b5f4e4552c398722228d7b1e59884319358454fdfcd9a0e1b",
+        "0x099d32ca017d64f870530fcbf1fb717c10f5f364e951fa943b66c205f7484766",
+        "0xfb27cbf50b3fe41fecb12c219b51c2e7a45b86368b0c4d81a231841148b57dab",
+        "0x46ef1d7029746b4072852aba48c4e89ac4825d8258d1c972b84276abe892792b",
+        "0x44504da308b57cf6a4b38fa19ea346716e852b40acac8eed7c7ef9328ef7f300"
+      ]
+    },
+    {
+      "label": "scale-e6-pair1",
+      "tx": "0x30b4fea43177ad18fb74c2dfc8c0db7486659321930d75a30fc18f15c5a77c69",
+      "block": "4743046",
+      "gas": "190235",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x6f690fca4b3cae456cf24f59ca675627dae5de03954c912c9434639d680e539d",
+        "0x722820cbcb5a455159e3adc9a71af4e82b1f246303ceed8b770c9c2a28883f39"
+      ]
+    },
+    {
+      "label": "scale-e6-pair2",
+      "tx": "0xf664168e227c79d913f5efff4ee79bab1b963bd5b2f7a6f8ce28109e83ad246a",
+      "block": "4743054",
+      "gas": "190199",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x5d142ca0f78cc1f4c1ca0199ac13741f4cf2b6ac47cc8adbebde8d1f93acadc0",
+        "0xcb4dbc04787a00474b8b93abec9a4dd7572328d1e41e2a539b51832ae5f03c4f"
+      ]
+    },
+    {
+      "label": "scale-e7-ring",
+      "tx": "0xc5b4194905e6cfb5f6c2aa07c322ad01fb2b3f4235d72bbc39cedc75c19ae0a1",
+      "block": "4743120",
+      "gas": "1652273",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0x0b4a74c59ac4cb8c334120ebe602321b7229d682fede9ecaad335da32c7fbc73",
+        "0x5a653da9b123ea570937a898d4cf32c8cf89425d2fa9c34da2fbe9df474087ac",
+        "0x2b041ffc201832eddab56a4cf49b7eaebae6072d98f46582bea9c778b836b623",
+        "0xb711314b0083885f479ad91bc867883061656cf239447607f5093b89641a25ca",
+        "0x50309df21cde7644fbe8e4385226c063bffe958274c180ffb6e3e30b41985399",
+        "0x70c5641999fcd915a6d165364957bb7d6793fb2dd4b7ed89d44faee0ae5f0c13",
+        "0x41c5566510af3d7252b607f9a402fe0ffcc3e635ad0c041be122da7dad2dc13e",
+        "0xa1887c2675149a8d2920920de56259e77406ecb18c1fa47b3ff3354a12518e69",
+        "0xaf871f6897c137674c32b5c7b6eb22ea746698bdd45f2f665bde7e3ee8d91e49",
+        "0xf940ae96d3aeb694b9486fbd0146257fb03f631353fcf5cc74ee447aeda60e6e",
+        "0x9f4b6e82c12441ce25acd863d8fec9ea2ab356b30f683fae5f585dabb0ed8fda",
+        "0x568bc47292b78ab5c6b4d0a207d1f1648b7e0b7ff5396c1519e5ca4c73568a29",
+        "0xd08f9383c2d847131bcc2b07fc9658f864e256444762c34bc7a670f0ec42a126",
+        "0xa574029368e268d6db2f70afa3bff4df0b2b167bd786af64f50bc61ac61de52c",
+        "0x73a77cd2ee647384327af1091d3ba07d592f2d047a74fffd7b4d4020d5737918",
+        "0xd011505bd6a2d1cd5dccf75b895e8a6e4dac31223a005de69fc8f3644d627807",
+        "0x8aec0e0be8db2edbbf033c9551b9d8ca698f4fdec649d86ec4e3d3335bea215d",
+        "0x27c1124f91a1300ed38c302789f201753f1b9297aad6695b164f395d50d66e65",
+        "0x77e5fe74e25fa5a3be71deac6c701fa9bd444151efcc1f308754ed5797a5a42b",
+        "0xea5d1012bf782332de379325ce3297d8ac1702ee0dad1d80dacd8811d1a1650c"
+      ]
+    },
+    {
+      "label": "scale-e7-mesh",
+      "tx": "0x74b364065b6699b277822122d01860bcc48a18e43bae57e616ea0c3354c7037d",
+      "block": "4743137",
+      "gas": "725662",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "12000",
+      "createTxs": [
+        "0x4f88481f674ac0f8b88cc6a371ee77fdbfb4dfef7284231cbb9e535767e65990",
+        "0x8e5d9568e860944f70b34ab4f77dcc6e83ed416eee9fbc1716ebd63c74a9bf51",
+        "0x3e4a826518ad565ef204f215981653ab6ce4d77bde79b7f86a56c1f2217bae92",
+        "0x08604917d051f04d2939f7f39e988b692c482f298d03ba5905ce1b57d1861c7a",
+        "0xb9148f81d75eef9c8a69530dc7644083634c77863c8575feecd425ca4ec075ca",
+        "0x8e3c9543cb983435070a4a59a0ab0bfc7c83e96a9b7ae89df2eb133a7a910c04",
+        "0x1e8735d98b3c2318a4f73651c40655954ac87d959b9122da67cce4e1f00e848e",
+        "0xbf069563e919355b95be2f2b0bdc494fe6fe387c7998ecd4b7584aa5c0607831"
+      ]
+    },
+    {
+      "label": "scale-e7-pair1",
+      "tx": "0xe99e252ad53201de261b199ab5150431e2c16ee9059ee4279d362b688f0b4d1c",
+      "block": "4743150",
+      "gas": "190199",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x89e90f562e18e48028a1b4e478357edacca9d9910f60250e9fb29249818d28e7",
+        "0xddd59033da9914417507d4f433d18c19b407c8782230d84f5dc439027f96c4ce"
+      ]
+    },
+    {
+      "label": "scale-e7-pair2",
+      "tx": "0x10126d9c2e7cb9a65eac90e6a1a55d96d630b33e319e30201b78d7787a19c5f7",
+      "block": "4743163",
+      "gas": "190223",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x0052588db017fd7e19ec94e6178cabd473b0f9e8d65ae0c79814b86365b5f6d7",
+        "0xfd469b3295c21454d26ac90a5f6db09a712df0085e973a8fb0c8407965355abf"
+      ]
+    },
+    {
+      "label": "scale-e8-ring",
+      "tx": "0xb2e66a33967c5b32586f91ac7c194c087e4612972a57cf72dee430980eb3ef50",
+      "block": "4743224",
+      "gas": "1652309",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0x378f5b0de59a3fbd70b7a5908c59ce0e71ceb819b23a7445daa02693391a33ff",
+        "0x08fa9aad7a063c90e5dfa05a4db0c38cd7ecb25c1c909102d3dc2573b6f4d69d",
+        "0x61dfe45e608cab244ad053496d368bdd039f35ca805521b35115b6954a03030f",
+        "0x19770458e7bb959d7241a349c0df3d14be5b953b3706e91c8e0897311d743dba",
+        "0xc173771d3dd94527223e0ee94ca16d1bbbfc768feea5e49a1c40e6935c5b54ec",
+        "0x4a1c312d383f224c9ca0a8b750416bbf129c35543fc28d9bf15eab2ed0c56592",
+        "0xb1a58fcf4e0b8098cef2b29719e49c5073344c192a513216c0b93cc379bf3980",
+        "0x0418fb9ed07976500d17636f8fd32a70d5484f89b4a238f0246e8eb0aebf23ff",
+        "0x51c8541f4fc10da6d3d02fc5b20ca331ee7d03a1ea5a3db97390ba6b1f7f85fb",
+        "0xf15bc46c20136f4deab464824068c42d693add4476b19ad02554844d6f8e4117",
+        "0x282e343712f3a0ee1ada28d66cfb6a9e7ed1de05388b3a5e9467d1327d76f8fb",
+        "0xaaa5afd4ff85d571e676f21f34beb0ea75a319d410330eb796344674d9aabbdf",
+        "0x0e21ea3e5051839e2c87cd227b2ac0e948a034f0afc415f8827dfec43e8b30c0",
+        "0xaea7b97ac9691d3e1ea8c56fb57d42e3f5555ed4024d1c5dfa966f4ed3c24573",
+        "0x6130b53f8a9222cd9d45372089b7a64f66dea99b07b980015c7897f7ff307c84",
+        "0x99714e2e79291531ca0e3f85ae38a5485bc5aa456220ff6912771e0a0fff2fd5",
+        "0xd17e74ef752749b8b84185cae1d5c98e50cff1ab7e60e41661746e77cb8190ab",
+        "0x797e241090ad948a3e14b858b576ab2bf8dea001bc11334e7f9c0e45836ed790",
+        "0x8cae9c14b7b568e5fd525ca73cc60bab5c124a62f37f0d65129614d2f2c34876",
+        "0x309e6321432728057f4ec2bb68765db605c55e4891c08e03038ec522173f3c78"
+      ]
+    },
+    {
+      "label": "scale-e8-mesh",
+      "tx": "0x2c5769ff30ce502cfe0bafceb91a53454da59935bf50e17739d55c4c9b0a0a68",
+      "block": "4743243",
+      "gas": "710544",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "12000",
+      "createTxs": [
+        "0x71c3e8424f2b2238d395df7c246cf87d30df6ea3bfd0a5703bd6a217e5b7a62e",
+        "0x1d5abba8b84a3d89e7ef2fd87340d588ab36988f05dcb642961a809a39bafb58",
+        "0x1ed5fbf13907951c872e6f172375885c7340bb89006f3ba9a15c9e47785c26cd",
+        "0xa52e660a232f05d4532b1912d5b98ba47fa085ef92bb2205342dfac2893c81b9",
+        "0x0d7f9f94ea85647aae7c4c461d512291aa0ad67c335a97653eb15ae5f07cdd1f",
+        "0x5b35e24eb8cbbae43c613e66101374c3f39ed66e811755c93e5028b786044408",
+        "0xefa37aff64803fc49fced5d6c7bd429b8d568f5c8e32a616e6c51de53279e1e3",
+        "0xf1db85f5b8a9b064ee25196f019dce76d5a07576a1ddd71e64a152d04475a51f"
+      ]
+    },
+    {
+      "label": "scale-e8-pair1",
+      "tx": "0x36fea0b8773d0fd61ac05b3e13656295c62b3cc113a21f5c1cd6059291291849",
+      "block": "4743256",
+      "gas": "190211",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0xdb0a3237db609fe7fde212c7f46816490903a05e305fb4156641d61dbe5cfb64",
+        "0xe454db1518e6cb9d8d7d67b2eb77c6a62100c70a491b4cdbfcb53aeaf5ad8619"
+      ]
+    },
+    {
+      "label": "scale-e8-pair2",
+      "tx": "0x83fdbfbb9836e8690981f82b59f4ddf250d2134b83c478d8bedee7a294310696",
+      "block": "4743266",
+      "gas": "190235",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x23bd9e501aa3f4753e40007e295090035164892deba455a18cba47597e384fd8",
+        "0x54113296b9aa399c5b2fd1960cd04ffa76cbb418948fb932681b5fcc0b7c80e6"
+      ]
+    },
+    {
+      "label": "scale-e9-ring",
+      "tx": "0x3f9b0eb0eaf45765ffde00047875c287a8e6c18ee7df032592ba8c6b059fce61",
+      "block": "4743330",
+      "gas": "1652273",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0x85ed3cde52ae4ea3b7901ea3d6d5fec65d2f66edb119a247bdd4cad7c373f12f",
+        "0x04db58d735b7eab775d0152b248af58bb9a26090b86d53b6ff68c77e94a2273b",
+        "0xa2ed1610a992205f6d65ff4340855b2887926cc085d94a8391e54278e839677f",
+        "0x747742de7205b5ece85b7e80e34239dadd307d7704b1538c09b0d1276becbfec",
+        "0xcaeb6419c4eaf158022995bc7820150c65bda306d35147a4a451e5d6f1abf3f5",
+        "0xed492ef8dd872176bc6ea3ef51687f65da0564b35ffe82a10049589b94f39b30",
+        "0x95345849509581600882d15c7faa5a95088ed7f2c53ee0622aba411a8428fd83",
+        "0x0ef46563d7014c1b9fc3752a4f1389e8f2a283fa3ee76b05ada69280cb23c55d",
+        "0xcc8fa67c63cd0dcc4821324cb6120ea235493989839162af3b65799c882e5593",
+        "0xc2a3bc2e421375dfddcb01a01dc1fea02bf425df6c5a80750d216f4d269fca4c",
+        "0x0bbf761e7231e4a67860e359e50fb709f2b527525005fd4278dbed64866bc27d",
+        "0xf1ce9ca038ae23ae958cc8589da7395cf41fc2d5789bc57da6f260dbf1715374",
+        "0xea5acca6aba795caab0f789d103e6ad0ee21033717d29683e5f545cfe59f878c",
+        "0xb57c66b57ef0ef299cf0e885120e8ecf5d8680dc9c51f6af796c83b44a25e2be",
+        "0xe52dc45c4735e77d87d48771e7faa3681de7851fdb901dca15bd1e0c70df9629",
+        "0xc0e326ab6db6d7dd3d67b519b294afe3944441986122646c9350d1761e4f903d",
+        "0x13af3565e91665bfbb37b7b1a698debf423358494bd335cabe035c30755dfd95",
+        "0x7a8bc04e932a88d96e6a5d5a143b24a9c9e4afb3718171234c731450669b2bd9",
+        "0xa66ed9e4306ed9d012c910701d3bfe41e3606da9c88b4bcff63c29ea9ade27e4",
+        "0x738e42490ff57c253755ec83128902576a4b173d70cb2a208532059bec5b914e"
+      ]
+    },
+    {
+      "label": "scale-e9-mesh",
+      "tx": "0x2f7fb70e75609823ca98b55e638186312f70080dbbfd8e7eceddb54048aca027",
+      "block": "4743344",
+      "gas": "702409",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "11000",
+      "createTxs": [
+        "0x1e46a127e6e710cda7e70049bd8d68b21a88a653f8cf37e0f3fc0f4a9c6091d7",
+        "0x76eef677d893cf1ba27292ff8291e411eea7139b15de9aa825f5224d2b5e91cf",
+        "0x203247ea7b8a02bdba3a6e068cbe6851ba97c245f6f9acc1175d66cbf6b96b3f",
+        "0x762df5b688f42afd6d0bef5941e826fd626b2c0733ce32a84f190839fbb6822a",
+        "0x4717930171cff4b83ee494f3a0b2e4a9885503456bb63bc383ffef0f840a749d",
+        "0xaeef1e3559f8dbda708ac997dcc8b5fe8ca30165c56021e5933cd315bfb2a5b7",
+        "0x1fb542228136356ed4fa7e8c7b9361271ac3422cfd5740e85484de97a6103630",
+        "0xa03c9d65a362164dea5a1764094522ecbed2f10f5f5e5b1418bd51032c8f4cb5"
+      ]
+    },
+    {
+      "label": "scale-e9-pair1",
+      "tx": "0xe023334161699430b4252156421b05387982e75cf09f9b804bfd65ff10f58d6a",
+      "block": "4743356",
+      "gas": "190235",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0xb3bc06e044eb24b03b9378cb40717ea8b5867889691592406a920b415c3e0e60",
+        "0x414cf99dfecacee4a44a59d1323b36c8a1541a4ef5b0eb0972e161fbd4ab7668"
+      ]
+    },
+    {
+      "label": "scale-e9-pair2",
+      "tx": "0x39d57aed487a2cf1e66483f4684ffcb25db2a52e221e5c77cdfd36589b622682",
+      "block": "4743364",
+      "gas": "190223",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0xa02d820dfeedc2305fd3c02b1f44591c92de59e51ab451f4ee514493c6458010",
+        "0xb91d217313ac88dfca4a04945348e876827a54253d54fe6258ef4e7c338d0969"
+      ]
+    },
+    {
+      "label": "scale-e10-ring",
+      "tx": "0xddf550f43c82a3319872532ce0a4d8c3345fe52c44a1f5f2d07d4e371ef5c81c",
+      "block": "4743425",
+      "gas": "1649737",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0x3ddd8b3c79b34eb0803710ae1c5e63722ad053920697adc9648ab121db85f0f7",
+        "0x85db87e005a18a6201fb4e94b7abb51c2713cdd3cf95e3b1e1050bd7327bd45d",
+        "0xa29819f9591b980d1c69b78792e57823dd4139b461036c93b64be44e1360d59e",
+        "0x01abd1010c4ec3370254e83f6a6556611f1e223f773a45a7a3c1f73dbceeddc6",
+        "0x0742f898db377365e6d0721d41fdc75f7172e3c45140922be0f55294f567640f",
+        "0x83c23f9e339ba22dbcfaa5263c5f5471a5a58236e356cf3437ef8abf21dc000d",
+        "0xaa49f3fcc90a6d1bbc1160692b031a161dbabe2efa8175ab85f17a6fa9ff7aad",
+        "0x71880f227fb461ea74e1188f15349511976bb600614c04d6ba88ee194834aa6e",
+        "0x487f96a7d0c82c85d00e5875f9c43fad1086b1dd24b83b2d3cae4e562e804017",
+        "0x8674da7d530e386f9e671b581bc3a98213d26d5ede976a47446711ace66d730f",
+        "0x038664a67b2d1766ae0299a851b598e21ef3e9e3b42835b2a8621952638441bf",
+        "0x76c1ce5b80ee4782c5094b98eaea899952b938eb5647ab9837592ae2034e773a",
+        "0x08712181515ecc49b41efd797a583f2d75a919bf075f3763f19e0c8a41da4787",
+        "0xc709c6fb082be0c1f3d184d15a8ca156ef4dfc8772e0ff3a605edc3c9db160dd",
+        "0x50971f176fb555c4a65c89868f6198383d2408b2565621d5f06f29fd96c0acef",
+        "0x75298567de24d2a29f9cd2cad80e4e9bc0db298d772a2419eb9836767d5b0068",
+        "0xb4a0e500436c0d62ad18fa826f354ecf8a6c51260b38d4b4dc0f6f9e03ffd7b9",
+        "0x272c0fbcdc2d1a4235ead4288ff9ed32a75c2e2e1c5c8bc9e6619d0205d3fa22",
+        "0xbfc14234f9e78fd39853086993887a50c8e6ca2e1ceb35d115da388b85a8b567",
+        "0xd400aec02d3f92bd7addd2de304b5475b2e1640932691474305a9007f6e95f77"
+      ]
+    },
+    {
+      "label": "scale-e10-mesh",
+      "tx": "0x2b46af4a1723bf401663f8cb015c095ae1545085ba466dc667306d0b461961e0",
+      "block": "4743445",
+      "gas": "699909",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "10000",
+      "createTxs": [
+        "0x1dba02dc2509a12fa4631fe43dc3f5a594514e1a7a6ba0110337363a170eae94",
+        "0x3526707f96ec147904b5085828153992912e9339784b5999e63fae3dd72a7fa9",
+        "0xa203d3a00c8b2d5808dd0f29f03c5dbc1ca792460f6fff2c1cd2b021082556a1",
+        "0xaef5e906e80784a028eab0e44c53bd6f7a80a289bc58a5023c6ae715cdb208d5",
+        "0x4e6dc41caacbd2e63a09d065286cc83cfd376f814edaa507fa4f55e625bc8490",
+        "0x7dce53f40b72ddb8b5ef7c5b0b2c2d5bd8eb52ea408df56de325747a846aba1a",
+        "0x7feceec817b849000ab89a3eafafa176ecbb29eed8abcc5025b506e9c82ec208",
+        "0xba6b524c05b02961c45729921f75bcbc87e9eaed23dc10308663be314e74cc7c"
+      ]
+    },
+    {
+      "label": "scale-e10-pair1",
+      "tx": "0x49a4434951a1215af6526d4c1a135f009bf119c57544bfc339f3d7243deea5c2",
+      "block": "4743458",
+      "gas": "187735",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0xc4664978325f06bd5ba47a2449ed18789b1bb05df2acc113c5645ac637a11f17",
+        "0xfa382c3f9e4636622ffdae24a862c421260c9d1586e5c9024f99ab08ce63a2d2"
+      ]
+    },
+    {
+      "label": "scale-e10-pair2",
+      "tx": "0x05bb5b96c2323126c201958546e3380cf114cc21fa03f2877de0a9671de2df36",
+      "block": "4743467",
+      "gas": "190235",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x5f80ad4ced3257bec777c7a41e1306b89d5ce6a05631aab88533db1edc95280e",
+        "0xf409e3ed079080b9e3b85fb6e3b7efaf1715dd312b92a19fa0f44c448f00fb73"
+      ]
+    },
+    {
+      "label": "scale-e11-ring",
+      "tx": "0xf3746ba36f2339d990d5533f8b0069ef7a6179db02dacb4ba9254b59034bf972",
+      "block": "4743540",
+      "gas": "1649833",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0x53bc8538e52ebd24661c1a817e7dbc853907f6d1b70ba9a65f6e6c4f0738b183",
+        "0x8f3ceca31ad4d8f747e6485d73ac0948db6b919b5f88d387a271dc65c637c2ba",
+        "0x1f69956e119a0b81ab36889bfe6159281f971ba41ddadd6bd5c09400283e2175",
+        "0xc754b8fa8553a5c0dfebc0ee20aafe2965cf6c993bc52cbb41406e00c7230638",
+        "0x8b5475cad1a707c009e4dd570fafbcccb9a33239f3e985e46b6c608123b49841",
+        "0xcea6d64ac6883bef3162dc6a454208594a5e586348df6b6f386fcf8102b4967e",
+        "0xbb5063f314d0f6b882690233f6dd4e1a673553c2d168f154ea5d76333ab5b9de",
+        "0xce807dd999ce7c5d5231e62d30e34cdbf4e41fd063e84e492521390ce97b50dd",
+        "0xa152b61c8922a5fab0c116f8c80655c7abbb5251ff90de6719b1a78b46836159",
+        "0xa169876ef666ffb4dca1cd7167bd2f44897216dbdb368844093c6e5e99ff09f4",
+        "0x9112c5f995288a1e1fe1fbe0170c4de69e7b1d35f4d66a73eafef93db749fb99",
+        "0xe3a8a6f6e7df0b062e117983461f5b1bfa305ae796c03ecea36c8275085062b2",
+        "0x8f7d22dd2e4c936b7e27af9229199e4cac0e839d5e8f989eeaf97ed78fa72abc",
+        "0xbb1087f906c77145cbd717f3bc4ca1fc687a2369e1a0a9eef15ec84ab37bdbef",
+        "0x852dd7748264b7e04b50bc1991a76c4fc4d242136d6716c4a300a550d1fbc11d",
+        "0x8ec2cc4942c4fd58077968946427ba233f456a9f4d867d535590634b0eabb9eb",
+        "0xaf54065577909627f0739fb2594e57b8cc78161214d54ca86e9a4a146b6e2dea",
+        "0xb26dda746d0f0150833a5c98447fbe25ab3463dcc69443993027d24714d236b8",
+        "0xdadef50b15adbc172f96a4bd33c68f172a7e325cee5e88e2ea72c9b3f13a03d8",
+        "0x882e199b6c35cda6d718da5db90680e4d9aa236723aaf2414c2894e3971b226b"
+      ]
+    },
+    {
+      "label": "scale-e11-mesh",
+      "tx": "0xca7074ccb0dfa1727e72592b441ada3a74794c7ee47de8f1d235681cc146bd21",
+      "block": "4743555",
+      "gas": "723126",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "12000",
+      "createTxs": [
+        "0x5510ff384b6984d62fcc54eb4822ec4e720dad2b6d6b0e7c27d74af06925db82",
+        "0xfda47433c7a2d92beebeccb4239dfc0b9c9f52d8ac11522cc0e7f80bf0b6f4ec",
+        "0x45009d021f214741b03dc6af0de52a52c8ffd36214e8cc069ec77ca3c67512c9",
+        "0x21ca18e69cbb4bc464c90d75e998782b9ca4f86203b1f964baededc3b315155f",
+        "0x569cd0338541ba3de34c09c5f8839de7efbdb0b9b8db71b630c93f0b9588f0fc",
+        "0xced683caec11bde242442994d9f645b1397e56572297fbc5820c949ce843c660",
+        "0x24c48853ac275d6349cc12d4240995a818445ac4dc65e9f80ffa5b4832a218bd",
+        "0x0f3325f6755f2cf6b689f0f5e4da36142f3756161866a014498b19d97cad16fc"
+      ]
+    },
+    {
+      "label": "scale-e11-pair1",
+      "tx": "0x1d4d461f50326a0bd790f6f2ed386945786b3072d064eca41d5401eabbd06c35",
+      "block": "4743568",
+      "gas": "190223",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0xf32dd43e3de82e51a04dd9949c1d3f0c65995485aa8cea9772c802f9f3e2bbbe",
+        "0x8be5475279385a17114cf5a788ba2e7465b50f390bdc7905778b8d26947bb2c3"
+      ]
+    },
+    {
+      "label": "scale-e11-pair2",
+      "tx": "0xb7c37dba6408676b43e73529f415935e0580c8155b16c48580f834890eca6886",
+      "block": "4743581",
+      "gas": "190247",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x447f5e14b92145949fe752c5a8a67f239d6f2bdf49b9f8a4da5a0ba6a75a7a11",
+        "0xa2977faa30071f62ae8ac11db35eb661402917fcbc69dc373b2c709036c86b68"
+      ]
+    },
+    {
+      "label": "scale-e12-ring",
+      "tx": "0x96854be12138eeb3ae15fb259e891f47796ff710617be3c5833d477fa5439dca",
+      "block": "4743631",
+      "gas": "1652357",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0x1f9e68b86383f46867ddd7e79f3cf5d67ff275cd78e3e68419271002ae6914c7",
+        "0x35c5dbde61f9192e3dafde01f6ab16592bcced93cc438a71d715149437f7b135",
+        "0x300ce46b070f93dfc11e131f32963aa5c1418d5cb7ceff54ec6be5f99b4dad7f",
+        "0xc80edf7b6b7fb7f582d892581fb6e5aa02879ee41deffac58d886cb75cc85073",
+        "0x798e1ccf24ee56f0d3467a1adac846c11e3e8ab217237c5b8c62952f882690f0",
+        "0x2717722a2d6f9193b517c4181fff3ef8a44d93d89fc8557c27995e77c0f7329f",
+        "0x5be4c37978f706838239aafef6ba074c369dab825b80946e3319cf7e8384a71e",
+        "0xfecfd678ea0638c5c1360ef838a3fbe73e82e078e1e1be145184809c458ece13",
+        "0x839d4121011c38ca1e332b4c3f621b354f4fb7177f624391a5fe29bafc59faa0",
+        "0x536e52274bc8a50a3d360f1cde7fdd633ac635e67a0f8868552eda2df3537e4d",
+        "0x7af8f8a707ea445ac03bee61df1f00e5ea4671c5f0e5508bcf31f4445da4f2eb",
+        "0x5e2250054499c899a154d6d8ba7922b4e6dc61752ed9d81a7175bb770f0b0f70",
+        "0xca394af810890c525ea513b1a164bebd68e9231e0eb3a955608a3f7563eafbcd",
+        "0xa532f967e505fc5385cf180de1e80294745a3a1998d8fe9e1d55c639099bfcff",
+        "0xc0c50e4bd1fabe818dfbec52e3d2aaf8620755257e22456ad884b29943061986",
+        "0x51c4fcf41eb2635edb8694e4a99855b033a5cde1d6746d7061109c74000129ca",
+        "0x68ec5878a6d84c3e967cb7701b539751afc0a172e37e69cb51407bf600cf3835",
+        "0x126068abc13f204da37d09686da69658727d96b50f89e699f07bd3cb2357c1b3",
+        "0x736fc971176f0697789fc1fb3c967878bb1d8d48073f282a9e580dbdd67bbb0e",
+        "0x916b926e326f8d2050ab4172b4a53319c6ffa3783e76ec14a37f98b04f375aa2"
+      ]
+    },
+    {
+      "label": "scale-e12-mesh",
+      "tx": "0x1825b9e82d1bb62770230440856784f82bafe0f93a340687fd89faa0f73cb63b",
+      "block": "4743648",
+      "gas": "708056",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "12000",
+      "createTxs": [
+        "0xb54b480c1860ef04fc0f143284db3196ae50e6c961d23c25318fed31c29b369d",
+        "0x2f24708ae7502e8d3e0927648ef2c89bd4c339edf02d4b6a8580f6a3184994ef",
+        "0x95d896ca5bc609ff9c665bdc344f3dfb4d9c6ff5a11094c2ac7f9f8e65e85184",
+        "0x4f745db2be580c748c331178985aafc67d0833159a3ca782597cba6999b94dc7",
+        "0xdff826c8e0cba4999d000b0ba81160641a6321e3493913f7831f362eaeb0c5a0",
+        "0x67b2d74909ed8d9120394ba027cd98342879123828be24bb723f5ab64bf03ea6",
+        "0xdc27c414a921d320e233bb00de541020aea137975e0ad211d4dfa2b313009866",
+        "0xb1e805b1b1c38023a37f13f8c0c1334c878e089470889112904d055778a1c768"
+      ]
+    },
+    {
+      "label": "scale-e12-pair1",
+      "tx": "0x29bea863dde18a5c39f36c935c689656f4652d8a51870413880b8332883312c4",
+      "block": "4743661",
+      "gas": "190247",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x4a6cae01088c67148b48ba408dd65a514c3f078fd3209d3eea5e6d85bee89da0",
+        "0xe322fa5fa3ba0eed4bdff5bb4183445d18b491ebc7e64acdfaaf921565e9c6b0"
+      ]
+    },
+    {
+      "label": "scale-e12-pair2",
+      "tx": "0x5df080d6c8a83d1f0b7c645d75591c4527478ccaf0557d02a8251177977cf879",
+      "block": "4743673",
+      "gas": "190247",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x8fd97a4e5a768ee61cb3831b7fa455dfeb8f14afab5ba49a4664bc33e55c67b8",
+        "0x5e38846e8e0461b1fc239fa60fab9af99bae9448f0e96191474c75a255009dfd"
+      ]
+    },
+    {
+      "label": "scale-e13-ring",
+      "tx": "0x2d03e3134a8e818c5b41bb7a26026ce873274a1a2cb50bd7144f148e6c5a3d94",
+      "block": "4743758",
+      "gas": "1652357",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0xe73167ae6ddf28511a0f3304ad4b7257af75cd15a27741b8199d0aa1bd9f913d",
+        "0x37493582b61f36c27ee4a0f40d445e43fb70a6fa692409e105f91b8adc6bdf19",
+        "0xe39f24877e017f8bf6f1afefb576095673591907809af51222ffc3cd4adda0e2",
+        "0x2a4b4209d615b12f277eb6decfb7a20242b330e5af775fed2f22d28429e094d2",
+        "0xc702c8820f8f1a4aaf23001c0756e6b0e254d23d83b63799071bcdc944c08d6f",
+        "0xa59244967c95c3820028fc08b39c923c15025607276a6388b8c0ce7deb78b557",
+        "0x97b16a15613e5d21ec79abfa62e41601b0eb3943ac17c44551441235bac9857e",
+        "0x7843d70010c312c7b83ea5f25fb03e02eff4556ba179f64b04ff0a30ae7e7914",
+        "0x98c41e781e86f08050de77432da1408b053255e6bb3495dbaf0a9a5f2f44168c",
+        "0xcb61e6a5f3bb6613b2643f53faca11bd35b2c341f4dae8a9232ca4180196ee2e",
+        "0xdce343d1a5bfde24b86ea3cabc56eb42e16500cb38fa9068b0820a01e6815dc5",
+        "0x9b86484eb4852bb25d7a27477771825fe8f0a6cf769c69eeb1291ea44287887b",
+        "0x61c78209711fd85cecdd8862d66e0945df12488080632e6efef8fd4dee493b53",
+        "0xeeed9aed8eee058c669f5156eb6f3ca1be756a316e7312c9046d48df6fdee6fa",
+        "0xe56da266acae274a2ac6e663f8371a3db1ba1c055062ff238386ffcabd86cd7e",
+        "0x9bc6a09fe0b2de1c3f7dc6531eac74c0991c9889342b403d80b1cf7b172b8578",
+        "0xf32e9e49f60a9f8448b3cefc93eeb0692725ce3ad3be7df75decd38f9fa6d4c1",
+        "0xe70e5c577e453d0f224eed720fefedc4293d7ccf656ce012d0080e4a1b4f673f",
+        "0x8fdc6cc2d873c1eee8d97a605b0852a6bb559ac7bed0f9d22954f7e635b3675f",
+        "0xb59c70dfe5a2a8db08e7a5edc926a6847daac94b6e7e3773e4cb45d38fdcb960"
+      ]
+    },
+    {
+      "label": "scale-e13-mesh",
+      "tx": "0xce6e665d146da73b1cb2c875ab184f1effc00d861fde757e7a56569965f4e5a5",
+      "block": "4743778",
+      "gas": "702421",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "11000",
+      "createTxs": [
+        "0x117fd1817067ece23773f760d6ec2a951e30c5f8bf28300f14258b46e1ed5fa9",
+        "0xa3db8b2a6f1cccb5b1e58a37fae1a7a25965536b9735cf1879ade2b576694a74",
+        "0x08319dc1af600a673bf7c4ecbed1a0e32c697d8135b0ae3b0ea6493633e1489b",
+        "0x9e0602bb86a98e5f5a053515710a54537bb2bd964e57a0cf750c9ef89cae1da5",
+        "0xbaf488b29cf8e405d471391b77b9de8458487fa927b22502697ddcdc94d63ee6",
+        "0x7fedb2012e4f026921b7ccd9b5c497fd5d9b3d2ac6a4e5d025d5cbe3acf2eefe",
+        "0x787dc5baaeb7f2c99f2dc8c46518a43b768328d01bcbf0fd2f971f9da794c4fb",
+        "0x8abd3bda0a772d7e302be3944b28e9476e4684c36c3ee8e9ee497d13a64834c4"
+      ]
+    },
+    {
+      "label": "scale-e13-pair1",
+      "tx": "0xa844df0a119709b00270a9af547082c1bcbc68015352b1d460abf60174b5a947",
+      "block": "4743788",
+      "gas": "190235",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x6fc5b8aa48f458245973c7a8557dda24e71eea1d23685e8c3d83536a3a150964",
+        "0xa499af8bc8bb4099d723e512822264d5a199cc329f0d59ccab7efb7e5b8df31b"
+      ]
+    },
+    {
+      "label": "scale-e13-pair2",
+      "tx": "0x0b304fdd764461d22ac7643f8790df54a1b517c1cad819e7db64a363710459ba",
+      "block": "4743800",
+      "gas": "190247",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0xae25876db228d3f3d8bf36efc2ccd8bbc051ea65aedc5b875ec0197a902ba910",
+        "0xa53e97bccc6f47d3a767f5aa591ccf04dd9e0a96cdd06cf262368e64bb8d3b99"
+      ]
+    },
+    {
+      "label": "scale-e14-ring",
+      "tx": "0x57964f9d2449cacf44481234b81f436b022867e66bbf0a46eb27c6d4e3c79dca",
+      "block": "4743863",
+      "gas": "1652321",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0x14a70c38065e343642ac17dc55a07dc998aa9c72deeb5cd694a97e758828aa32",
+        "0x8c4157f6e0e9d1e0027405810f1c9c583eabcc0fa2facc42fd679759da0bc39a",
+        "0x7b143927847532b0b43c8f37c3b5262fa1b77ca93e3a9fe316f71137951e251c",
+        "0xe1c11459b46700b3122b9d90d767d2c9901e55969b3fa7d48dd7b048c3e3d0ad",
+        "0xd75b9126873b242a897e32ff548ee214a0ad255f7137fdca71564ea0f0331277",
+        "0x64280f0abc427f84ecabbd76a1195f105da0dc9f9a45f046ed6f99887abb8adc",
+        "0xad978fad0de4a019ee35e9b2b89f518ef66b1751408b7cbb366592348d54701f",
+        "0x3d06d7466b137999d1ad0016e4c9f55724f0801688579b7b03d66b6aa95eb9ae",
+        "0x6ba9d11b03ebf2689fbd7745ef5911813ff784c41d46a51e8b3c34a832d2b7ec",
+        "0xa849a569658b1fc44362b1ac42cfe4db4032b3f6933be5b4953fa62b27a7f82e",
+        "0x40bb0fd9d793835d90b55ec8169ae488216964ebbd624bd420834a8c76df730c",
+        "0x091e9b19d6dbe6976692b0de45c8ef0e23831a70aaa3d1f842a63376d768d385",
+        "0x163b991f6e0285e9c94965eda2289f3cb9b2f3f68e8d86bbc1e11ba12074f5d5",
+        "0x9122a16e79be388878a8b20230e15d31b3cf1def56a02dc3455c239cee934060",
+        "0x97e6e43c29f2bf481575be7e68d285767b501c0d7f1ed44386bcbb90376e12ae",
+        "0x8c3888f777ebcf93596b2071aef9bb5dcfc8a6a0c75cb9220c5f5d38b51bdb71",
+        "0x1b089dab32bad4c39b604ade4c6694f72481094b5f97c7cc502e9bea068341ef",
+        "0x7c83f9c966448227219f0271c9c33afe5207bb9b43cef45ba634267fc7314d6f",
+        "0x8f5a22fc2f9141abe3c01a458105fb82574d7083227c875fba9c4bcad0ec85de",
+        "0xeaa5d967cde904ec6edd418a56dddf881c643c3a042430ce930950e0ef949db1"
+      ]
+    },
+    {
+      "label": "scale-e14-mesh",
+      "tx": "0xa5d809e74c8fdceffd27f641f2298b189919b140fbcdc3d22ae51274efb4efd4",
+      "block": "4743890",
+      "gas": "702409",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "10000",
+      "createTxs": [
+        "0x5d9895ff047378467134528af842b3083f61671c3c80185f461494e22bb17631",
+        "0x1b53e61308e1493e49917d8c12cfdf2bd87a303fa16a34bd99d56ca96470da5d",
+        "0xc513f71b2139804a336f7ce76f2e2e45faaea9800221f3870e7ee7b5fb35fe69",
+        "0xbdc2047709f7acfb21c3edf103428ab7ff02feba54595114a27f77f0298cb107",
+        "0x04cd63c6bc4736014e3e28313c38d8a3ab2352ac2116299f9a0680c0012f5fd4",
+        "0xa573f88bd9fbe6676e7bc0196c24f25f1f5f416e85e1c42c58f037d3cadf5e8f",
+        "0x291ac09146c0a7ee554888e11c0f95dbde9edb6922e537b5b9fcc2b716217e0d",
+        "0x4f28e5735f339515064910bbf0374eb359618d7b2f93156cfd441da3a23f25d0"
+      ]
+    },
+    {
+      "label": "scale-e14-pair1",
+      "tx": "0x61ee5c8ee9b791bf8d0bda0d5b42fdb8f05a6da76f28d67496d3fd365a7bd53a",
+      "block": "4743899",
+      "gas": "190247",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0xd2e2e55277718d5657cc91fd68ed70815c1b633f0154e4708b83fb344f6ab496",
+        "0x4f081925c89e0765e2bbd7158850453570ad4d4e62ebc5c37ec719ecbf082cbc"
+      ]
+    },
+    {
+      "label": "scale-e14-pair2",
+      "tx": "0xefa6480ad446ae9fd85b16e4a9b21c620ee0d1c4031702be77a5bfa322c2588c",
+      "block": "4743909",
+      "gas": "190235",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x953ed4baa663a63bc6d4e36f804b3caf6d5b6f08763c7cf4ceb15e1abfd90811",
+        "0x17e6d66f7c249b74bb6992ddc781a64c3cb169a6e5be9834cdb9642b69d42edf"
+      ]
+    },
+    {
+      "label": "scale-e15-ring",
+      "tx": "0xe6c98a19bb460429e90588651f85c9b98d45be02d5c1da4490b07dd749283b65",
+      "block": "4743975",
+      "gas": "1649857",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0xd2876e2ee25d54bfb53d164e650aa05f6b5a501c9c19bc1d076368829b2bb5db",
+        "0x301d1f1b19513f39245b83181ba12991c1747c375166117218307552a89f6f58",
+        "0xabf2a22c32f93b80b3ed0e90f3d8e18f72f2b6664438c6928b27fb8384bb6b4c",
+        "0x7b3969b2938ca8572caccc6793ca563d30bc9c774c0a1fa5961efde2558f85c4",
+        "0x22975158c6902fb9d556a7cce14509c314cb1102ea9411cac41b419f054138a7",
+        "0xb43d08c0130ae69971e1c69e0d1f5f8f21a40cb966045ff8ce4dcbf7a9bfe89c",
+        "0xbd60e4be34eccc8c6edad66a14e0aa787958c041c0b9f7f0891442c181d437b4",
+        "0x71bb50dc280865b33eb6d30a7163719e090bc6fe1d4e1befcb528ea6b4e94306",
+        "0x80d17d53ed191f12fdb34e10c90b03b836b3ac80c3313d9beafb280de8880829",
+        "0x977fc91a9bc2bb24c0bc2c03fe6dc6fa462dbfb126ba709d65a0dc9483963146",
+        "0x35930f3f650635facab433afd891d260c8ee7b8ddc17c6889f1c3422fa9a54bc",
+        "0x453d541cb5a64147aa49997280336356b6468e339c45aa88400ae001ee9b6bf1",
+        "0x2338c421f546a07e4e625d2d4c20934da38212148eabe511aae814f631d7bffa",
+        "0x2f8cdd741e0c0bf5e1f61b320bd3fdc27d68d5e5bc621bd5620afea4ae7598e2",
+        "0x42ea810c4b5591e21396d9ae9ba5ecc866d98b07d66895ae109dc5a2d96a18d2",
+        "0xcdd90316eb900d4c701080cdf0453f6e45e0aa3389b640638f8d12cc1a09f69d",
+        "0xe19e24a91a7111934fbd79ca404cc0bffadef3334bf1926c1a5aa55f2e837735",
+        "0x36dc1828647e1edcdf2c64b82e40950f0149dcfb702de88ad0b8f63e46676299",
+        "0x07d49e9a1fdbbbea138f17ee9b0b4f59ad5408fa239ad50bc45467795e10ecbd",
+        "0xcf3797037c71fd1c441156908b88363897dedf17ba324027c2e7f3d85fc461e0"
+      ]
+    },
+    {
+      "label": "scale-e15-mesh",
+      "tx": "0x8a94806089ccfb0ae38d61a2c012c6e1a418f56a0a0397025884de172023c564",
+      "block": "4743994",
+      "gas": "725686",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "12000",
+      "createTxs": [
+        "0xa290af7d42e40b543248c9d26d037ce58664e0158cae874a7165a29b8c5c5192",
+        "0x629435f8d5997f0dd87cc48c306687ee78e2e821a57a165dbaff291d727b46e4",
+        "0x5a0c98553cd622a8ac23dfa15992c50a38a3079150e2a90c4ae530e5989f9261",
+        "0xc89e47f1f88713610eec9a05ebf0524080daf0360fe2c5acdb4e991a15574a53",
+        "0x06f06393b76222314bebfc37f7d6e4f45697a5beada8e0715920320be808fb51",
+        "0xe296b367e88bf8e3743525a36b939284c5d2a15a2655b63acf9cec6cdffee232",
+        "0xc33445cce92e4a3f5a2382e2bc9376c55622d7e61131d7413d14d89775225b66",
+        "0xfde6cc5dc67725806884ac83d4115b28ec285aff7ad6c1da31ced5a0c7ff4cbb"
+      ]
+    },
+    {
+      "label": "scale-e15-pair1",
+      "tx": "0xdc5725d3b89ff0e19592d4e5c0c86bf22a9108604dfe32e3bb897bd27d44999d",
+      "block": "4744007",
+      "gas": "190247",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x763aa35579110247f93504d1dcd1bd424d13647946dff098de675d2ebba7c9c2",
+        "0x67e49973b901c8b72c86bbb1df653a8447298e1fc9865103f943056e0fdfe144"
+      ]
+    },
+    {
+      "label": "scale-e15-pair2",
+      "tx": "0x9d7196435a918556426f347165fcd3b5ea2b6ba09d2828fe80b52ee1bb5f0b25",
+      "block": "4744013",
+      "gas": "190199",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x78361b8ed473b159b74895bf133d8d6a86481920f0b886204b7248c34e4e4ad4",
+        "0x05247912cd6577075f5f918fc9c00d9ef8759e932baccc3659a345618674a451"
+      ]
+    },
+    {
+      "label": "scale-e16-ring",
+      "tx": "0xa004b79cc8fd5c84f54ceb5a666a7502aa3bf8a76c6f573c4692cc90564e6275",
+      "block": "4744082",
+      "gas": "1649833",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0x396ffb78442b90276886dda2cc11df8d3a5e0b0655cf5aec04be78dd0e51131e",
+        "0x0f2ddae537d2a84cb308fa826e59c8d36fc917febba2a1006c0011c24827bae0",
+        "0x5808247f92ce9c691435951cb9c86a9bf9c62c3ee407fc74a79da8ea5700cb14",
+        "0xdc4021d6a5ec6209b2e377206c1854106981ace432fac7683ef48009c2c3247b",
+        "0x26536b54cda974aaf638cb12c816a823e15251b75b9fdaadd842bd7b3e12d417",
+        "0xa0c3efd1880345cc50517ab5d99ace63cd22f8079e094825fabc1caa30c931d9",
+        "0x5861b60b789cfb59625b25a5d390c2524b8ffe997e87aa1e4e5cdcb752257e92",
+        "0xae6ea33991449100674cd153c4fb4bb7ef51992eebc153711fa2392c4fd830e9",
+        "0x3255bd987f7ceb9436b3f5f538b4f7d0c374e6019217d0893802d9df4f8c396f",
+        "0x30d26fb0c5f878bc1103302f52b08540b0fc03d2e957e93993e74965ce32d0d2",
+        "0x67363dd6d31d2b9178b855a6f00efd7e448684f319db153d841f3da23560ede6",
+        "0xbf1ba007f2b24f7a7684026720ac8a406b8d861e4109ee3282915feba389771d",
+        "0x63d408e5f5cf723ba3ae5cd1b46e087c130701bb19827c0e8692fde47ebe0798",
+        "0x6b82f1b2206fd9735e63bc23e028d26d9638ea9e10bd71fad7ddaa5d3f6d28a5",
+        "0x4916844caebea7c084dbbf28eabf877d559c9a068455ac8aeb284a81dc3248e2",
+        "0x02e71bbe598ccc054ae76becab64c9166a66782ad092e78c013414b700e725b3",
+        "0x3981acba1949fb88e35cd636f5efd871c4066d77aec1fca543929f30082ac769",
+        "0x5cdfd973a601eae7f724326d911f740c82a3de717ead9701f134dd5885ecac3b",
+        "0xabfc6c129dc8768f7a93adb0434cafde9a9bce54c64aa6eb8a71c8b4c41fcb12",
+        "0xa1c5d4706f0cb53d7fcd13cdd75dbd10565ed9cd9476d2a2113428fc8f816e9c"
+      ]
+    },
+    {
+      "label": "scale-e16-mesh",
+      "tx": "0xb7a68e67bd7cf0cea94e5b4cb025e3adbea428560c79cfdbd31246838e942bf3",
+      "block": "4744102",
+      "gas": "710436",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "12000",
+      "createTxs": [
+        "0x38ce16573cf82731abad6c1454d6cef8fb94c9abb4ae287d0e11b9ba15d62b82",
+        "0xb2441662eb03a4913655ae11d3fe6c6fbfd3c7f4626b5744ae2e21ebd122be28",
+        "0xe6240340029c4be9b70a816db20590b1abd91cccc12c14fd20e56bb864fe447f",
+        "0xabb535bca7589f59fd4454faf6b19c71538051411cdd5ed10f5af4df08864903",
+        "0xd9680fc74b55fbe1fd3cc40c064a44b9292188a0c4b65c8768d8bf4ad5647576",
+        "0x89ccdc6a0c48334b116587d772b1671bb72164be0b7fa3dac90f349b46cf693c",
+        "0x7440d935503296d975a6ec6d91eb6c5db87509a5312aba69482b8f660c7cd3e5",
+        "0x40be87aebdc763829780afc2f14091e1ec5369d7e8688b2701b446869cf1731b"
+      ]
+    },
+    {
+      "label": "scale-e16-pair1",
+      "tx": "0x76cb3c9c83d8d76cfc1f9be57a17db7207ff03b8ae4e5a5843513b0a941256d8",
+      "block": "4744114",
+      "gas": "190223",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x9557a39a38976e81e1a6aca4daffbcdf12c4361383c76b217de2db6af34b4995",
+        "0xe6165395193eec7f8d71da5ea8bd8f76585370fc7230ee8a1f8d831c2acace8a"
+      ]
+    },
+    {
+      "label": "scale-e16-pair2",
+      "tx": "0x9d22c9c2b9b02b0e99e89303887ef2d3d8b0a48b8b028fcc8e08ba8ab5dff5d3",
+      "block": "4744126",
+      "gas": "190199",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x6b8d09fa5e6d19c8bd1efe834eb60475e09be72cd9a7c4fe9533aa0a33ab998a",
+        "0x272c2db8353bfb5e5f636ffbbb7a684c6d6c1e76613a418fa855ae1bc58f058d"
+      ]
+    },
+    {
+      "label": "scale-e17-ring",
+      "tx": "0xa09bd4c11f79d5c2686fdc3229e534e6ee450b3c5e89fbf136f20b5e877b8208",
+      "block": "4744177",
+      "gas": "1652357",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0xcd588e8219941ca104442800f62d81ab65ca220c42cbf92302317db898c43fad",
+        "0x46695bab525f28ec043fe0972cfb7f86bdbcebb1964239287614277667e3f645",
+        "0x7598a28d8f62310668305e3b64f05b24f53758ccbc3bd9437b5191077c588270",
+        "0xf4b4f05d1d2f212e89913f01de0b6b07541fa278bef33266bb592b6671eb7785",
+        "0xfc28aa03bb683f8ea252524548a9eb917baaa1def8146ee140783a57846c0078",
+        "0xdcf1efc24589983d4a3553bb44e7ec15aab7f715a6cd0f546bb6fcaaeded9332",
+        "0xd56d93120771ff87653b1eda4b3cb33ff3da19da1f82b743b0bb1f233e7f3062",
+        "0x8e9216c38ababee005a45a0236c4bdf52918c3032691b57c7f274bdff150a818",
+        "0x1256cd47369e2995cc0940f975ab894dcaba4eeb510576c0384771b7fb070923",
+        "0x626511c94595e64d32472c08ccb012b4fb19ad22a6308b22477921c40870d236",
+        "0x96fbefc8a54c764442be3fa653d7af1a6e9be0d99a87086d21d59166d52c6ef6",
+        "0xa303d2446ba16fdf5527f40a74622de8598ea308019a914757a671f572d0c513",
+        "0xbe4c097d8ba564e629f02884f400543672f2f81b4abf32cae68133b553615923",
+        "0xacc24f1b4a3c1b843c1a6d9c59c9fc33f8c47a83f0d9710df5f70bd32e761aa2",
+        "0x7f952e581b9922330eaf0ac7848c5644492c11741e4d1ee23426813cc982177b",
+        "0xc0bd9a3d4a86d7e1b627f1cfcf2d3f935def5321582d160e27841bc663f3e843",
+        "0x6774b03703edff37c561dec529cd8957eeeb7780fdb01c6397c1e8c3a06ab79e",
+        "0xd14436262ec00f88f7e083ee1496027dc87d9cd0b1aeaf9b403308b3e74880f0",
+        "0xded3bb8bc2e656b6bbe1c74e1d203e31db46242cc91040e2db0bf6d6f287a7bb",
+        "0x086e32a3e3778b18db933e0d508d70bf7b096aee11a72c932ca119d6d3c1d3ff"
+      ]
+    },
+    {
+      "label": "scale-e17-mesh",
+      "tx": "0xa3d5935ce1f75fa77a40fd91b8f49b1f6bbeab2322248a596041b5aa7a526c18",
+      "block": "4744190",
+      "gas": "699825",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "11000",
+      "createTxs": [
+        "0x24599976545d3a676a0795c3696fa21d0e1c917ff5de98447b58e21a644673f3",
+        "0xe74782bd8af407743301d93a5c6b06fde2bc7af9663aadc606a0c053b696a41e",
+        "0x3eae4461bef1e2d507bf2e5c96f9b9f8d9e4fe93957233e0f9566c7d69351d21",
+        "0xddaa18e673e1145f0a6368882faed4e5f54ae814734c3b04abe9ef485d19cf0a",
+        "0x8ba00fffa4e62ab8d2eaa00bb7472a5306e8e3168e3a7ce37e9607a51995182e",
+        "0x095ff356f79dbc2af068ec000a50893c44afe3cb9c088af179b16ad16a0027a2",
+        "0x45cc0bfe0db5123e8730e54624179478da3153153f40e1661e01f273ebaf1fa4",
+        "0x0fcf5b58c6b602a785ad7c4fd0d45fb5e63936a851aa7de64290b8238062b12a"
+      ]
+    },
+    {
+      "label": "scale-e17-pair1",
+      "tx": "0x2a866edf10b82b0acff2f499127cb25b01df2624aa43baf13102bc83a7ab37fc",
+      "block": "4744201",
+      "gas": "190247",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x34bba099dac748c9a3cf177161c63c95dedd6032ea1db98cd185c87a4ff061cb",
+        "0x25806d583c1057191c2b8b1382b2be18df946d1451dfd603c10672afdf29b0e0"
+      ]
+    },
+    {
+      "label": "scale-e17-pair2",
+      "tx": "0xc9ceb79e3dec96960f34f4ec777b24825be29c114b4cf3f653a48af744b7c6a9",
+      "block": "4744209",
+      "gas": "190247",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x95f7acd2711fa3aca5def35b6f5c911ba405055922d1d0967aa0ef474d2de92b",
+        "0x8cde0e5c6603918d6a69faa3856561aaa2e247838a1ddb0a772be32f7a3b8a35"
+      ]
+    },
+    {
+      "label": "scale-e18-ring",
+      "tx": "0xc35d7d67938fa4551a67178bd616136598858922f000791b4fce8ead19c305f6",
+      "block": "4744235",
+      "gas": "1652357",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0xf4c54b4520c963de7bd10c39ee694539c13f9148af76bd4c15aac37ac44fdc52",
+        "0x2b9fd77f01c553d44a026ab7c473b755beabbf86cf5aec41d59033463e886223",
+        "0xe5c007b30a112cb5195ef7d3dddcb2be873daa14be8f3761d103f84a6dbb4ac7",
+        "0xaeb5934a9a74000e77ceb53de9a35cc08c8f1fd58edbda882e19dfffd06c0a4a",
+        "0x6cce7ae5dde52d3c9e4e83cce5a9523f8a7ad63be00624a2c0c33229ae02ed86",
+        "0x378a35ac6818bedb9f93322979806874252277088016519b6e4c926e1fb00047",
+        "0x22299eb936b329f5a292155953fb117a494b30ab5aa7f1f7679675895ec09210",
+        "0x25633607992ea74ae3f5d603b9c546157986060b9440e036e858f4dc5ea4d536",
+        "0xa03fba5634febf101e192c6faddfdc95f2c4c27b1bd284a198ebe7afe9bb7bd7",
+        "0x21105912621c746c77fda07acbd8b9a73c653aa88599129c12f29606a666fbf6",
+        "0xf69811d121e2e1c52d74e9425bba28068642fe6a119a2b6718645dc875bb93a3",
+        "0x31c89baeecdeaecb36de6908942978cc11076d16ecb9358e537d101dd342197c",
+        "0x8096c54d8b0139d43d5bf91bb12bf2c424a28b34e74f2d2e3f35f850131dd408",
+        "0xeb9e076fc952dc61cee7a121331a804a10159d051756f906f692db2364c82676",
+        "0x9a75e33483fc37eda9f6fcbd46ef7dc015bfb5310c32852349209f79e12dbfb3",
+        "0x501c88bc4376695baa490da68acf86cc22a8d9e17c97db772e0f6eaf1a2c782e",
+        "0xde7bc065c7655f8d051f5a2e336696fbe97b1f3eedabb60e9f55b8e971aeda46",
+        "0x013e6e2a5e94b4bf78cbd25441e7e58479ff4d239929aea0aa85d6241e4680ba",
+        "0x775af8f5015e3be7b94bce906605e7ff6adcc634f00f440010fef40730c66741",
+        "0xe54e24c2c3875011eac47426f3e42110ab9d5f0474dbc6175c12a1ba5725a61b"
+      ]
+    },
+    {
+      "label": "scale-e18-mesh",
+      "tx": "0x9c5bf7b3cbdbfe4500f35061625cb3222949a33156abbc3d917b402cf6ea79a9",
+      "block": "4744249",
+      "gas": "699837",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "10000",
+      "createTxs": [
+        "0x79a7d131430db4ebd1a0a51b95f940726a910c8fc77ccefcf0264d6ea449b8ad",
+        "0x072e9646159b39767ef87e05c468e632d554bc4a19c6f2c22a24fd66d6321ba3",
+        "0x54fdc06f84287741020adbfedc493c07ada4312bd95c49ea34129ba12289d267",
+        "0x0c0393e2c810311b46f0f2c98c1f7f8397fc0f72e7305ce883952381d450b5f1",
+        "0x53fe5b86b8a8cae4a91202369dab642143717d1c8f58c3e3c76506df2d5651ba",
+        "0xd9e21b34845daaa5648019cf1660fcfd547150e63bd27e994531256e238fcfb8",
+        "0xf53f8923f5ad907541e29bf3a8feb1978a7e94d06ff47ec038fe2e505a319cdc",
+        "0xe3a20f95b189094ec02e3fb5157d50d61692bee16c4ce7660a20e00176bde162"
+      ]
+    },
+    {
+      "label": "scale-e18-pair1",
+      "tx": "0x85753d394a7751b0ffd193bdf9162ee15982fb3f38b49c7336b805bf42715f79",
+      "block": "4744260",
+      "gas": "190223",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x25d74238071363d8048f2e8736699ef60b1da90c8e36a7b10cd19becece4342c",
+        "0x6e0051f12d20f5b852489b5e72c22ec7f0f3dd323e2dba3a008ea0e936b78078"
+      ]
+    },
+    {
+      "label": "scale-e18-pair2",
+      "tx": "0xdbf9da46b08b1cab16116247244df1c772eaa57837c85f8ce5000ff6edd20beb",
+      "block": "4744268",
+      "gas": "190235",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x0f9b63d5da7a9c89a131a59ad075f3562754ec3cfe58f624c02ce57a9efb976a",
+        "0x73b7868c8cd6873dbd898b683c1c8d45a18c1c0a445eaf4d8a4cba506623fdca"
+      ]
+    },
+    {
+      "label": "scale-e19-ring",
+      "tx": "0x53a00ee4da44e4ac7af3be98be224fe55a6fafb21c43c927053be29587826d5a",
+      "block": "4744297",
+      "gas": "1652321",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0x83a08f5b9945d876ed1911427b35d6c179c90b406126e188b0c752af3336efdb",
+        "0x117962e587db77caaca908a2cced0882d1188abbbb73db244b4e77dec72dedfa",
+        "0x3e86df0e23eda269f459b20f40078b340cd5bf971486f186af972fbe82ef7861",
+        "0x53e036fa4ec30fa603187bd81872345d71135a5b5e782d400cfc1f62e02c9e7f",
+        "0x501f0ff6b415848ed10178fe958b31b9e99d7f47dbbdd72540dbaae6f5f56405",
+        "0x7af4f46d90a20e46d9fed86d33426dfed344415ce951eff64cdcd2973c899c50",
+        "0x425a0fe96a6d2478dc6f37e5ed19a7a66157089583e21f3b9b02badd3d6a9c20",
+        "0x77008b94ce2414d7f04f3d355c76fc6fc51d27bb75d93bccd36d11f322be860f",
+        "0xfcdcac56fcb0a2ce79690cc7c69a5cfc62c386bf064bfcad519b3d94fd80a285",
+        "0xc66b4ad4ab56439ad08de3f50e7aa4f0feb39179944f5f4413a2841b2510fc3a",
+        "0x026ae712cd8c6d829a3cc8fc5838b8fded4d5e3f6b782d3e24d0e399550f497d",
+        "0xbe35b3a5731020f08840c4304f1607e5b6878633e16673f9bbfd8e479952dc91",
+        "0x1a7abd72bf9928cd93fbb1e22274a0644cc6f2473879bd0dd908d7f2f1cd6fe8",
+        "0xaf3d548652db3c5ccc6c53b6af9ace356deb99fc21872f31fbf96e8289699c52",
+        "0x389ffa6ef1e12586ae733054be43f62f1934a08fa211fd41c2ae953d5e04f82b",
+        "0x8ac5e87b0c0e050edc8c1634b8c7ee0eeb65cccdd94920109122dfc46493274d",
+        "0x607c1f72d0f62b92ecb2ebd258adf8e294bf0e33a7a58689ee8c4ee16e6bfc51",
+        "0x7fdf289f175a4e5023aca5ce8f2a4043f6b250946c935199ea3ba601f5a6f2d5",
+        "0x5073cb1cd5b3cbdfc79e13d38adb9b2b31633989de955aedfbcdec67b931c000",
+        "0x0a425f7636cf93f27774b59f8f547fdeca6eb7d5153b98d7cf42bcbc17167a02"
+      ]
+    },
+    {
+      "label": "scale-e19-mesh",
+      "tx": "0xc17b05dbd6d400460b6f91219a4d6b316b0a5c28a9882f29e5dd5d2ad9c4f55f",
+      "block": "4744310",
+      "gas": "723126",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "12000",
+      "createTxs": [
+        "0xdb30e1274915244cf1584b426e550fbeb3e11c5c2c44a0c250325f0d6f52edf9",
+        "0xdf3ac8870853306fcfffd3ecfd690b59c32bcaf28440e20f206cac3450f5e1c9",
+        "0x5d5ee6518c7dfc351dba3ec6ea8d6e9c4755ce236dca46783c8f2d1ec9d294e9",
+        "0x76b3ce703e52e8be33c49a056dc0b6f2d056177a4c065ef3d6138a5fe34628ea",
+        "0x92b85d73f0fc4ef67ace6f2312b902dc84269accdc7ac81413516347a6089577",
+        "0x3f8ce521bda5b7cede21b2afddc88cde7403cb31ec84bd3ac31c2382b89c5052",
+        "0x09b14e2dcffef34b21a3149ce11c36e76e28eddc14dd3b85db880c08c9d1aa84",
+        "0xb1aab1b0a70edf79c655c336d3d8d2e96c4d5a19653f64c31c5d029ae65d7dee"
+      ]
+    },
+    {
+      "label": "scale-e19-pair1",
+      "tx": "0xd3ce4f101fc0d12e496a78c55ecdf677186f182ebbd45a7e1a22baaddadbb4d6",
+      "block": "4744322",
+      "gas": "190247",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0xfd84b0f12113cb3deff88fb566cf70286b09fc79530ca0e09e593cd172b46cf2",
+        "0x2e2c5567ac18861d31e12abeab8ca1b864893fd0b6e180bff9c7e369824e163f"
+      ]
+    },
+    {
+      "label": "scale-e19-pair2",
+      "tx": "0x708425f6bddeeb869dba871ccfbce46bd79e600ada79ecd0fff58d817bf3ab6c",
+      "block": "4744334",
+      "gas": "190247",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x1d34beb39ae98d283fc1ec94e7569d90487758e6899c8a17ae21835008e5ecac",
+        "0x92a3f238e11b25014309a1dd541a4877f83b0216d2a197262ac0499b085452d1"
+      ]
+    },
+    {
+      "label": "scale-e20-ring",
+      "tx": "0x200c43c670cca3a706d8283ca8711f29a40bd44382e8de4936feeb7b8f6872ee",
+      "block": "4744359",
+      "gas": "1649821",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0x1a8c73bf76e3d77b4c8899676c9c5aa3ebc1d07c7922da438bc4feda9071b1a7",
+        "0xa23c9b0f614d8e0db03e277077832604712f9e2baf30b44e098ab42dd83948fc",
+        "0x6f74442a3061bcd0260ea6ab17d67327f586b479adf10e3d2f0d34f73a5a9787",
+        "0x5f888ec8b314bf12b7a20b7c758a7e5b2a51246f29d2056aac7624801026d574",
+        "0xefa9d5eaa08bf8010c2288a6b92152ee494c214d5aa26725da09862851ac556f",
+        "0x54336e8d5f45cc446525fd10e27495fe6c9dce4b10f191a440c459bcdc2f9a89",
+        "0x2b9a41197c514de53ef45c94e538117e31bcb7872d648e7abf903ab91a0df56d",
+        "0x17c025ca9e0bf1ee6d9590a4a428f4f49e8d3a971d55624fd80ca643a81823ec",
+        "0x95d0f0248a1ac276cea1fb9aca8df18661c1e49c60a32e889e9af777045eac72",
+        "0xa0d21388817f82ae1bab0f117b5d2778f7676b652407d59939f678ba7a405b5b",
+        "0x2fb69ddc525b5a8d9f478a062e597e5e9fed90f71617a645596a6913758a0cdb",
+        "0xeadfb1db544511199809e3039c796016aeb6ef08d8962a9886ef8448c6b62d1a",
+        "0x443574b7b24d5247404f5a17acd2ae10fdb8da6d3e5b6062bd41f725a7479401",
+        "0x228213d259a7b91612942cbb9bd81631dfdec54ef7421fd14ac5f660d84d36cd",
+        "0x84b777aff9493710a7705ab8c9442819b41f87fa8bcd86519d755f0082a63446",
+        "0xcac6ff966ae0c6b30e183f6ba88ee69d2efcdc7c507fd4f09f873a13af9676ce",
+        "0x1cfb4223fce19ca8396c76ed0147d288cac6f87cfcf61c0fc21b43f4abb038e3",
+        "0x3a547db84d2af7714ecc05bac43d332227045c9e9375b0960365fcb3f7a032e7",
+        "0x1f03d464824c4d886109b57d24183d282c2e55f2cc199b38feb817b283d9eed6",
+        "0x74e4712ec788494784ed656494c1c75904a22f1b2a91361e9f93e54fdb642abb"
+      ]
+    },
+    {
+      "label": "scale-e20-mesh",
+      "tx": "0x859e1ce1950bb5956e11fefdb12d2f410aecb2503e6b52fb4f21ef7e3ba820d4",
+      "block": "4744373",
+      "gas": "710532",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "12000",
+      "createTxs": [
+        "0xf0ef554e9f10e69618ddafb78300590cf4abd337c53cf39cefc646cc288799bd",
+        "0x72116c74f0774f2fd6b9f9aa46172c910a0766f18eb4c324569c987081c467ef",
+        "0xe67f006d944c7564f37679adec4cba6f22872e24f73ca5a4eeedecc6ccbfb685",
+        "0xb4bfe23d9e5787ab478d059e4f6f0742d1c84fabc3450bc30b491cabf8bcb532",
+        "0xdf40bd08f946bd8d3152832f0f11e2261d65bdb5ec48a911a9e8f2547bf0447d",
+        "0x6691826f1ca6479fbb55684ec4c661e6637f09d037e1c61170141c58fa3d1425",
+        "0xbd704455b3f63aa57c17a6d2c8b9e0164511c289d058ee754e6e3f13578faeb7",
+        "0x4f7656e15dbede7d39354ea241a589736daec0020c74d6a50db5d1c7fc3754e6"
+      ]
+    },
+    {
+      "label": "scale-e20-pair1",
+      "tx": "0x5a1ceb99b55618198abf7f98aac0aa90ecade79c072180c3028f76da09515365",
+      "block": "4744385",
+      "gas": "187747",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0xaeba7272134ba39a1f5e16c1c5cf31ecd65e18e1b7d0e5002b67a2189b008615",
+        "0x427b9aa1be598a7427a88cf5bf1a8c5202b2d7b7b6f1392aa8be9588ffc89c62"
+      ]
+    },
+    {
+      "label": "scale-e20-pair2",
+      "tx": "0x2c1bb1f40ce3c3633aeaf770f5e7a100b1d77d60539a293e6dfc8e87bb16a772",
+      "block": "4744399",
+      "gas": "190247",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0xc2508c8d88205b0ecbfda6677624ae072e0d1d36cfa9bf0c9e28799a86c22f65",
+        "0x70054a77af43f9f7edb0d82fad9831337b655b90b3c5a22206b7b552c2f8e710"
+      ]
+    },
+    {
+      "label": "scale-e21-ring",
+      "tx": "0x42b0195d013e6bd8dc84dc00f3a728892c1ab71a65b380a47f8cf9217bca2fa7",
+      "block": "4744429",
+      "gas": "1649833",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0x79224fd06928b668e87fe9f48b169958f749fee7b7e2d0c5b376d8c144c2ba9e",
+        "0x25baa6f8f9a50fd70b92ff639ea94c4f1fee54796a7965ceaac37a314baa0857",
+        "0x7bc63c178f033c6b40426e18263afb187c6460733de7924674b867071c83c3ad",
+        "0x3c5c03d38bfb8d845a35ea4ec3179c78f79931862b6d0530e0cb1b7195f2e70b",
+        "0x6558481096abd41f6af3a420a7a5694386c1390d2b1f4a8d7bc22dc6b4c0022f",
+        "0x63f2b025eeb92ab80b7d621362ba1e9eb51509b5290432fc01e34745ecc39100",
+        "0x453ccd09f4b5d05183572d62746466e2907b52a17ca89d2d078e8d4dcbce28a4",
+        "0x35bf669ab2e702df20d9e836939d9e5970297e617555be9c2b3cb313bfe463c1",
+        "0xa8abdb664da6d9aa84b34a52e393b397ef69064ac22b5260f339da2d4acd39d3",
+        "0x1cfb9af50bc31d307c6d681095ab57a4af6a3e5a84164783a43d7c9d4ca9f73d",
+        "0x9f2a3c6031245881070f51005196c0dad145fb8b9cd4a960a12c74bc2ff822b0",
+        "0x5b7e7ad33b08524888c882bfc7281caa6ab2b6fb63d86867c32a5a149a5532ae",
+        "0xc200cea4f00fd42a70735787c9d8845a5ccfded12605ecf092f553f95d35eca3",
+        "0x89f3cf5d5f2e41c2c7e1746016d366aef693320c671081a7a184b44acd92646a",
+        "0xe7eaeecd62d24c365f15244594caa564019b947daea49d7efc1471b0698f69a4",
+        "0xc0043cb0c91bd71b77bcf3d616ab1e3865d91e25c7caccfb5cf9f98489c6c6e2",
+        "0x0017b25624b88158bb4398ccf5124788051b89dfc8c8428adbfca3cd184f28cd",
+        "0xfdb8e66b4b2407750c3a531b096b057031265ef4806b075e2ac77d7d134941ab",
+        "0xab0c5dea97e9fef38ed4acfaf210077a780f75ae9cfa65f8606b36c8aee9584d",
+        "0x87796535979faefc1b438c0231737bb5c833f6a15ed7bf8b816022e47bd7f559"
+      ]
+    },
+    {
+      "label": "scale-e21-mesh",
+      "tx": "0x0a810a340a95e909a697a2789fad69a48491299305bbe23ead8155668ea82348",
+      "block": "4744442",
+      "gas": "702433",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "11000",
+      "createTxs": [
+        "0x27a1e7a9f30a92ecc50ecfa64bf61a8ae56eae85fef57c604f0ff074f5795688",
+        "0x3e76f26adb6d26a83af89c83ee45fd8aee647324fc3e63315e93cf5be95cdc12",
+        "0xbd36d3851417e794a154c6e13a249dad52715a4b69541fa6b4096f2040b0486f",
+        "0x40a1dae963c46a4273ffea4b14c9df48bd3b16ba6744cf9ba6aa09a721deb753",
+        "0xa8de72704a09aa4efa2dc18f24cb6595efe4575d2a1140b774e41c8389e58145",
+        "0xc745a5ab2cbb235c8f6d773746d092f987195314a9644f8b4155cc348c8f6919",
+        "0x255d5e4d1eb0bb0aec8e3bf78ce84043392dd8eabfeb6b68bb9f15dc4ab0ae3f",
+        "0x5b9fa178448107a576d1daf681fdfbc9d19f81a58e647e3c38b00746b9d69473"
+      ]
+    },
+    {
+      "label": "scale-e21-pair1",
+      "tx": "0x2012708e87b7660196ae4e2e5d41d47a52d4e9d2458f9205ab2b55bf699fca26",
+      "block": "4744453",
+      "gas": "190223",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x7838c1beec34ee71391bd474953f5cb0a280b6cf9060d11539a638ebfd14f957",
+        "0x1d26470bfed455712031ce59c1ccdf732b44576841d43ff298e82d0d93bde8ad"
+      ]
+    },
+    {
+      "label": "scale-e21-pair2",
+      "tx": "0xa7996f9dd99cc52ecd078b17d4319c4ca403ce91065638763f48c2dd170616cf",
+      "block": "4744458",
+      "gas": "190247",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x18e5f3ac7c1167c81ebbcebd6626a61e9a01d989d5e046863565bafd333a8674",
+        "0x9933994f8718c86ece70df2eb3b64b9a08b651277372dd6ce848960fada71e5d"
+      ]
+    },
+    {
+      "label": "scale-e22-ring",
+      "tx": "0x883f248c13f1083b2791dec0a8388999a9e05e16f0a6eed9d0e55ebd2541bc70",
+      "block": "4744486",
+      "gas": "1652345",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0x4fb3be6e7056ebba0d27dea07e39eb044f208a05917dccfa1c75d7e65a61b96b",
+        "0xdbe7ab93fa9b4137a91825c79016c514d66daf48ff2d7336d59ae1b7452d84e3",
+        "0xfb7abee7161bce1fbc76d5e9443c1ba0dee88d5cfb2c0b39d29b10472880a913",
+        "0xf023389dd2487fd4b238792fdb07a5585e4c520b98e1a87483a9503cc91d39a5",
+        "0x4c5ddaf2318d819745940495ac3cf43fb72417673f2a15d2845768b89aab1ca8",
+        "0x61d26e19186f4f028ef65bf6e548651f80ee69db54d7d156b57ccba982abcaf3",
+        "0x341ae646260eba54a365a4952b099d4dab7a13ad92192fab177b5fe6bf484585",
+        "0x33baca08f059bebf82d6434be7541c9ad5c53f1b5401e7ff91d0fd843536b9ed",
+        "0x6e5ee46fc0dc8b670a767ee53bf0f908c460f1681b6209d0b7116b04fa9ff9f5",
+        "0x175367240a033e442a2f41c00b73136fd86dd4d2ca69825be5a3399331e6b4f8",
+        "0x97afed30f37f696e10c5439899bb5614000400c7f7d4a2a338929da641ae7987",
+        "0xa1bab72eec3cac5bd7e57fc3ec34c776016800103efad28c22d3d2c353c37a7e",
+        "0xf8b5e760c7e121fe7604ae103254db8887c32d3b5d67720c3274c3a0ed3adcdd",
+        "0xe08c6f307396197a63a37d57bc8291d660d0bab1c784c128d5e8743ff196ad3a",
+        "0xcc74a667ceded5a15029a974a8333d46aa1528ede7e740e7c4d66b8ca7d1dc04",
+        "0x19299ea06123db9cc8bde28b117fe072ebd74605ce8a7d8731b932810f6cb9c8",
+        "0x04e72709e29cf8d746efed4892ccacaf8d5cfa5d9c27ccee57f7ecf1f97432ed",
+        "0x489c5767b5785efa8e7a26cc07623bf03b556910393fb3fd12e97e77cbc159e1",
+        "0xd9c644ecae07ab6386d0bb09e685d1f1681485caa55eb9221ac3c0e655b82fb8",
+        "0xca2f03322c51e8fb5364efc0cafbe135724bbd0d968b605abbbfc4a7a45f9d49"
+      ]
+    },
+    {
+      "label": "scale-e22-mesh",
+      "tx": "0xe9f06972d8b1c5347a1b20f5410dcacaa6eff6523f464f5ea4d259be4eafb04d",
+      "block": "4744507",
+      "gas": "702385",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "10000",
+      "createTxs": [
+        "0x95ed3ea36fa269b5a7c0f51ddc9ae2503d50a7ff4e912e04579ccd61e56252e9",
+        "0x3f782dd1141989a0930dc19cce87131888e09ba1b7abd4739ef5c0fc64792426",
+        "0xc7e418e3e729f9fa6650972b17acfff88d7a1330b08ca772c6f18820fb597822",
+        "0xb7c8e41c3297c5b29eeb9e1850476d287a619438b21b74d77d51cc2647b6fca7",
+        "0x4ee8ba8f35e85d4aa7b509b39a8d83383a30bceb0567207486468f843fc77259",
+        "0x0bc1bbeb8465877771c809b6f63bf17d08bb007b8253c0c9e4a9af3a0d94b206",
+        "0x1d6770ced2ae5a54c876503166a5ab977b3a5819b9760907d8a642afa3c50ed6",
+        "0x42cb32fef1b0e4158e9507fb38e597682ce745bae6abb6b9bb42021e38f6c564"
+      ]
+    },
+    {
+      "label": "scale-e22-pair1",
+      "tx": "0x8b63229966258777ee24e48eef3550f6e718006dec17ccac95cd9fd5cea334d4",
+      "block": "4744520",
+      "gas": "190247",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0xe37b56a27e9f3c6ec33ab03f3a8c804e3c2425485fdda3bea566fec92017e5b2",
+        "0xcbfbbd7014f8ebbb014f3a64e55e0c5120ec583e9aa818a031bc38ce849f3abf"
+      ]
+    },
+    {
+      "label": "scale-e22-pair2",
+      "tx": "0x8e4b2165a0af16bce859c2049009f0a2fcaa4e015a4284233b5813ec2177805a",
+      "block": "4744532",
+      "gas": "190247",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x5c96b6bcef2e68de49a83115e763243107770097087857d149f7d2851fb2b60f",
+        "0x40f68025a913bb206a64069c4c58f648ec4cebb85fb65d5effe7085bb89f6d68"
+      ]
+    },
+    {
+      "label": "scale-e23-ring",
+      "tx": "0x13c42a967d5b35383687bda63c1b5b56a4bed5befec0541c99858a59a54f730e",
+      "block": "4744557",
+      "gas": "1652357",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0x08cd146c503d014106df35a718bd61e6b7d7c894c86f76bbc6f5f3d4673c3364",
+        "0xa197ab80250efe813632d45caf82f946006fbe4c7f2328ab47a512a85f1ecd09",
+        "0x803e2b1d7ccfc1ea5ff2f94118481c98d9ca26e644620940d4369d080a39dd39",
+        "0xbf38143a826fc0955573800fbcab8b2f6477692f891eeb00372dc5a44d2bfe90",
+        "0x42d2ea4c62167128b8969994ed1c25714138b236644cd1788b4b6b3aee23eaba",
+        "0xebe27b922b2df59a0360997bf69ee50f54d82c5095848636b169a03472dff146",
+        "0x27a9fa2d19b4cf292fd52fcad333f84454c2e1cad4e2720f2313e2a619e47ce9",
+        "0x26742df6f68d67d0062639fd32bee61ad21e9319b083d6846d0343d666e40822",
+        "0xbf54b0fb936f4e3038c95090848cc4c5feabbdb528d36818b4b423e1dd568e0f",
+        "0x02d78939e2ae38a5980b6e244a681ac7a63fd0462dfe6553f881f30de98013e0",
+        "0xd67ed897d0697ecb9b8d3626a068644d28cc85c927f31b392b923e315dadcbb4",
+        "0x7434d0332d53f35eb47aeeba853ee09f13d99547090b02005449d7e2bed32b6a",
+        "0x297ca4ab7e604f220dc7ca569fdf9c5fa1df6b062bcf9fa6a73f815506015478",
+        "0x194e53b5b40918eeb431d482bc57f246c04008a9a2b01bc1cb050e40402a9c6d",
+        "0x1874196261bbbeb79983b5f00ac73cf77d4181a3d38493d31aea39c73bf58572",
+        "0x2fa86fd1f8e48eec502e10d80880612e14f05cb533b31178a3664a218ef02f9a",
+        "0x54ddfef86590b409c087475b54ae6f8dff7d4800f91ed6526cb499d5a85add0e",
+        "0x3eddaa1c0630b81c6c6e38c4c81bf400cf83e307378db32e3a6337e13163442b",
+        "0xc5599fc91f41dd36ad0d5c745fbc97775a84aad886fa1cd9c37f3f432c4893b5",
+        "0xf81dd2e6e5699ecbf8b775061ebfa641ef4a64d91685d684948c659412f06f1d"
+      ]
+    },
+    {
+      "label": "scale-e23-mesh",
+      "tx": "0xb9840a9756dc90de7e7ccfe675da7c18d23b54c03233a10645d6a6bc72e8ee96",
+      "block": "4744571",
+      "gas": "725674",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "12000",
+      "createTxs": [
+        "0xefe71db0d2a6481b59bebbb28d08cd6f43e60a5f05da9106a1d3fcde1387b917",
+        "0x4184754aa21c501d86b0da1f1eec04687ac011f25f8545b89deb6d9808c59986",
+        "0xdc2f98dbbac200350c53a8d778a597b69af738e13596da76ef62df800a29bba1",
+        "0x3eeaac1cc80ba34812b05209ea5a970dc506df9fdceaa53a070c4480ab81e982",
+        "0x31334087c9c154758de51f52a3ea3330cf885d3cae382b6c1b9c4e2bee2991f7",
+        "0x643e48b270f90d3965524672fcd98099661418b364f2cf40767a97840d73df0b",
+        "0xd3ae7ce3a1db5f0613d444b6da07c964601e218c7482895f4b316b6d8ec2c717",
+        "0xdf040a8f512757091eebdceee9f26ae04846420866167cb5179fc453d5ed837e"
+      ]
+    },
+    {
+      "label": "scale-e23-pair1",
+      "tx": "0x4f91b4f0b0d2946d87550716d44cd3ac66b441e0f64807a36bbbf2cb87703bf6",
+      "block": "4744583",
+      "gas": "190247",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x50fe6b61facd1edf4e926b31dec14a60e1da5e10006429022d9912a2f6e36d36",
+        "0x18d2a46249706236dd9776a08a4d276de6fe46eff19a2824fce648fa7d2a322a"
+      ]
+    },
+    {
+      "label": "scale-e23-pair2",
+      "tx": "0x7d15e79b9e3fe45b1bb7c8ddccf985fd056fbca0870d2a244c41a681be58f042",
+      "block": "4744594",
+      "gas": "190247",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0xca12c7b0f052f0b1bb6222fd5aa16b967323c4eee7d04513c115ac92a31a4fe5",
+        "0x8ca24d5273712a196580b9e39227205f5b551df2f769afb6e3bf633665fb7f56"
+      ]
+    },
+    {
+      "label": "scale-e24-ring",
+      "tx": "0x365c7bfebc5b35fdf79cfd19e6cf1094bc8f2871bb31d4e4b862339775b1a809",
+      "block": "4744615",
+      "gas": "1652309",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0xaab7170ec075b6d3673c40a243c11bc921fba489636b7f5264c06e32f182644d",
+        "0xfa290d3a4a40d44d2f6dbe785bb4daeb4759cd471aa0178bf1e4d7cf8bca2240",
+        "0xfa0b8f869c2f4343e48634b7d093bf31eeecc0fa9f921c1b7cb7fd722465770d",
+        "0x49219880e4416f2deb3f146f77c71cb94a00934ec558eff500f9b4a9caa1a54f",
+        "0xe8a77fa20fd5a097dbf76b124b063183d0a91f0f120be499a7b7db5408141ecc",
+        "0xa4504c312272884accd9c9c78cd5a48d81a57f25acfa24d4b9c85940a8881d0c",
+        "0x3557e292f09c5b1675c7aa0531f0f1de99af3f4fee38635dd948f2d366b4cbaa",
+        "0xa2648c0732d8d5b883be110ebff56784daeaa833c9e9638d0278984693a61488",
+        "0x4598e368a3876f6e90ea324b9c0519729dd46bf6fd1d5c5f6acf065b5248e9b5",
+        "0xa96c2bed3c64ee7e3ea8ccd66d446330e4ad795c7e062b9310ecd740a03dd75b",
+        "0x4a1fa5495b9f8e0738eb70f904e3355ff059b7f751f1ef044defae7fb88fd9b5",
+        "0x4bea15132b7a346aa87226797fc1db1f3fdf097111151aba6bba0a9ec0899a97",
+        "0xc9c95ab75f248f2ec0dafbe6a4c0a725e7b7a6504d58125fb09a5e24793453d9",
+        "0x5a6d45b298c0a6f9a14bbd67fb462b75db432b8e919f60233bfaba4d782a5816",
+        "0xe3716c846e5747b6cf7ca1832fab40d56ee99736698a1cd8878531d54b57e65c",
+        "0x3bcbe3b4b50a8518f5e70113fd24bda5b0937ba80c17e3d69d342d708685c5ca",
+        "0xfe0e6d7ec68ee24fe076a65d6ac59f1210dd571036fec8a34e4df5b61f940d29",
+        "0x4b9741efb88089477aab1de96b8a18d166e71191d78d63ec33846d6c0abbbbdf",
+        "0x12028bf8644cc3f9af9421280c1ccd0c7ce5733f8a759ffd4268eb0fb5fb0fa0",
+        "0x61d374b5b79c3cd5eddbf48f23569a3696edb6a2e0a77b24464d4748754c7899"
+      ]
+    },
+    {
+      "label": "scale-e24-mesh",
+      "tx": "0x9480671d7ca5f9ce986e6eb3c1e6218b49e2a18a18b93ca179442bbbe34c217a",
+      "block": "4744623",
+      "gas": "708008",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "12000",
+      "createTxs": [
+        "0x35c33c43acedfe5201a64a729c8bdaa7c5424c5ab628421e80da50561c4a33b7",
+        "0x98e50b5522a1817c4743bc74a48fc80212cca892020d26fa1bf63d6004f6f84e",
+        "0xe0bb11b8752c002786e9dcfd45010664eba833c52aecebd32cd94494ddc4a3c0",
+        "0x75ec4d1bc2f8b5b5f6a2ad4b6078e45553048edcca22dbdf2c49792865fa7849",
+        "0x4c4086f80f3b2bc83109988ee9b25f41c28a71767a382a1f6cc05193885f8f5a",
+        "0xd629998e63ebc6499b14402e3bc59abe1af8e642b688f1c93971fad182b0b373",
+        "0x80221aaca6ea689255227e0c28dbf63da83884be8bbce197f92419788d7f59d7",
+        "0xe2b9621fb624ac8b0c05cbe0a2f3cd7b9136c7e0bd4df99b2e34252832113d49"
+      ]
+    },
+    {
+      "label": "scale-e24-pair1",
+      "tx": "0xce20468d215284ab75629cbefce2c4f03fc546f87eb71ba0dac27400ca0bcba2",
+      "block": "4745290",
+      "gas": "190247",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x8155fc4b892a5ef259cdb34dc3443c0891ab57252030bb957771adc09cabf7c8",
+        "0xe96401f6f608939de76f9fd58d462f32a80db7876475eac00d0f877c8d1549eb"
+      ]
+    },
+    {
+      "label": "scale-e24-pair2",
+      "tx": "0xfc135771bc24db798951202e70e0d121177b8e50596ef3565d880fd062c923d4",
+      "block": "4745303",
+      "gas": "190235",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x4ed6e88a54aa842b2ad43d273e109da1fd248a7f979409b898b115339b2fbcc7",
+        "0xb9e3c0a2380785dae87f570dbd916314d0f557d89164168ab078ccf67c3d790c"
+      ]
+    },
+    {
+      "label": "scale-e25-ring",
+      "tx": "0xe4e0fa75ce89658d6e352283db5de8ec259345efd75479f0062c1bd5df88aba9",
+      "block": "4745390",
+      "gas": "1649845",
+      "payments": 20,
+      "gross": "48000",
+      "netMoved": "4800",
+      "createTxs": [
+        "0x28e1642194ced3e3eebbfc866a277270b3f081359786a657a6f5ac987f8b59df",
+        "0x1128774be9bffe2c43fc1ec2cd9664aff8410404e6b59dce656837ac595685f7",
+        "0x9fc82b13f4e1c40fbb122a1ff72056a860e051339a16f2f389e4f78c52bbd623",
+        "0x708b3fa77f04253ae8549567570c1432310550f1f4e2b45a3c82eac35757bbb9",
+        "0xb84d62f101e21b0086d6a745ec81bc22e9afe53bac0eee8e8403b4a62695a686",
+        "0xd1e23c4fcbac78916a8b9ab9eb029b49c688439c9f57caa0349e9afa987d1868",
+        "0xd85a012643275579507f3024d24e55a003efa4e1a50b5a8c5606b94a4eadf009",
+        "0x8f421a501fa3fa20e7f7b18b74e7bbb276f1736f123f79c3c2a0b3d271f4232f",
+        "0x8c3e88ea0b835787dcd50b781f754e13f04c219e55eae60b3cd3d028381f71ff",
+        "0x420f96d9003e8bc9a6ccb077e5f5b605fc2248b2a61e29f9127f923b5b6769e1",
+        "0x413fc00a90b23ba5ee115f7d5cc6a8b30412521b023960e29cfb9856634ac34f",
+        "0x4e3a2c51fc26dcaebb0ae5d865d29da3307638f7d9b8c78a4483464001c77479",
+        "0x1bec701660a54b3df038ae087e4b002a9ed9f844b7978e65a5a59944f6d40fd1",
+        "0x27584c2dcd2da3b12f8b88e04585bbf91eee2d74ecfdd7b66c2415fffc546b68",
+        "0xc9a49caec9860fa5addcb889dc443c4823620d7f0a2981024bd1626ea67abe3b",
+        "0x34f119a4ffd3433d928c06ca27c03cb56d27fb5948081ffe589345690b2b5ee4",
+        "0x3e91a6ef87c151b6a88e840ea77c9521691117a9e31221c28aa4c85556223796",
+        "0x830550b043b9bd1ae595fd27b9a4de0aa114653dc9b006fa1f813da9a01d3860",
+        "0x39d1f5a2d8223c3d92e869a4495cfc29bd3b6723be04587c211fd5db52d456b8",
+        "0x44fc4fc1857085d7c50319ecf82eb6f95c06e8d7fd59d075b1fb9d6a7c7d5250"
+      ]
+    },
+    {
+      "label": "scale-e25-mesh",
+      "tx": "0x87003967cf93af55cfc4aa4459300563903cdd8d5120efe3eed4a169443fc0e8",
+      "block": "4745409",
+      "gas": "699837",
+      "payments": 8,
+      "gross": "20000",
+      "netMoved": "11000",
+      "createTxs": [
+        "0xbb3ab277fb9534fcf0a61fa48309b6cbdb1aeae496c219c177a4be86b80c4649",
+        "0x5d4a3e084bf256b2c4f5f2db22277b4489214010640a39a8f9b888a2cf40c97e",
+        "0x3d2bb5754f147c7c01d24ab0d9f364e176ccba0d5e68d42f0d60d1f99385b48e",
+        "0x42c3216a9b933634f19cf4cb8ea5ab9c4f231a9529cf8f00dff332743d5c591a",
+        "0x19ee7bf02121021760ed9d5c33db6ff3f6e677dd1667f4c6ded14d6338ce4530",
+        "0x4859611aaacbcfe1ec689f90502330870ff452d3351b3184f90af5dc8f4ef34b",
+        "0x6cb0fa37a43e95353b9ae810d3fafafd4943a9f0c1bfee208257905a46035d0c",
+        "0xa3c3c3ab6760b6f0d89fd827fd8e1489c94d590045dec9c9bcdfc8e5b0598496"
+      ]
+    },
+    {
+      "label": "scale-e25-pair1",
+      "tx": "0x21f32be8bebf68dfee6280b7b11758a226392366f7e32d939de9fdbc78ba0c4c",
+      "block": "4745422",
+      "gas": "190235",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x5a98893b3b519ac84f5632c781b2ddabb70d52408c2083a41e46ebb0ba45c128",
+        "0xf513a5ad894d440fbd96cc924f655208b952ff45c3a97323ebe1a47b26a173b8"
+      ]
+    },
+    {
+      "label": "scale-e25-pair2",
+      "tx": "0x39525ab843878228bfff739e02c5eeefe6f9608c2943ee4444533fe75f97e763",
+      "block": "4745432",
+      "gas": "190235",
+      "payments": 2,
+      "gross": "4000",
+      "netMoved": "2000",
+      "createTxs": [
+        "0x0faf5a1fcd19cf11a3812f69db79b3336b1531719d760aab8e73d98eda121c6c",
+        "0xd82217a06d2b252a345998b13c95d62aebc70dbb5457a8fcac26860b569c28eb"
+      ]
+    }
+  ],
+  "epochsDone": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ]
+}

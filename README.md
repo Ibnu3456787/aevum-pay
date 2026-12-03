@@ -210,8 +210,11 @@ moved only the 0.12 net; an agent-netted set charged the agent 0.16 gross
 while 0.18 moved; a 10-epoch 6-actor swarm settled 80 payments in 20
 settlement transactions (0.80 gross → 0.10 moved). Across the evidence run:
 **90 payments, 1.83 gross → 0.43 moved (76.5% never moved)**, and 16/16
-live v2 attack transactions refused on-chain. Chain-wide at block
-4,737,039: 29 settlements, 103 payments, 4.39 → 1.03.
+live v2 attack transactions refused on-chain. A follow-up scale run
+(20 actors, 25 epochs) netted **800 more payments in 100 settlements**
+(1.90 gross → 0.501 moved). Chain-wide at block 4,745,451, verified by two
+independent event reads: **129 settlements, 903 payments, 6.29 → 1.531
+(75.7% never moved)**.
 Design and honest limits: [docs/NETTING.md](docs/NETTING.md).
 
 ### Safety: least privilege by design

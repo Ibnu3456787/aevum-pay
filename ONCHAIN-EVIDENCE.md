@@ -290,6 +290,34 @@ moved)**, contract balance 0 throughout. Chain-wide at block 4,737,039
 4.39 gross → 1.03 moved (76.5%)**. The Netting page in the app reads these
 events live.
 
+### Scale run (3 Dec 2026, second run — 20 actors, 25 epochs)
+
+Script: `examples/v2-scale-run.mjs`; machine-readable record:
+`tools/v2-scale-results.json` (100 settlements, each with its settlement tx
+and all 800 invoice-creation txs). 20 actor wallets (deployer, buyer, C–F
+from the first run, plus 14 fresh throwaways) ran 25 epochs; each epoch
+settled a 20-invoice ring mesh (amounts 0.0020–0.0028 tUSD8, payer = next
+actor), an 8-invoice rotating mesh (0.001–0.004), and two asymmetric pairs
+(0.003 vs 0.001) — 32 payments / 4 settlements per epoch. Every settle was
+simulated first, cross-checked against `previewNet` and an independent
+local net computation, consented by each net debtor (EIP-712, maxDebit =
+exact net debit), and verified from its `NetSettled` event before recording.
+
+| | |
+|---|---|
+| Epochs / actors | 25 / 20 |
+| Payments netted (this run) | **800** (25 × 32) |
+| Settlements (this run) | **100** (25 × 4) |
+| Gross → moved (this run) | **1.90 → 0.501 tUSD8 (73.6% never moved)** |
+| Blocks | 4,742,472 (first settle [`0x7d605558…`](https://explorer-test.qday.info/tx/0x7d605558d9815b24e3fe7f7f931718711b4c90f34ef2b6cdfc01266b031fa61f)) → 4,745,432 (last [`0x39525ab8…`](https://explorer-test.qday.info/tx/0x39525ab843878228bfff739e02c5eeefe6f9608c2943ee4444533fe75f97e763)) |
+| Settlement gas (this run) | 68,512,668 across 100 settle txs (+ 800 create txs) |
+| Contract balance | 0 after every settlement |
+
+**Chain-wide totals after the scale run (block 4,745,451), verified by two
+independent event reads (viem `getLogs` and `cast logs`, both summing every
+`NetSettled` event since deploy block 4,735,259): 129 settlements, 903
+payments netted, 6.29 tUSD8 gross → 1.531 moved (75.7% never moved).**
+
 ### Live attack transactions — 16/16 refused on-chain
 
 Each was broadcast as a real transaction (not just simulated) and reverted;

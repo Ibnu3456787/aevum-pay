@@ -17,7 +17,10 @@ Measured 3 Dec 2026: a 3-party cycle settled with 0 tUSD8 moved; a 10-epoch
 evidence run netted 90 payments (1.83 → 0.43, 76.5% never moved) with the
 contract balance at 0 throughout; `payBatch` measured 36.0% cheaper than
 individual pays; 16/16 live attack transactions against the netting surface
-were refused on-chain.
+were refused on-chain. A same-day scale run (20 actors, 25 epochs) netted
+800 further payments in 100 settlements (1.90 → 0.501); chain-wide totals
+at block 4,745,451: **129 settlements, 903 payments, 6.29 → 1.531 tUSD8
+(75.7% never moved)**, verified by two independent event reads.
 
 ## The two settlement shapes
 
