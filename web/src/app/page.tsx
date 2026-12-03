@@ -113,6 +113,17 @@ export default function HomePage() {
             Aevum explorer.
           </p>
         </div>
+        <div className="feature">
+          <div className="feature-icon">
+            <BoltIcon />
+          </div>
+          <h3>Multilateral netting (v2)</h3>
+          <p>
+            Many invoices settle in one transaction and only net amounts move — debtors pay creditors directly, the contract
+            holds nothing, and agent limits are charged gross so cycles cannot launder them.{" "}
+            <Link href="/netting">See live settlements →</Link>
+          </p>
+        </div>
       </section>
 
       <section className="stack" aria-label="How it works">

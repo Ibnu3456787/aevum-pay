@@ -111,11 +111,30 @@ invoice's payer and amount never change.
 
 ```bash
 cd contracts
-forge test --no-match-path 'test/fork/*'          # 110 tests: unit + attack suite + invariants
-forge test --match-path 'test/fork/*' --fork-url aevum   # 6 fork tests vs real tUSD8
+forge test --no-match-path 'test/fork/*'          # 177 tests: v1 + v2 unit, attack suites, invariants
+forge test --match-path 'test/fork/*' --fork-url aevum   # 11 fork tests vs real tUSD8
 FOUNDRY_FUZZ_RUNS=10000 forge test --match-test testFuzz # fuzzers at 10k runs
-cd .. && node web/testnet-attack-suite.mjs        # live testnet attacks (needs deployer key)
+cd .. && node web/testnet-attack-suite.mjs        # v1 live testnet attacks (needs deployer key)
+AEVUMPAY_V2=0xea545EB6131951670C311D16B4E08BEf52D86575 node examples/v2-testnet-evidence.mjs  # v2 flows + 16 live attacks
 ```
 
-Test totals at this revision: **116 passing, 0 failing** (45 unit + 64 attack
-suite incl. 6 fuzzers + 1 invariant campaign with 4 invariants + 6 fork).
+Test totals at this revision: **188 passing, 0 failing** — v1 116 (45 unit +
+64 attack suite incl. 6 fuzzers + 1 invariant campaign with 4 invariants + 6
+fork) + v2 72 (36 unit + 30 attack suite + 1 invariant campaign with 4
+invariants + 5 fork; mesh-conservation fuzzer verified at 10,000 runs).
+
+## V2 attack surface (3 Dec 2026)
+
+`AttackSuiteV2.t.sol` (30 tests) covers the netting consent model end to end:
+forged, wrong-setHash, expired, and over-`maxDebit` consents; consent replay
+(same set and different set); swapped debtor consents; high-s malleable
+signatures; a non-ERC-1271 contract debtor and a bad-magic smart wallet;
+duplicate, cancelled, paid, and expired set members; insufficient
+allowance/balance atomicity (asserted: no invoice became Paid); gross-limit
+cycle evasion (a zero-net cycle still charges the agent's limit in full);
+revoked-agent netting; allowlist bypass on every agent path; a reentrant
+token on `settleNet` and `payBatch`; and a 33-invoice oversized set. The
+mesh fuzzer (2–6 parties, random sets, 10,000 runs) proves conservation:
+each party's balance delta equals its previewed net and the contract never
+holds funds. Live: 16/16 broadcast attack transactions refused on-chain
+([ONCHAIN-EVIDENCE.md](../ONCHAIN-EVIDENCE.md) §G).

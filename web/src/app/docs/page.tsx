@@ -60,6 +60,14 @@ export default function DocsPage() {
                   0x711DAF19FE981C46Ca05CaA8cDaea43136e17C13
                 </a>
               </dd>
+              <dt>AevumPayV2</dt>
+              <dd>
+                <a href={addressUrl("0xea545EB6131951670C311D16B4E08BEf52D86575")} target="_blank" rel="noreferrer">
+                  0xea545EB6131951670C311D16B4E08BEf52D86575
+                </a>{" "}
+                — adds non-custodial multilateral netting, batch pays, agent payee allowlists, merchant names, and
+                post-quantum attestation anchors. See the <a href="/netting">Netting page</a>.
+              </dd>
               <dt>Token</dt>
               <dd>tUSD8 · 0x456569838f1d43009A91ebA4263147Afd7233483 · 6 decimals</dd>
               <dt>Source</dt>

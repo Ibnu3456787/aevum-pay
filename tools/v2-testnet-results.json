@@ -1,0 +1,256 @@
+[
+  {
+    "step": "setup",
+    "deployer": "0xC4dB483AF4A058a331186F3721cdc5eEB2d9A83C",
+    "buyer": "0x4A4FFa0dF91Eb4889a61e4A9f685C0cCcfbB4069",
+    "C": "0x1CD78dfB86Dcc9DE00E6D952b3623d5BfACfb25f",
+    "deployerTUSD8": "0.66"
+  },
+  {
+    "step": "registerName modtdoctor",
+    "tx": "0xebf8a160d6b114319656847ae0d26f021cd23944c22af464e7843b88716aef46",
+    "gas": "30510"
+  },
+  {
+    "step": "registerName buyer-shop",
+    "tx": "0x4ccbd27c19294a347dd9a74a09759f8e684a9f697fdfc63483afe007cd3adade",
+    "gas": "30510"
+  },
+  {
+    "step": "cycle-netting-zero-move",
+    "previewGross": "300000",
+    "previewNetMoved": "0",
+    "tx": "0xa845597f483ad0d95c38c1db828e090069ce0fabb333e412ce2fce9041423525",
+    "gas": "200228",
+    "block": "4736064",
+    "statuses": [
+      1,
+      1,
+      1
+    ],
+    "balancesUnchanged": true,
+    "contractBalance": "0"
+  },
+  {
+    "step": "asymmetric-netting",
+    "tx": "0xea318b8423040fefe5dd6d6ab9d147b7022cafbb98cbc2818694669a84bd98aa",
+    "gas": "185459",
+    "block": "4736093",
+    "buyerDelta": "0.12",
+    "statuses": [
+      1,
+      1
+    ]
+  },
+  {
+    "step": "agent-registered",
+    "name": "netting-agent-2",
+    "agent": "0xD26E33E93b0dB5B922C066d457F7572a231036bc",
+    "tx": "0x35088d8032f5140d0c0d02f2944f605c7b996e959d145f7cc6b3d501aec69121"
+  },
+  {
+    "step": "agent-netting",
+    "registerTx": "0x35088d8032f5140d0c0d02f2944f605c7b996e959d145f7cc6b3d501aec69121",
+    "tx": "0x4753edf35b23be01bc2e6d1b8391cc1c6bb2454adbf15ae6f28faf84777f459f",
+    "gas": "294559",
+    "block": "4736141",
+    "agentSpent": "0.16",
+    "statuses": [
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "step": "payBatch-vs-singles",
+    "batchTx": "0x3ed98d3b3d083991e35d56019219c6d68764959f7e17f3a64c97f1c1485884b3",
+    "batchGas": "354996",
+    "singlesGas": "547835",
+    "singleTxs": [
+      "0x001846a9182187efbdcb3cdbc584eea297ee61201ff47d53fd8cb25af32349e2",
+      "0x672ddc6ca049dc00697897645eca66fae77b267c2f95cc6c1e070846f0256f13",
+      "0xf86107ae788d8a3a3c0aa984a49f1ee9d9796c1ffd33623cb2aff944d29dccf6",
+      "0xa35f4f85b656e7de925f953a2d46a4ad1d4712e8bca283cfa4092d00b7d4b4b5",
+      "0x85b8792fdd5f0dc51bfe581b18c7d7df26521b4145da864c8dce735f034117ed"
+    ],
+    "savedPct": "36.0"
+  },
+  {
+    "step": "agent-batch",
+    "tx": "0xf32848c4046f12f95e89e567bc21718dbd0fd1722854f285956809733ae84fde",
+    "gas": "255732",
+    "agentSpent": "0.22"
+  },
+  {
+    "step": "attack-allowlist-block",
+    "hash": "0x1f6ba8a1943f3e9ffd2743151c4ea083a907f6346611645f6e8339f41b644425",
+    "status": "reverted",
+    "gasUsed": "42636",
+    "block": "4736290",
+    "reason": "The contract function \"payBatchAsAgent\" reverted with the following signature:\n0x1a2f4c62"
+  },
+  {
+    "step": "allowlist-allow-after-add",
+    "tx": "0xadf2edfced675f67f715207f71604a254ff44f9d63b2535568f13e3580e59ec4",
+    "gas": "133792"
+  },
+  {
+    "step": "pq-attestation",
+    "invoiceId": "0xc1dd2623bc7da395018ab3818a785d3d1fca7d3af16b8ead15e79e6ec5d2532e",
+    "tx": "0xd503114cdbf9b9c6b4ba7eecea220a335c4d81e79cbe2d92b86789eae7e7cfa4",
+    "gas": "48433",
+    "attestationHash": "0xd31d2a2b67526d10ef93d7446edcad6560bb775be0d3535d868d8641b3f32271",
+    "offchainVerify": true,
+    "onchainHashMatches": true,
+    "publicKey": "0x75bf7b2b18f28a9c8a1efaa91488662890c73fa529dc851ec9de1c7df2da5837f58d8d426e346de6c45cde21ebec2761daa18c0bf08e588284176f2f7c2fb98daa5e6ddfd29b3963ceb5fa0e3ce95f5b0ceb68393ae351e7a9d4723b41aa23ec1bebb156e54d847e3186d59d18b64b69838951a40ddd883638569ca5ecf3a4f38a055fc815428362e3dd85fe8601cf4780b1ec032bb24cd09609fc0e8804f3c0dfb2dcb2b6f045bb0938dd1016b506eadc813d0101423c992e1a3ab7e7545c8e53a071d6df200e8c7afeeb9dead34d3818d083c2176bd22019a2b2a8a5d677e226aabc04fde40ae89d00e1e53a9ade594193d5d26adce1a316ca3d84ee2800cc4f2973c28a0efc227dc1abc21f3b26e80057d78dd8cfe5d459ecadaa9bfb27fcbcc7bfe8ea6361219dec09f9d02d2a226a1d88a5fc34150c14fee6ae81bdc8c8bd4f30103454661258336ef872ac1eaea588dfc99c63abb5361aad9fd996fca47e3f20aef89a946c7952a2ace91f08e5b8167d361d452a4acd1adcfedfb3bb11c4b9da3a0fbb805d5099b44b3c64ba5982bdb3883407d0c670eb37beccb4ff5ab146d83b273a1d0c6a4666c354f2be1b7571a790f9a6d11d0b7722fc88e9a5de2d80843522c5a6b1d114fd3660b260e80dab5c9767e29f2a92b55f320c4f31f1d36af0fb1261298ccd0402be73175b9b8d02a327ec1338e8b94c91e3367a9efc7d464c0a53df256dc54e9322e27f71145258f23829bb65e2396e94ad778d27e4e54dcee82b6e1769526f12f18c0592b998ce6e5dc6c5bda2bec3b68901468e09b6acffb8056543907c1d64b0f94b2426c46b8976e20c68d0cc8d6d760ee62df254f7ca829f7c114097ba8d67253fd74e174f6a091d61c0c17bc5f894ce85c00daced4c404c923ac7fc97ee6dc9b2e7ad2fc24444e219792f9ab7daf1e338536f399a78a8a61e6ca507666129f72cd02f21825a6c5b97b6447124b995ed4cb514eab66e9ae24995651e53ce156abcc8a0631282e4f0fbcd2d7d57da2a19d1f902a5a1450e7d0bb82a4ad64c6c063b52ca4c6c4cc0c45238ff5fa359fa667959ba2e372a80c2edb7068b0e849b3d6e3288a3905fd21bdb581f8600669f647307b23e2f4227de263c7c066fbd1367edda3f6241e84b882b7341116f3593382e906a8b319e84d1e28a77e1830a80fab7a98fbf1a9ae0636ad87bebb38584db7901d94d3bf72b92a0a77aac77f5d1dac0599f2da32aa09060a294f2b343a76f76b4ea1f052f6431024fa5eb4c2515e111a64e33111baeae8df8ac110bafda84ed6d4244020931cf230f4ab592d0efe723bcdd0457a16cc3c25633d0305fc8c5216ea385a34ee33f88bac4875024ac2027efd44d976a3244ac5a9c5f020e473d4aa9984182631bb46f192d0ff8c080cf661ccd49613a38f511ed628f010014d21f73fd91ec817b1a9de28e968600aec84eee6bd7ab9f76648cbc791731d36087f4e88cdbb352a73cfaba1f4505b9db7b14e4441fc1e886710056c9e1d66fa66c2414266b8b97e4b0966d09b2a2a78fb1ce58cf9c526c15bcf443123fdbc240bdbe8c6bee209d5eabe8547735aad37b962a0ac7acced0e9601abadf3f7269a088bf79195b7ed3d156dcbc9522a71759414fb8d9f4054b651490def6473a39fed52cc481309b051161e9df78bc1e9e995ff3e00474ae85c3ff0a95106d50163262785735d3cecc52b9d48ec902629d598d4e4fcbbb27741edb188b01aac267bd806bab5a8d93b71165b9ca43c8d6e7bf76ec346d567893beef670f76d60c1c45b87868420db678882fefb641a31ee0a6a8c39051a85aa38c933b81dd7ee699731277dacde161ca11fb83f4b228e4bf069ea7fd2712ba75347a249f4de62047d96b9096b8c37340250ea72837d7901a4f184082ec0ca47b78c4d267d8af28de2abc1da31220de8e720a547c5518cf71d6b60c440befe752bba5fdd0bddbd1cfb0b87f38f5d3c12d25cc3ef94a6ad4bf771c88851f6f6c429bd4b4c31d49f4c9fc16bb1b02aac55fee1f429b5e77e65e0405ada856089f6d2a86647a50ae7720fd1e7616a790a4f71d9e8981b34518c1e9827071bb9f2cef4b544964d405c1052e6785e7a14cdf1b8a41912b94d66926bc1e9367b7405f3bd3f30bf659200a096e4614778fd6e5a20fc4301d21011ca3c26025beb2307f2e2235db4a0082788ea9a12d21c3fcd84111c2afb4ec6dfdde2005710c2a2dc2ac7086c85d5f41d483f2b2be67909dd34ce4c262b5465ca7ac0c7074035d1757d2949c4066a78b9233e83bb484298835b8854d39bf4d26de3588d7e81610cd5bdc8589a2b44f2231f7dee9b1cb4def1827185e3223133b54eaac62d7d1429d34f1718ab849e7899e8fc4ea6941ffeff69bff5f61132812feaf4ba0c552481edad0ce3d2c07d379107f140137b15790e96b1af71b81375d6a57e6942bf43773cbc6dac175f70249f7fd3736c1274840313260b1677949b432c8bb4fecb4d822063c1474e37d3f8f8484e9a677fed1b22f858bfb4106cfd571b2cc3df7b0b0c63d3aa5caac513bf1332c21d4256bbd32f46be2e665f1a0145a60d97ad32f9b3fed7ec7c3f1c00ae577500e3d9c793fa1748f3a05c569a7f9a5680a5f7e44449daeda47e804b4f2c5486855ae2812b304d95f4dd7794c7919f7ed568135c60d0bec7f29b3c7168280b5c07f15ad589ec0b76a95ffdb04c2d642ea825f5fefa0b26667c9d1a33d7548b35fb320ec2a73",
+    "signature": "0x26036715ad660ac7bd224eb644cb9729bdd10763a4604ae5d8a391d4ef8f7f8f36952a601c82d39ea513ea668021fe28b192aa68c2ed94e7438b298f851737ccddf2c9109712fd04138d0ddec5d98480321383df2d0bdfcc4077769148103fff0981701e18a377912c78f618f2395f561dd2ac577e8888826d96f958ba82c544d0b3debbe72ee1d951a04921c98c3cb69a31ecf3b6d65ee4fe18be362f035c43c479f20f7429553a7aed999dbfe4cd0d09229d1c0492e6114cff6023847f3dc55bd8257851c528b6eae5c66ab523b0112d6766ce805ed66e81ab647a5644b9ca08d2182c0c370bc6c5e9d20bf64b2c9bb0773ecfc18db5d6f3f941fd00144871edeefa8c8f9c50b91dfcaff1a2e19d9552749b2934828be3278b44dd16ee178b67db6a7416040cc91f0159e67bfe8e6b0bc25e2db4f32b5701a461749f441470496f9f821a0975c2a5d1897c4529025544a64c151087dca7c898e164edb8e42d010049944459bf8a1e5c17f448bd71708475f55b10970523c115f548686ab0198163fbbaa373ab65e7e4e653954e0eb304a3c7bec65047bc48996fed5fcabcfa5b373c1eb72ff1b6bc4087b9da3aec6a0a277bd839ece47993123d27dd645d84ddab2e5c56c58d00923c9ab3f94ba0f43724ffa5916a4ac94e71104f519639b761625f2d8d609825507f25da54857e39c9314e4097ad79ab6b27ba9e5f9994f9fd012c7fe830ffc8c9cffef4641dc8fae4beccde898e3ea3ef39f4b1ed4d173f129ac0772ddf16f44390826bd25904086d145570a20d6389b18b889d3d3f3dfc934a03ef8bb45e7158780b309dd6b6034985f348fe2b5e738f8c311ffec5d197e07e9651eca113d9e7e58a3c1fb846fa5992b86ae02632c92b44349ed80b7b5396291222ac7fb188b100165e485dbd3e5e33cac104ebaf3c96ccd81f0c5df60d85f2f7c6a8b544c45a7902dc8d14c4930fbf2151fbc8aefa8f1401ee4656842182b86f6ed7341969e40ec2fb3a744e58d7aaad99d85c7a0ea425fdf98f9c655dc8e896f56c844b470c60fa9d72171768a871fe9e9b411488e7d894145725a96585e9aea4519e6ef1d24b82251cd9038ca3626a6f0c25069c50e0f6b77cd2ea706df05d0d38790641c101939b96f2a68ccf4ca9a0209e285065fcf202a7dd9ca133332e88d9688efed3545eaf71c7dc1b6552adad878e80fd4f0ac08a61afe31396e1c25bb039b33abdf43fbd804b35f87528840f2ebd7d9c56b4c11d53bbc0586af2611392da4a3ef59a1fa5f3d634d4bd3201a1e5824af7f8b4daa5fa0e4ea84d06011a9f4432307013dabe53372f6b8bfd13c43d625b6380119811bf92a3e45f7fe2ace3c7c3f4c550b9adf502f23f2b95c1bdb651f08a94a694caaa11fd96fae91d416403f3ba532380ca428d67a8cdc8e46eb5cacd8cce09a88512030eb51998986f61d284c7344cc6ac2e448611826a8b693d2b5dbe4fd350025bef21a63dc09e92a7f2c386145f6758973c8a51b710b0e3f6e5c78b3daa034b35edf50ec8ba96767794617a4dbf54c8b52f01de7b43562c0f4b558888bf50dccc8a9b029f1f6a757fc22fb7237034b3d76d61f087957d391b1a31304eba8b87b6a8f699dc9333ad1c073fce13ae82beef2d971e1739afecc8ef9788c4458618774cbe4f6efddf19df2d412935f06e0042deca642261fc284de49ff93808420865799b95bca3538e576468106ce4e5a79f795d2f1f55100623e031a6ecee130f0d795569c08dd7299eee51b1a0e44e44e5fdf59664200c1b1f08c3ebf85f0139485627c47e6f4c5abd2c916f123917849e9bfd1e736bb70aeadf123ac450d7ef2106414202a6f70599449125a3db07841bdf5e9dde6f03eeb112a5d4e6af96cb91bff2e51a29628116e728a9476f38638f9cf5a77847ed07f75c7540cfafb4f0edf896794546ce857ae8aeda2c9383c3293a311074f7ae4bf5d63dfa510d853ce5745a7072e391adff28ee7c407cbf495f85bf7ccc4c96673f965dbc8d70a3666d9a8dac338c37e9a2abb460743d1e11b9f44f011945d702e9f3b76881fb2ceba63d7e1003de92baaea19c3ecad89a465dce168d32fc981bd24c9bae7a786a8263fa697c72b959162663c07fe29b823df5336246778b8422716f22b32d2130b708d6067cda0ed881837784205e4e8603df55fc42e90f7733ec70d8d844b8f0e819269d39588c564b5490b223ddc698a5957b5c2b5646f797f18125968e058cf0dc7ea489cc3c24e0fd13bb7e428de8c5024f76268226ec0b0717e88d435aead1146c484f77389131c5bd0ef609ada0e9d21dddebb4320afabecd2f24b65a6a4c568d4021268cddbe25b0337fe96073a106dac74bf57577dd8d25ecd3bd01e5bbc233422a6bcd0d89610def30c997b27636d92ad85b1a6ed8fad090a1d07fb96b1a2fed9d085faf856a1f46f00dd317940f4f75063bd8f24553f144564631852d88538b49215d2ca9720838568cf0da4371f91c5a9aaa90e8538f482a805e56970e63e0c5f1088f0959d9add41701b64592818afa425eabfea44365ed6e531971157b0c3d3c32469d7e5b9b8f31709594129467620a070208a0e315f865469d4721e4a854b49616495aa76eefcbf8ed90312aa9d7cda06716c6bb28c5b872c401641c95db828d60986596a7132c666ba84b794a9c233c8448694d299cb6f75bd015222d16c44ea3943ffd6defad96addf52773347a899d05be362d740722ae4fa96256bc942571983c456aef1ed2035a5af7821691264d8520ace3d94665a03cf98ae92da3b8d9c88594dd3018b11d3b1f03df594631008914a182c84d1aaab1819f9a87523f9c7492798ca01c84d89761d82ae39ed7853fbbf61a87cca4d83464d118a9f3c9c123ffdcf83f1f89218550f4907e13b310e758ccbb9d78eb16aa1e862f341870dc086ec7e1c06ca9697fd85cfd9d8804eff967908f5c71511e4d576229a737cdd533d7493cfdfc1497e05547369f2b86446c3eddde3c2c5875e64b95389c39de2e14a103ad26070ca46fd9a9e9fc3ab65b3b0f7e8e08f1cbc61bafcab51b5a8ca7f03854980cf1091f165efd23e8a7f4558b2773e91ea1c30ad0417a6ca7a7b939c8f9d59fa21dd6e35ed33330927b6e5fc3a8e6d71a5f1f68514c7d588a230069a49c23bc54d98944d0f8677e7cdbfd724eb98260ee34d9e467f6a7328bb47fd6823fef94b5291c1c3652a131cb6d2727dc28755822f08c02c50c1695718a16ecc98b1d10cabf7442ca389e72d7ab69bedea98fc8af3332fe4afae0fb1376d3717c2ae1bb695fc482f65b485c805d9a777cca2a4ea3ab318f2bcf18712c4161c1d8da7e50b931ff5b996ffffc33cca6c9eae273fc3386c7b06ba3e906b99119761e2d3c72413f7f5913394749f3db9d3f3d2d5f249acbb655329415ec43274d425f82fee0bd166db8d52ea8ff91c495b2f4fef3e58832853fcd17bd9d4f387d551e4c803613bcd5707eb71579e616e4314567feb5bbcdd2e72680f4593f44d7da453e399cf8d8e514dc42d8e80605afc07290e1ebadc0588ada7ddd3af8c77d5f7272e1da82499b577f1e11348345487765adad1531fbf49ad98ad86a40688124a9b0c91eec93aa99352e195906eb02c9b3fc57bec6cb6c9ca8aae5e99042d38c00223991a8bde939d8724bd1ad08a933343eaa22a32d31b4bcfe9354bd14147d65acf4c9a6c37b114e592bd76352ef2d901e685b7a176494e68409e399f6601b83ef7d7e1684957e409fc9f862c98fb381c58a2e814cadc415402e7af2d716e81b77b19e98cdd38a02ece25539a3d93b5563e48548d65f1362edf53997ecb9c55cc1fdff31354567cf5c4b54fd4b35cb59384d53a864bbc3380a3c8ff579db6fb399ff758a1fcc51891b33b0d3ffa14a1bdd107448e7bdcd2e7557d0cb892d0dd7e3e76dd24c7cf2d5fc186005cc515618fc1e6c4020b6f61d5cccc85ef5d9e7ab6105303fef126f1219d16b6ef85b7aacf30fa9ae91e67b8021274d00c9ab7cb1cd124f241dda8ff0378625f7a20fdc41860e291ce7e1bb7e4af674737a7931891109b5dcd3a1f11499d65c5c26c825b903bf7c02e282b1ba71c5acefd2320387070650226d50e9500384392c201708fef8f2c3bcb39d910e68290fecaa798ef2b40d08dc30131a6c67afa26219e1cdb089cabde943f815171ee99f99f7bcb01d8ef9dce3ca39e71dea1156b5318453f17bdee6451fc6411e5171f64e6001f04d94d26a7075d3b6f16a68418a03c596c561ac0cd4351fd061878d99e254660cb86cecbba524dd8f1ddc41f3df2d4305dafa4eef97077fb88ac63bcc1b859e37bacbfd6d360d7870879f07c044b33e712ab72ec7f433074fb1074b2b2cc80c16262ad5a400bd6051a9af4093cb51ce81f26b52d6310e6b2a255db9a4fa27e0a349f45cc16930a29ff52d294c5a13405575a0c6c0a6ee364a5ed4ac127c8b7d65024dd4e30e410de1252686154e9f8a3b22b47fe671e1a5a515fbb8341258376754509e3bd5dc8707c4e33c461b1369596ec7cf06c2e2fba66c6e10ebc88ec8b38f60748363e1e7a15700db46e7d091a22435a65f30c1e31505d698d93b5c4cef3336770727899b11a3485b1e8ebfdfe1ea42c2e750000000000000000000000000000000007131a222427",
+    "terms": "AevumPay invoice attestation\nchainId:44005\ncontract:0xea545eb6131951670c311d16b4e08bef52d86575\ninvoiceId:0xc1dd2623bc7da395018ab3818a785d3d1fca7d3af16b8ead15e79e6ec5d2532e\ncreator:0xc4db483af4a058a331186f3721cdc5eeb2d9a83c\namount:20000\nmemo:PQ-attested invoice\ndueAt:0"
+  },
+  {
+    "step": "swarm",
+    "epochs": 10,
+    "paymentsSettled": 80,
+    "settlementTxs": 20,
+    "grossTUSD8": "0.8",
+    "netMovedTUSD8": "0.1",
+    "settleGas": "5610096",
+    "contractBalance": "0"
+  },
+  {
+    "step": "attack-forged-consent",
+    "hash": "0xb04401869ada0c798d2f44aee69ac66a723cf8586a1ee8c40b4cef92c7327357",
+    "status": "reverted",
+    "gasUsed": "63792",
+    "block": "4736923",
+    "reason": "The contract function \"settleNet\" reverted with the following signature:\n0x7a7d666b"
+  },
+  {
+    "step": "attack-wrong-sethash",
+    "hash": "0x8de47285197653a8bc5cc7581d2289f46ea2da9b63146ac45922f352ca40c5b6",
+    "status": "reverted",
+    "gasUsed": "56539",
+    "block": "4736930",
+    "reason": "The contract function \"settleNet\" reverted with the following signature:\n0x7a7d666b"
+  },
+  {
+    "step": "attack-expired-consent",
+    "hash": "0x1ac0d1ea548a10a56d0e70d32569a23989776f7bb2f41942c82051427182414d",
+    "status": "reverted",
+    "gasUsed": "56561",
+    "block": "4736932",
+    "reason": "The contract function \"settleNet\" reverted with the following signature:\n0x5ece6a81"
+  },
+  {
+    "step": "attack-maxdebit-low",
+    "hash": "0x1d4d87ba28c490cb1cce3794d41e62ef29d05f132caef08a9f3639de5cb34a93",
+    "status": "reverted",
+    "gasUsed": "56657",
+    "block": "4736935",
+    "reason": "The contract function \"settleNet\" reverted with the following signature:\n0x7ccd1c81"
+  },
+  {
+    "step": "attack-duplicate-invoice",
+    "hash": "0x0f313565305c17ed1efba33ad2d4802ac7087ece1591db86fd5ea9d2624a9e96",
+    "status": "reverted",
+    "gasUsed": "41470",
+    "block": "4736942",
+    "reason": "The contract function \"settleNet\" reverted with the following signature:\n0x6caf0f5d"
+  },
+  {
+    "step": "attack-cancelled-in-set",
+    "hash": "0x5e6ae9947e5414194077a0eb381c31ccc12624949e65d519da4eacd93bbad9d1",
+    "status": "reverted",
+    "gasUsed": "36814",
+    "block": "4736954",
+    "reason": "The contract function \"settleNet\" reverted with the following signature:\n0xa1c43db2"
+  },
+  {
+    "step": "attack-no-allowance",
+    "hash": "0x82b0c8ce996944cd6bc9a74bd195e2732e755abc101d9dd2e9f4768845c107b0",
+    "status": "reverted",
+    "gasUsed": "179382",
+    "block": "4736959",
+    "reason": "The contract function \"settleNet\" reverted with the following reason:\nERC20: transfer amount exceeds allowance"
+  },
+  {
+    "step": "atomicity-after-no-allowance",
+    "f1Status": 0,
+    "f2Status": 0
+  },
+  {
+    "step": "attack-agent-overlimit-netting",
+    "hash": "0x866139ea54effcc10479b07a79b9cd7b4cc27a344cbef7ff3e890fc34c17ab67",
+    "status": "reverted",
+    "gasUsed": "63757",
+    "block": "4736974",
+    "reason": "The contract function \"settleNetAsAgent\" reverted with the following signature:\n0x3b1ef2dc"
+  },
+  {
+    "step": "honest-settle-after-attacks",
+    "tx": "0x4900b7ec9b85d81102662e26977dbba162880fa4da1612d689e6b964c819a020",
+    "gas": "190247"
+  },
+  {
+    "step": "attack-replay-settle",
+    "hash": "0x22a29d8e9db8452241e508fb8e5f3100ecc1dff37b163c102240fa7d7801dcf2",
+    "status": "reverted",
+    "gasUsed": "38945",
+    "block": "4736979",
+    "reason": "The contract function \"settleNet\" reverted with the following signature:\n0xf4b76a0e"
+  },
+  {
+    "step": "attack-batch-paid-invoice",
+    "hash": "0x48bc3de4a66d68f21c0ac19ca0955a24503a90a740266be08701dbbd279cc800",
+    "status": "reverted",
+    "gasUsed": "32134",
+    "block": "4736981",
+    "reason": "The contract function \"payBatch\" reverted with the following signature:\n0xf4b76a0e"
+  },
+  {
+    "step": "attack-double-anchor",
+    "hash": "0x45c8ac606b5ad61b9da9dcac1a1f88eb68a4d926695cea0cac625fd734ad3c5e",
+    "status": "reverted",
+    "gasUsed": "27047",
+    "block": "4736984",
+    "reason": "The contract function \"anchorAttestation\" reverted with the following signature:\n0xeaa619ea"
+  },
+  {
+    "step": "attack-name-taken",
+    "hash": "0xb1bdd0b0351e8bc714d9ee5d6d9b2f29726f3040524719cfb79baccac2ee80e2",
+    "status": "reverted",
+    "gasUsed": "24854",
+    "block": "4736991",
+    "reason": "The contract function \"registerName\" reverted with the following signature:\n0xe1a79ffc"
+  },
+  {
+    "step": "attack-set-too-small",
+    "hash": "0xc1886a4a8680024bd55a5a03cd2b92bf959c79bffc604db1ec8d56ef80ddc0da",
+    "status": "reverted",
+    "gasUsed": "29946",
+    "block": "4736994",
+    "reason": "The contract function \"settleNet\" reverted with the following signature:\n0x28f97878"
+  },
+  {
+    "step": "attack-malleable-consent",
+    "hash": "0x645102a28f1278b9f9101aa20b778d5add6bdf143d82834e1d32c19461c61ab3",
+    "status": "reverted",
+    "gasUsed": "60394",
+    "block": "4737011",
+    "reason": "The contract function \"settleNet\" reverted with the following signature:\n0x7a7d666b"
+  },
+  {
+    "step": "attack-revoked-agent-netting",
+    "hash": "0x4f6c04b393af2d6dfe54ad9ac3e5d3e55dcd7d54d49b6f9a6ca5c93ddc66f889",
+    "status": "reverted",
+    "gasUsed": "35362",
+    "block": "4737016",
+    "reason": "The contract function \"settleNetAsAgent\" reverted with the following signature:\n0x491d8874"
+  },
+  {
+    "step": "final",
+    "contractBalance": "0",
+    "deployerTUSD8": "0.1",
+    "buyerTUSD8": "1.11",
+    "headBlock": "4737019"
+  }
+]

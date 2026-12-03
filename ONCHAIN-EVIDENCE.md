@@ -226,7 +226,120 @@ Full record: `tools/testnet-attack-results.json`; rerun:
 | 17 | pay refunded invoice | `InvoiceNotOpen` | 4649766 | [0xa3a37d2c…](https://explorer-test.qday.info/tx/0xa3a37d2cac96ed7a7ac85411c6b7340ccdc5f764bf79417876230531a116b0c6) |
 
 The local suite grew at the same revision (§E superseded): **116 tests
-passing, 0 failing** — 45 unit + 64 adversarial (56 attack tests + 6
-fuzzers, verified at 10,000 runs each) + 1 invariant campaign (4 invariants,
+passing, 0 failing** — 45 unit + 64 adversarial (56 attack tests + 2 honest-path
+controls + 6 fuzzers, verified at 10,000 runs each) + 1 invariant campaign (4 invariants,
 128,000 handler calls) + 6 fork tests vs real tUSD8. The deployed contract
 is unchanged; only tests and documentation were added.
+
+## §G AevumPayV2 — netting, batch, allowlists, x402, MCP, PQ anchors (3 Dec 2026)
+
+AevumPayV2 is a companion contract: v1 (`0x711DAF19FE981C46Ca05CaA8cDaea43136e17C13`)
+is untouched and still live. V2 preserves every v1 function and adds
+non-custodial multilateral netting, batch pays, agent payee allowlists,
+merchant names (confirmation of payee), and post-quantum attestation anchors.
+Design and honest limits: [docs/NETTING.md](docs/NETTING.md). Machine-readable
+run record: `tools/v2-testnet-results.json` (script:
+`examples/v2-testnet-evidence.mjs`).
+
+### Deploy
+
+| | |
+|---|---|
+| Contract | `0xea545EB6131951670C311D16B4E08BEf52D86575` ([explorer](https://explorer-test.qday.info/address/0xea545EB6131951670C311D16B4E08BEf52D86575)) |
+| Deploy tx | `0xb93e33900c56442d825dcdeee13fac0b6d21c4805715914ac7f7490ba8213409` |
+| Block / gas | 4,735,259 / 4,375,615 @ 1 gwei |
+| Source | **Verified** on the Aevum explorer (Blockscout "Pass - Verified", solc 0.8.24, optimizer 200, Shanghai) |
+| Token | `token()` → tUSD8 `0x456569838f1d43009A91ebA4263147Afd7233483`; contract balance 0 at deploy and after every flow below |
+
+### Tests (local, same revision)
+
+**188 forge tests passing, 0 failing** — v1 116 (see §F) + v2 72:
+36 unit (zero-move cycle with no approvals at all, asymmetric nets, 4-party
+mesh vs `previewNet`, ERC-1271 consent, v1-parity spot checks) + 30
+adversarial (forged/wrong-setHash/expired/over-maxDebit consents, replay,
+swapped consents, high-s malleable consent, non-1271 contract debtor,
+duplicate/cancelled/paid/expired set members, insufficient-allowance
+atomicity, gross-limit cycle evasion, revoked-agent netting, allowlist
+bypass, reentrant token on `settleNet`/`payBatch`, 33-invoice oversized set)
++ a 4-invariant campaign (128,000 handler calls: contract balance always 0,
+agent spent ≤ limit, no invoice paid twice, token conservation) + 5 fork
+tests vs real tUSD8. The mesh-conservation fuzzer (2–6 parties, random
+invoice sets) passes at **10,000 runs**: every party's balance delta equals
+its previewed net, total balances conserved, contract balance 0.
+Forge-measured gas: `payBatch` (5) 352,563 vs 5× `pay()` 504,145;
+`settleNet` 8-party mesh (10 invoices, gross 44 → net 10) 741,948.
+
+### Live flows (run of 3 Dec 2026; amounts scaled to faucet-limited tUSD8 supply)
+
+| # | Flow | Result | Gas | Tx |
+|---|---|---|---|---|
+| 1 | Merchant names | `modtdoctor` → deployer, `buyer-shop` → buyer | 30,510 ea. | [`0xebf8a160…`](https://explorer-test.qday.info/tx/0xebf8a160d6b114319656847ae0d26f021cd23944c22af464e7843b88716aef46) |
+| 2 | 3-party cycle netting | gross 0.30 → **0 moved**, all balances unchanged, 3 Paid | 200,228 | [`0xa845597f…`](https://explorer-test.qday.info/tx/0xa845597f483ad0d95c38c1db828e090069ce0fabb333e412ce2fce9041423525) |
+| 3 | Asymmetric netting | 0.20 vs 0.08 → only 0.12 moved (buyer +0.12) | 185,459 | [`0xea318b84…`](https://explorer-test.qday.info/tx/0xea318b8423040fefe5dd6d6ab9d147b7022cafbb98cbc2818694669a84bd98aa) |
+| 4 | Agent netting (mixed consents) | 3 invoices; agent `spent` += **0.16 gross** while 0.18 moved | 294,559 | [`0x4753edf3…`](https://explorer-test.qday.info/tx/0x4753edf35b23be01bc2e6d1b8391cc1c6bb2454adbf15ae6f28faf84777f459f) |
+| 5 | `payBatch` vs 5 singles | **354,996 vs 547,835 gas — 36.0% cheaper** | — | [`0x3ed98d3b…`](https://explorer-test.qday.info/tx/0x3ed98d3b3d083991e35d56019219c6d68764959f7e17f3a64c97f1c1485884b3) |
+| 6 | Agent batch (3) | `spent` 0.16 → 0.22 | 255,732 | [`0xf32848c4…`](https://explorer-test.qday.info/tx/0xf32848c4046f12f95e89e567bc21718dbd0fd1722854f285956809733ae84fde) |
+| 7 | Payee allowlist | non-allowlisted payee refused (attack #1 below); after `setAgentPayee`, paid | 133,792 | [`0xadf2edfc…`](https://explorer-test.qday.info/tx/0xadf2edfced675f67f715207f71604a254ff44f9d63b2535568f13e3580e59ec4) |
+| 8 | ML-DSA-65 attestation anchor | invoice `0xc1dd2623…`, hash `0xd31d2a2b…` on-chain == keccak256(sig); off-chain verify ✓ | 48,433 | [`0xd503114c…`](https://explorer-test.qday.info/tx/0xd503114cdbf9b9c6b4ba7eecea220a335c4d81e79cbe2d92b86789eae7e7cfa4) |
+| 9 | Swarm (10 epochs × 6-actor ring + rotating pair) | **80 payments settled in 20 settlement txs**, gross 0.80 → net 0.10 | 5,610,096 (settlements) | §G run record |
+| 10 | Honest settle after the attack set | same set the attacks targeted settles cleanly once consented + approved | 190,247 | [`0x4900b7ec…`](https://explorer-test.qday.info/tx/0x4900b7ec9b85d81102662e26977dbba162880fa4da1612d689e6b964c819a020) |
+
+Run totals: **90 payments netted, 1.83 tUSD8 gross → 0.43 moved (76.5% never
+moved)**, contract balance 0 throughout. Chain-wide at block 4,737,039
+(includes two earlier partial evidence runs): **29 settlements, 103 payments,
+4.39 gross → 1.03 moved (76.5%)**. The Netting page in the app reads these
+events live.
+
+### Live attack transactions — 16/16 refused on-chain
+
+Each was broadcast as a real transaction (not just simulated) and reverted;
+the simulated reason matches the on-chain revert. After attack #8 the two
+target invoices were read back **Open** (atomicity), then settled honestly
+(flow #10).
+
+| # | Attack | Revert | Block | Tx |
+|---|---|---|---|---|
+| 1 | Agent pays non-allowlisted payee | `PayeeNotAllowlisted` | 4,736,290 | [`0x1f6ba8a1…`](https://explorer-test.qday.info/tx/0x1f6ba8a1943f3e9ffd2743151c4ea083a907f6346611645f6e8339f41b644425) |
+| 2 | Forged consent (third party signs) | `InvalidConsent` | 4,736,923 | [`0xb0440186…`](https://explorer-test.qday.info/tx/0xb04401869ada0c798d2f44aee69ac66a723cf8586a1ee8c40b4cef92c7327357) |
+| 3 | Consent for a different setHash | `InvalidConsent` | 4,736,930 | [`0x8de47285…`](https://explorer-test.qday.info/tx/0x8de47285197653a8bc5cc7581d2289f46ea2da9b63146ac45922f352ca40c5b6) |
+| 4 | Expired consent | `ConsentExpired` | 4,736,932 | [`0x1ac0d1ea…`](https://explorer-test.qday.info/tx/0x1ac0d1ea548a10a56d0e70d32569a23989776f7bb2f41942c82051427182414d) |
+| 5 | maxDebit below actual debit | `ConsentDebitExceeded` | 4,736,935 | [`0x1d4d87ba…`](https://explorer-test.qday.info/tx/0x1d4d87ba28c490cb1cce3794d41e62ef29d05f132caef08a9f3639de5cb34a93) |
+| 6 | Duplicate invoice in set | `DuplicateInvoice` | 4,736,942 | [`0x0f313565…`](https://explorer-test.qday.info/tx/0x0f313565305c17ed1efba33ad2d4802ac7087ece1591db86fd5ea9d2624a9e96) |
+| 7 | Cancelled invoice in set | `InvoiceNotOpen` | 4,736,954 | [`0x5e6ae994…`](https://explorer-test.qday.info/tx/0x5e6ae9947e5414194077a0eb381c31ccc12624949e65d519da4eacd93bbad9d1) |
+| 8 | Valid consent, zero allowance | `ERC20: transfer amount exceeds allowance` (atomic; invoices stayed Open) | 4,736,959 | [`0x82b0c8ce…`](https://explorer-test.qday.info/tx/0x82b0c8ce996944cd6bc9a74bd195e2732e755abc101d9dd2e9f4768845c107b0) |
+| 9 | Agent netting over gross limit (0.24 spent + 0.20 gross > 0.40) | `SpendLimitExceeded` | 4,736,974 | [`0x866139ea…`](https://explorer-test.qday.info/tx/0x866139ea54effcc10479b07a79b9cd7b4cc27a344cbef7ff3e890fc34c17ab67) |
+| 10 | Replay a settled set | `AlreadyPaid` | 4,736,979 | [`0x22a29d8e…`](https://explorer-test.qday.info/tx/0x22a29d8e9db8452241e508fb8e5f3100ecc1dff37b163c102240fa7d7801dcf2) |
+| 11 | `payBatch` including a paid invoice | `AlreadyPaid` | 4,736,981 | [`0x48bc3de4…`](https://explorer-test.qday.info/tx/0x48bc3de4a66d68f21c0ac19ca0955a24503a90a740266be08701dbbd279cc800) |
+| 12 | Double attestation anchor | `AttestationAlreadyAnchored` | 4,736,984 | [`0x45c8ac60…`](https://explorer-test.qday.info/tx/0x45c8ac606b5ad61b9da9dcac1a1f88eb68a4d926695cea0cac625fd734ad3c5e) |
+| 13 | Register a taken merchant name | `MerchantNameTaken` | 4,736,991 | [`0xb1bdd0b0…`](https://explorer-test.qday.info/tx/0xb1bdd0b0351e8bc714d9ee5d6d9b2f29726f3040524719cfb79baccac2ee80e2) |
+| 14 | `settleNet` with one invoice | `NetSetTooSmall` | 4,736,994 | [`0xc1886a4a…`](https://explorer-test.qday.info/tx/0xc1886a4a8680024bd55a5a03cd2b92bf959c79bffc604db1ec8d56ef80ddc0da) |
+| 15 | Malleable consent signature (s → n−s) | `InvalidConsent` | 4,737,011 | [`0x645102a2…`](https://explorer-test.qday.info/tx/0x645102a28f1278b9f9101aa20b778d5add6bdf143d82834e1d32c19461c61ab3) |
+| 16 | Revoked agent attempts netting | `AgentIsRevoked` | 4,737,016 | [`0x4f6c04b3…`](https://explorer-test.qday.info/tx/0x4f6c04b393af2d6dfe54ad9ac3e5d3e55dcd7d54d49b6f9a6ca5c93ddc66f889) |
+
+### x402 + MCP, live
+
+- **x402:** invoice `0x6f76d3b1…` (0.05 tUSD8, merchant name `modtdoctor`).
+  `GET /api/x402/invoice/<id>` → `402` + `PAYMENT-REQUIRED` (scheme `exact`,
+  `eip155:44005`, EIP-3009 requirements incl. the per-invoice nonce). Payer
+  signed `ReceiveWithAuthorization` (no gas needed); `POST` with `X-PAYMENT`
+  settled via the relayer: tx
+  [`0xe9c4ae71…`](https://explorer-test.qday.info/tx/0xe9c4ae71c03539c42682dcd3a492a05147c26b05fa98bf8d857d02b6ae7c3c3a),
+  block 4,737,102, 151,403 gas, invoice Paid; a repeat GET returns `200` with
+  the on-chain receipt. Client: `examples/x402-pay.mjs`.
+- **MCP:** `examples/mcp-server.mjs` (stdio) against v2 — `aevum_invoice_status`
+  read the x402 invoice, `aevum_preview_net` previewed a leftover pair
+  (gross 0.396 → net 0.004), `aevum_create_invoice` created invoice
+  `0x971d304e…` (tx [`0x3046fe0f…`](https://explorer-test.qday.info/tx/0x3046fe0faac2ccdeee3f6b0bdf92968e8cbf3d62cba0fab489579dc5dcb8e366),
+  block 4,737,079).
+
+### Notes (honest)
+
+- Aevum's `eth_estimateGas` badly underestimates netting/batch calls (a
+  3-invoice `settleNet` estimated ~53k but needs ~200k); the first evidence
+  attempts ran out of gas for that reason alone. The shipped script and the
+  web app pad gas limits explicitly — only `gasUsed` is charged.
+- tUSD8 is faucet-limited (FiatToken, minter-only), so evidence amounts are
+  scaled to the ~2 tUSD8 the test wallets hold. The mechanisms are
+  amount-independent; the forge mesh fuzzer covers larger random sets.
+- Final balances after the run: AevumPayV2 0 tUSD8; deployer 0.10; buyer
+  1.11 (before the x402 payment above moved 0.05 buyer → deployer).

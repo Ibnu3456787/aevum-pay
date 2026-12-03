@@ -24,6 +24,16 @@ testnet — built for **Aevum Builder Challenge #1** (DoraHacks, QDay).
 > [ONCHAIN-EVIDENCE.md](ONCHAIN-EVIDENCE.md) §C), **17/17 live attack
 > transactions refused on-chain** (2 Dec 2026, §F), and **demo video
 > recorded on the real testnet UI** (see below).
+>
+> **V2 (3 Dec 2026):** AevumPayV2
+> `0xea545EB6131951670C311D16B4E08BEf52D86575`
+> ([explorer](https://explorer-test.qday.info/address/0xea545EB6131951670C311D16B4E08BEf52D86575),
+> deploy tx `0xb93e33900c56442d825dcdeee13fac0b6d21c4805715914ac7f7490ba8213409`,
+> block 4,735,259, source verified) adds non-custodial multilateral
+> netting, batch pays, agent payee allowlists, merchant names, x402
+> payments, an MCP server, and ML-DSA-65 attestation anchors. Suite grows
+> to **188 tests, 0 failures**; **16/16 live v2 attacks refused on-chain**;
+> 90 payments netted live (1.83 tUSD8 gross → 0.43 moved). Evidence: §G.
 
 ## Demo video (2:03)
 
@@ -45,8 +55,12 @@ manifest: [`web/demo-shots/`](web/demo-shots/) · narration:
 — the full app on Vercel, connected to the deployed AevumPay contract on
 the Aevum testnet. Try every flow in the browser, no local setup needed:
 create an invoice, pay it (standard or gasless), register an agent, check
-the dashboard and receipts. Testnet only — get tQDAY + tUSD8 from the QDay
-Discord faucet first.
+the dashboard and receipts. The v2 **Netting page** (live settlements,
+open-invoice picker, on-chain preview, consent signing) and the **x402**
+routes ship in this repo (`web/src/app/netting`, `web/src/app/api/x402`)
+and go live with the next deploy; both are already proven against the
+testnet (§G). Testnet only — get tQDAY + tUSD8 from the QDay Discord
+faucet first.
 
 ## Live on testnet — what was actually proven
 
@@ -89,7 +103,23 @@ More than a payment button — the full stack, in one app:
   countdown, CSV export.
 - **Agents:** register many agents (name, spend limit, expiry); per-agent
   spent/limit progress; one-click approve + instant revoke; payment history
-  per agent.
+  per agent. V2 adds an optional **payee allowlist** per agent.
+- **Merchant names (confirmation of payee, v2):** register a unique name
+  bound to your address on-chain; the pay page shows name + address read
+  from the contract before anyone signs.
+- **Batch settlement (v2):** pay many invoices in one transaction
+  (`payBatch` / `payBatchAsAgent`) with exact-amount enforcement per invoice.
+- **Non-custodial netting (v2):** settle a whole set of invoices atomically
+  moving only net amounts (`settleNet` / `settleNetAsAgent`) — cycles cancel,
+  the contract balance stays 0, every net debtor signs an EIP-712 consent
+  for the exact set. See [docs/NETTING.md](docs/NETTING.md).
+- **x402:** every invoice is payable over HTTP 402
+  (`/api/x402/invoice/<id>`); an MCP server (`examples/mcp-server.mjs`) lets
+  an AI assistant create, pay and net invoices with a scoped agent key.
+- **Post-quantum attestation (v2):** anchor an ML-DSA-65 signature hash to
+  an invoice (`anchorAttestation`, `examples/pq-attest.mjs`); netting
+  consents verify via ERC-1271, so PQ smart accounts can authorize
+  settlement without a contract change.
 - **Receipts:** per-invoice page readable from the chain, shareable link,
   print / save as PDF, explorer links.
 - **Activity feed:** live event feed from the contract (auto-refresh 15 s)
@@ -120,31 +150,69 @@ flow, not one step of it.
 
 ### How it compares to the other Challenge builds
 
-Checked 30 Nov 2026, updated 2 Dec 2026 (PayWarden added) against the public
-pages/repos of the other builds (builds stay open until 11 Dec, so this
-table can move).
+Checked 30 Nov 2026, updated 3 Dec 2026 (PayWarden demo video corrected;
+Aevum Clearing House added) against the public pages/repos of the other
+builds (builds stay open until 11 Dec, so this table can move).
 
-|  | Aevum Pay | PayWarden | Brake | Lamplight Escrow | AutoTasker Hub | x402-aevum | SurePay |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Focus | invoices + agents | AI payroll | payroll stop-payment | escrow | x402 data sales | HTTP-402 gate | payee-verified invoices |
-| Live public demo | ✅ https://aevum-jmjprdj90-james-projects-319fda44.vercel.app | ✅ paywarden.me | ✅ app.brake.edycu.dev | — (video only) | ✅ Vercel + tunnel | — | not found |
-| Contract deployed | ✅ + verified | ✅ | ✅ | ✅ | ✅ (2 contracts) | — (blocked on gas) | ✅ (2 contracts, 30 Nov) |
-| Invoices + receipts | ✅ link + QR + receipt page | payslip NFT (payroll) | — | — | — | — | ✅ (claimed) |
-| Agent payments with spend limit + revoke | ✅ | propose-only + owner signs | veto-only (cancel) | escrow release | per-request x402 | — | unknown |
-| Gasless EIP-3009 | ✅ human + agent | — | — | — | ✅ (x402 settle) | ✅ (not live) | unknown |
-| Adversarial proof | ✅ 17/17 live attack txs refused + 56 attack tests + fuzz 10k + invariants | ✅ 71/71 attack txs refused + 138 tests | ✅ injection suite | E2E claimed | — | — | not found |
-| Demo video | ✅ 2:03, real testnet UI | not found | ✅ 3:00 YouTube | ✅ | unknown | unknown | not found |
-| On-chain evidence doc | ✅ §A–F + ATTACK-TEST | ✅ ATTACK-TEST + security review | ✅ tx hashes in writeup | ✅ E2E claimed | ✅ ONCHAIN-EVIDENCE | — | not found |
+|  | Aevum Pay | Aevum Clearing House | PayWarden | Brake | Lamplight Escrow | AutoTasker Hub | x402-aevum | SurePay |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Focus | invoices + agents + netting | agent-payment netting (custodial ledger) | AI payroll | payroll stop-payment | escrow | x402 data sales | HTTP-402 gate | payee-verified invoices |
+| Live public demo | ✅ https://aevum-jmjprdj90-james-projects-319fda44.vercel.app | ✅ live clearing floor | ✅ paywarden.me | ✅ app.brake.edycu.dev | — (video only) | ✅ Vercel + tunnel | — | not found |
+| Contract deployed | ✅ v1 + v2, source verified | ✅ (source not explorer-verified) | ✅ | ✅ | ✅ | ✅ (2 contracts) | — (blocked on gas) | ✅ (2 contracts, 30 Nov) |
+| Invoices + receipts | ✅ link + QR + receipt page | — (vouchers, no invoices) | payslip NFT (payroll) | — | — | — | — | ✅ (claimed) |
+| Agent payments with spend limit + revoke | ✅ + payee allowlist | ✅ session caps + strikes | propose-only + owner signs | veto-only (cancel) | escrow release | per-request x402 | — | unknown |
+| Gasless EIP-3009 | ✅ human + agent | ✅ deposits only | — | — | — | ✅ (x402 settle) | ✅ (not live) | unknown |
+| Netting / batch settlement | ✅ non-custodial netting + batch, balance 0 | ✅ multilateral netting inside a collateral ledger (holds funds) | batch payday | Multicall3 batch | — | batch charges | — | unknown |
+| Adversarial proof | ✅ 17/17 live attack txs refused + 56 attack tests + fuzz 10k + invariants (+ v2 set, §G) | ✅ 49 forge tests + invariants + Slither + live inject demo | ✅ 71/71 attack txs refused + 138 tests | ✅ injection suite | E2E claimed | — | — | not found |
+| Demo video | ✅ 2:03, real testnet UI | — (live floor instead) | ✅ 3:08 + 30 s cut | ✅ 3:00 YouTube | ✅ | unknown | unknown | not found |
+| On-chain evidence doc | ✅ §A–G + ATTACK-TEST + NETTING + JUDGING | ✅ JUDGING + SECURITY + evidence tab | ✅ ATTACK-TEST + security review | ✅ tx hashes in writeup | ✅ E2E claimed | ✅ ONCHAIN-EVIDENCE | — | not found |
 
 Brake's idea is genuinely different and good — the agent gets the *cancel*,
 not a key that can pay (EIP-3009 `cancelAuthorization`), with a measured
 injection suite. PayWarden makes the strongest payroll case in the field:
 workers sign their own pay lines, so an injected line is impossible rather
-than capped. Aevum Pay answers the same question for invoices — the merchant
-fixes the invoice terms on-chain, so an agent (hijacked or prompt-injected)
-cannot invent a payee or an amount; it can only settle real invoices at
-their exact amounts, inside its session rails. The attack evidence for that
-claim is in [docs/ATTACK-TEST.md](docs/ATTACK-TEST.md) — see below.
+than capped. The Clearing House makes the strongest scale case: 635
+settlements clearing 403k agent payments with 96.8% of value netted away —
+inside a collateral ledger the contract holds. Aevum Pay answers the same
+questions for invoices: the merchant fixes the invoice terms on-chain, so
+an agent (hijacked or prompt-injected) cannot invent a payee or an amount;
+it can only settle real invoices at their exact amounts, inside its session
+rails — and when invoices form a cycle, `settleNet` settles the whole set
+atomically moving only the nets, with the contract holding nothing before
+or after. The attack evidence for those claims is in
+[docs/ATTACK-TEST.md](docs/ATTACK-TEST.md) and
+[ONCHAIN-EVIDENCE.md](ONCHAIN-EVIDENCE.md) §F–G — see below.
+
+### Netting and batch settlement (v2)
+
+Agents that invoice each other in loops should not pay a transaction per
+invoice, nor park collateral in a clearing contract. AevumPayV2 settles a
+set of invoices in one transaction:
+
+- **`settleNet`** — multilateral netting: the contract computes every
+  party's net position across the set and moves only the nets, debtor →
+  creditor directly. A 3-party cycle of equal invoices settles with
+  **zero tUSD8 moved**; every invoice still flips to Paid with its own
+  receipt. Each net debtor signs an EIP-712 consent bound to the exact
+  invoice set and a max debit (ERC-1271 verified, so smart accounts —
+  including future ML-DSA accounts — can consent).
+- **`settleNetAsAgent`** — the same, with an agent's entries governed by
+  its rails and counted **gross** against its spend limit, so cycles
+  cannot launder a limit.
+- **`payBatch` / `payBatchAsAgent`** — many invoices, one transaction,
+  exact amount each. Measured live: 354,996 gas vs 547,835 for five
+  individual pays — **36.0% cheaper** (§G).
+
+Measured on the live testnet (tx hashes and gas in
+[ONCHAIN-EVIDENCE.md](ONCHAIN-EVIDENCE.md) §G): a 3-party cycle settled
+with **0 tUSD8 moved** (gross 0.30, balances unchanged); an asymmetric pair
+moved only the 0.12 net; an agent-netted set charged the agent 0.16 gross
+while 0.18 moved; a 10-epoch 6-actor swarm settled 80 payments in 20
+settlement transactions (0.80 gross → 0.10 moved). Across the evidence run:
+**90 payments, 1.83 gross → 0.43 moved (76.5% never moved)**, and 16/16
+live v2 attack transactions refused on-chain. Chain-wide at block
+4,737,039: 29 settlements, 103 payments, 4.39 → 1.03.
+Design and honest limits: [docs/NETTING.md](docs/NETTING.md).
 
 ### Safety: least privilege by design
 
@@ -163,10 +231,16 @@ claim is in [docs/ATTACK-TEST.md](docs/ATTACK-TEST.md) — see below.
   compromised agent can at most spend up to its remaining limit — and only
   on invoices, never arbitrary transfers.
 - **Proven, not claimed.** 17/17 live attack transactions refused on-chain
-  (2 Dec 2026), 56 adversarial Foundry tests, 7 fuzzers at 10,000 runs and
+  (2 Dec 2026), 64 adversarial Foundry tests (56 attack tests + honest-path
+  controls + fuzzers at 10,000 runs) and
   4 stateful invariants over 128,000 calls — including malleable-signature,
   cross-contract replay and reentrant-token attacks. Full record:
   [docs/ATTACK-TEST.md](docs/ATTACK-TEST.md).
+- **Netting consent is explicit and bounded.** Every net debtor signs an
+  EIP-712 consent for the exact invoice set with a max debit and expiry;
+  forged, expired, replayed or malleable consents revert, and a settlement
+  with a short allowance reverts atomically — no invoice is half-paid.
+  Agent entries inside netting count **gross** against the spend limit.
 - **No escrow:** the contract never holds funds, so there is no honeypot to
   drain and no release dispute to adjudicate.
 - **The gasless relayer** (`/api/relay`) only submits
@@ -184,24 +258,29 @@ claim is in [docs/ATTACK-TEST.md](docs/ATTACK-TEST.md) — see below.
 
 ```
 aevum-pay/
-├── contracts/          # AevumPay.sol + Foundry tests
+├── contracts/          # AevumPay.sol (v1) + AevumPayV2.sol + Foundry tests
 │   ├── src/AevumPay.sol
+│   ├── src/AevumPayV2.sol       # netting, batch, merchant names, allowlists, PQ anchor
 │   ├── src/mocks/MockUSD8.sol   # local tUSD8 stand-in (test only)
 │   ├── test/AevumPay.t.sol      # unit tests
-│   ├── test/AttackSuite.t.sol   # 56 adversarial tests + 6 fuzzers
+│   ├── test/AttackSuite.t.sol   # 64 adversarial tests (56 attacks + 6 fuzzers + controls)
 │   ├── test/Invariant.t.sol     # stateful invariants (128k handler calls)
+│   ├── test/AevumPayV2.t.sol    # v2 unit + mesh-conservation fuzz
+│   ├── test/AttackSuiteV2.t.sol # v2 adversarial tests (consent forgery, atomicity…)
+│   ├── test/InvariantV2.t.sol   # v2 invariants (contract balance always 0…)
 │   ├── test/fork/AevumFork.t.sol# fork tests vs real tUSD8
-│   └── script/Deploy.s.sol     # deploy script (broadcast 30 Nov 2026)
+│   └── script/Deploy.s.sol      # deploy script (broadcast 30 Nov 2026)
 ├── tools/check-shanghai.mjs    # Shanghai opcode check
 ├── tools/gen-abi.py            # regenerate web/src/lib/aevumPayAbi.ts
 ├── web/                # Next.js 16 frontend + relayer
-│   ├── src/app/        # landing, dashboard, invoices, pay, agents, activity, receipts, docs
+│   ├── src/app/        # landing, dashboard, invoices, pay, agents, netting, activity, receipts, docs, api/x402
 │   ├── src/lib/aevumPayAbi.ts  # ABI generated from contracts/out (do not hand-edit)
 │   ├── e2e-local.mjs   # 10-flow E2E vs local anvil + MockUSD8
 │   └── e2e-evidence.mjs# collect tx hashes + gas from the E2E chain
-├── ONCHAIN-EVIDENCE.md # deploy proof + E2E tx hashes + gas numbers (§A–F)
-├── examples/           # agent-pay.ts (separate worker)
-└── docs/               # ATTACK-TEST.md — adversarial proof (live + local)
+├── ONCHAIN-EVIDENCE.md # deploy proof + E2E tx hashes + gas numbers (§A–G)
+├── JUDGING.md          # seven-criteria judging map
+├── examples/           # x402-pay.mjs, mcp-server.mjs, pq-attest.mjs, v2-testnet-evidence.mjs
+└── docs/               # ATTACK-TEST.md + NETTING.md
 ```
 
 ## Contracts quickstart
@@ -257,6 +336,7 @@ Config lives in `web/.env.local` (public values only — never a private key):
 
 ```bash
 NEXT_PUBLIC_CHECKOUT_AEVUM=0x711DAF19FE981C46Ca05CaA8cDaea43136e17C13
+NEXT_PUBLIC_AEVUMPAY_V2_AEVUM=0xea545EB6131951670C311D16B4E08BEf52D86575
 NEXT_PUBLIC_DEPLOY_BLOCK_AEVUM=4483675
 NEXT_PUBLIC_NETWORKS=aevum,fork,local
 # RELAYER_PRIVATE_KEY=   # server-only; enables gasless mode. Anvil keys work
