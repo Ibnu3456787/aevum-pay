@@ -1,0 +1,71 @@
+{
+  "contract": "0x72dd648737ded62a2bd101d4d4df9eb74319a3b4",
+  "chainId": 44005,
+  "steps": [
+    {
+      "step": "funded",
+      "owner": "0x31a8dbf0a06F9eCBF69FFc45D4A3108fF095b11B",
+      "agent": "0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609",
+      "sub": "0x2121C7273391213998EcDEE9C32cdE29AFAEFD6e",
+      "guardian": "0x9BAf6c705012fB9EE132C8473d13be45380B4A48",
+      "merchant": "0xBdEb585CD2c176288681BaedB3e8f6c32AaBAc61"
+    },
+    {
+      "step": "registerAgent",
+      "tx": "0xb11aa85e4832ffdec403b908f095d65aacea59d228c807d1e8ac2f9e5ac12092",
+      "block": "4863217",
+      "limit": "30000"
+    },
+    {
+      "step": "registerSubAgent(by parent agent)",
+      "tx": "0x52f366a2474ef08ca604d06fabb6b91c0b9777f5ccb4ea8296334d4b154372cb",
+      "block": "4863229",
+      "parent": "0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609",
+      "sub": "0x2121C7273391213998EcDEE9C32cdE29AFAEFD6e",
+      "limit": "20000",
+      "depth": "1"
+    },
+    {
+      "step": "createInvoice",
+      "tx": "0x74fa86bbec23a1527239b51f2c1dcaec8e614752faf0ae2cc81665127de47d9c",
+      "invoiceId": "0x35ffbff6aa052ad7c43bc98b302198577215aa04496a31ae9fa49213c8e24f01",
+      "amount": "5000"
+    },
+    {
+      "step": "sub pays invoice",
+      "tx": "0xc71d15df511b6e0e58d23e735470f9d560c0181b3563bb0836e10c2c30e227da",
+      "block": "4863241",
+      "paid": true,
+      "merchantDelta": "5000",
+      "subSpent": "5000",
+      "parentSpent": "5000",
+      "chainRemainingSub": "15000",
+      "agentPaymentEvent": {
+        "agent": "0x2121C7273391213998EcDEE9C32cdE29AFAEFD6e",
+        "owner": "0x31a8dbf0a06F9eCBF69FFc45D4A3108fF095b11B",
+        "amount": "5000"
+      }
+    },
+    {
+      "step": "setAgentGuardian",
+      "tx": "0xc087112ad5a4b7db7d489919219c339ae37f5ddb04aa201319e053734e696984",
+      "guardian": "0x9BAf6c705012fB9EE132C8473d13be45380B4A48"
+    },
+    {
+      "step": "guardian kill-switch",
+      "tx": "0xac03094320b3c2521d3f20755ceada7c3e57a4664c0426423b5769dcf45f9959",
+      "block": "4863251",
+      "killed": "0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609",
+      "by": "0x9BAf6c705012fB9EE132C8473d13be45380B4A48"
+    },
+    {
+      "step": "sub payment after kill (simulation)",
+      "invoiceId": "0x502c742ee9ede4883d74adf523af7c5744298b855e9a2197f2b78379e95a0e33",
+      "reverts": "Execution reverted for an unknown reason.",
+      "isAgentActiveSub": false,
+      "isAgentActiveParent": false,
+      "invoiceStillOpen": true
+    }
+  ],
+  "finishedAt": "2026-12-04T14:35:42.015Z"
+}
