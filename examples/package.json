@@ -1,1 +1,11 @@
-{"dependencies":{"@noble/post-quantum":"^0.4.1","viem":"^2.57.12"},"description":"Agent integrations for Aevum Pay on QDay Aevum testnet (chain 44005). Testnet only — use throwaway keys.","name":"aevum-pay-examples","private":true,"type":"module"}
+{
+  "dependencies": {
+    "@noble/post-quantum": "^0.4.1",
+    "viem": "^2.57.12",
+    "@aevum-pay/sdk": "file:../packages/sdk"
+  },
+  "description": "Agent integrations for Aevum Pay on QDay Aevum testnet (chain 44005). Testnet only — use throwaway keys.",
+  "name": "aevum-pay-examples",
+  "private": true,
+  "type": "module"
+}

@@ -38,3 +38,25 @@ Signs the canonical invoice terms with NIST FIPS 204 ML-DSA-65 and prints
 the `keccak256(signature)` hash to anchor on-chain via
 `AevumPayV2.anchorAttestation`. Verify re-checks a signature against its
 anchored hash. See [docs/NETTING.md](../docs/NETTING.md).
+
+## SDK examples — `@aevum-pay/sdk` end-to-end
+
+Three runnable examples built on the TypeScript SDK in `packages/sdk`
+(linked here via a `file:` dependency). Each generates throwaway actor keys
+into `~/workspace/qday-aevum/keys/sdk-examples.json` (mode 600), funds them
+with tiny tQDAY/tUSD8 amounts from the testnet-buyer key, simulates before
+every broadcast, and verifies events, statuses and balances on-chain:
+
+```bash
+node merchant-example.mjs   # create invoice → buyer pays → verify Paid + balances; then a gasless EIP-3009 relay
+node agent-example.mjs      # owner registers a capped agent (+ payee allowlist) → agent pays → revoke → payment reverts on-chain
+node netting-example.mjs    # 4 parties, 6 invoices: gross 0.017 tUSD8 settles with only 0.004 moving
+```
+
+Verified run (4 Dec 2026, chain 44005):
+
+| Example | Key transactions |
+|---|---|
+| merchant | create `0xeccda2f8…` · pay `0xf8c39e5b…` · gasless relay `0xab65a982…` |
+| agent | registerAgent `0xc16ae218…` · payAsAgent `0x6d005dfd…` · revoke `0x108aebe2…` · reverted pay `0x3ea915d5…` |
+| netting | settleNet `0x3cab9588…` (gross 17000 → netMoved 4000 base units) |
