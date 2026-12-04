@@ -371,3 +371,80 @@ target invoices were read back **Open** (atomicity), then settled honestly
   amount-independent; the forge mesh fuzzer covers larger random sets.
 - Final balances after the run: AevumPayV2 0 tUSD8; deployer 0.10; buyer
   1.11 (before the x402 payment above moved 0.05 buyer → deployer).
+
+## §H AevumPayV3 — batch creation, 128-invoice netting, sub-agent delegation, guardian kill-switch (4 Dec 2026)
+
+AevumPayV3 is a companion contract: v1 and v2 are untouched and still live.
+V3 preserves every v2 function and adds `createInvoicesBatch` (up to 128
+invoices per tx), 128-invoice netting sets (v2: 32), hierarchical sub-agent
+delegation (`registerSubAgent`: a sub-agent's payments debit the gross
+`spent` of every ancestor, so a sub can never outspend its parent's
+remaining budget; revoking or expiring any ancestor disables the subtree;
+depth capped at 4), and a guardian kill-switch (`setAgentGuardian`: the
+guardian can revoke instantly but can never spend or change limits).
+
+### Deploy
+
+| | |
+|---|---|
+| Contract | `0x72dd648737ded62a2bd101d4d4df9eb74319a3b4` ([explorer](https://explorer-test.qday.info/address/0x72dd648737ded62a2bd101d4d4df9eb74319a3b4)) |
+| Deploy tx | [`0xff0cf259…`](https://explorer-test.qday.info/tx/0xff0cf2594fe5cc136331f0f6d896fe97f9d97ea70c26b7a2353933639c9355a0) |
+| Block / gas | 4,863,145 / 5,076,024 |
+| Token | `token()` → tUSD8 `0x456569838f1d43009A91ebA4263147Afd7233483`; bytecode 23,061 bytes verified on-chain |
+
+### Tests (local, same revision)
+
+**206 forge tests passing, 0 failing** — the 188 from §F/§G plus 18 new V3
+tests: batch creation (128 invoices, guards, gas vs singles), a full
+128-invoice ring settlement checked against `previewNet` balance deltas,
+129-invoice rejection, sub-agent registration by owner and by parent,
+limit/expiry caps, chain debiting on single/batch/netting paths, dynamic
+parent exhaustion, revoke cascade, depth cap with grandchild debits, and
+guardian kill-switch (kills agent + subtree, cannot spend or govern,
+owner-only appointment, clearing works). Fork tests pass with
+`--fork-url aevum` (11/11).
+
+### Live delegation + guardian demo (4 Dec 2026)
+
+Script: `examples/v3-delegation-demo.mjs`; record: `tools/v3-demo-results.json`.
+
+| Step | Result | Tx |
+|---|---|---|
+| Owner registers agent (limit 0.03 tUSD8) | active, depth 0 | [`0xb11aa85e…`](https://explorer-test.qday.info/tx/0xb11aa85e4832ffdec403b908f095d65aacea59d228c807d1e8ac2f9e5ac12092) |
+| Agent delegates sub-agent (limit 0.02) | `SubAgentRegistered`, depth 1, parent = agent | [`0x52f366a2…`](https://explorer-test.qday.info/tx/0x52f366a2474ef08ca604d06fabb6b91c0b9777f5ccb4ea8296334d4b154372cb) |
+| Sub pays merchant invoice 0.005 | Paid; merchant +0.005; **sub spent 0.005 AND parent spent 0.005** (chain debit); chainRemaining(sub) 0.015 | [`0xc71d15df…`](https://explorer-test.qday.info/tx/0xc71d15df511b6e0e58d23e735470f9d560c0181b3563bb0836e10c2c30e227da) |
+| Owner appoints guardian | `GuardianSet` | [`0xc087112a…`](https://explorer-test.qday.info/tx/0xc087112ad5a4b7db7d489919219c339ae37f5ddb04aa201319e053734e696984) |
+| Guardian kill-switch | `GuardianKillSwitch`; parent revoked | [`0xac030943…`](https://explorer-test.qday.info/tx/0xac03094320b3c2521d3f20755ceada7c3e57a4664c0426423b5769dcf45f9959) |
+| Sub payment attempt after kill | simulation reverts; `isAgentActive(sub)` = false; invoice still Open | (eth_call proof, block 4,863,251+) |
+
+### Live epoch run (4–5 Dec 2026): 12,288 payments netted
+
+Script: `examples/v3-epoch-run.mjs`; machine-readable record:
+`tools/v3-epoch-results.json` (96 settlements, each with its settlement tx
+and all 1,920 invoice-creation txs). 20 actor wallets ran 96 epochs; each
+epoch batch-created 128 invoices (ring mesh, amounts 0.0018–0.0022 tUSD8,
+every 16th payer shifted +7 for asymmetric nets), previewed the net,
+collected EIP-712 capped-debit consents from every net debtor, simulated,
+settled in one `settleNet` transaction, and verified the `NetSettled`
+event (count = 128, gross/netMoved == preview), a Paid spot-check, and
+contract balance 0 before recording.
+
+| | |
+|---|---|
+| Epochs / actors | 96 / 20 |
+| Payments netted | **12,288** (96 × 128) |
+| Settlements | **96** |
+| Gross → moved | **24.578062 → 1.632846 tUSD8 (93.36% never moved)** |
+| Blocks | 4,863,413 (first settle [`0x1666540e…`](https://explorer-test.qday.info/tx/0x1666540ef6134ac11244ba6dceca5e3f6db8aefcd04936ae73522081ed7edcf8)) → 4,868,922 (last [`0x88cfbec4…`](https://explorer-test.qday.info/tx/0x88cfbec409887d0d58f38a6dad16a51aae9dc856a704ba72e8e902b5464d4ad3)) |
+| Settlement gas | 910,112,997 across 96 settle txs (~9.5M per 128-set) + 1,920 batch-create txs |
+| Contract balance | 0 after every settlement |
+
+**Independent verification** (`examples/v3-verify-epoch.mjs`, re-reads every
+`NetSettled` event from chain head 4,868,983): chain totals 97 settlements /
+12,290 payments / gross 24,582,062 / netMoved 1,636,846 — exactly the epoch
+record plus one 2-invoice SDK smoke settlement (tx `0x68b7a0b6…`, gross
+4,000). Every epoch tx in the record is present on-chain
+(`fileTxsMissingOnChain: []`); contract tUSD8 balance 0.
+
+**Combined live netting (V2 + V3): 13,191 payments netted in 225
+settlements** (V2: 903/129 at block 4,745,451, §G; V3 epoch: 12,288/96).

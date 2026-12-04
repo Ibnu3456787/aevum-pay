@@ -34,6 +34,23 @@ testnet — built for **Aevum Builder Challenge #1** (DoraHacks, QDay).
 > payments, an MCP server, and ML-DSA-65 attestation anchors. Suite grows
 > to **188 tests, 0 failures**; **16/16 live v2 attacks refused on-chain**;
 > 90 payments netted live (1.83 tUSD8 gross → 0.43 moved). Evidence: §G.
+>
+> **V3 (4 Dec 2026):** AevumPayV3
+> `0x72dd648737ded62a2bd101d4d4df9eb74319a3b4`
+> ([explorer](https://explorer-test.qday.info/address/0x72dd648737ded62a2bd101d4d4df9eb74319a3b4),
+> deploy tx `0xff0cf2594fe5cc136331f0f6d896fe97f9d97ea70c26b7a2353933639c9355a0`,
+> block 4,863,145) adds batch invoice creation (128/tx), 128-invoice
+> netting sets, **hierarchical sub-agent delegation** (sub payments debit
+> every ancestor's gross budget; ancestor revoke kills the subtree) and a
+> **guardian kill-switch** (revoke-only, cannot spend). Suite: **206 tests,
+> 0 failures**. Live epoch run: **12,288 payments netted in
+> 96 settlements** on testnet (24.578 tUSD8 gross →
+> 1.633 moved, 93.4% never moved), every settlement receipt committed in
+> `tools/v3-epoch-results.json` and independently re-verifiable from
+> `NetSettled` events (`examples/v3-verify-epoch.mjs`). Delegation +
+> guardian demo live: sub-agent paid an invoice with chain debiting, then
+> the guardian kill-switch revoked the parent and the sub's next payment
+> reverted. Evidence: §H.
 
 ## Demo video (2:03)
 
