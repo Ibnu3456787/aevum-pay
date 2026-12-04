@@ -1,6 +1,6 @@
 "use client";
 
-import { txUrl } from "@aevum-kit/aevum";
+import { addressUrl, txUrl } from "@aevum-kit/aevum";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { formatUnits, isAddress, type Address, type Hex, type PublicClient } from "viem";
@@ -10,6 +10,20 @@ import { aevumPayV2Abi, aevumPayV2Address, aevumPayV2DeployBlock, erc20Abi, netC
 import { explain } from "@/lib/errors";
 import { invoiceLabel, short } from "@/lib/invoice";
 import { useNetwork } from "@/lib/network";
+import {
+  epochGrossTusd8,
+  epochNetMovedTusd8,
+  epochPayments,
+  epochSettlements,
+  hasEpochStats,
+  v2AsOfBlock,
+  v2GrossTusd8,
+  v2NetMovedTusd8,
+  v2Payments,
+  v2SavedPct,
+  v2Settlements,
+  v3Address,
+} from "@/lib/stats";
 
 interface SettlementRow {
   setHash: Hex;
@@ -127,6 +141,17 @@ export default function NettingPage() {
   const fmt = (v: bigint) => `${formatUnits(v, token.decimals)} ${token.symbol}`;
   const fmtSigned = (v: bigint) => `${v > 0n ? "+" : ""}${formatUnits(v, token.decimals)} ${token.symbol}`;
 
+  // Headline stats: live chain read when it lands; until then (or if the RPC
+  // scan fails) the verified snapshot from @/lib/stats keeps the proven
+  // numbers on screen. Snapshot figures are Aevum-testnet-specific, so they
+  // only stand in on that network.
+  const showSnapshot = !settlements.data && net.key === "aevum";
+  const displayPayments = showSnapshot ? v2Payments : stats.payments;
+  const displayCount = showSnapshot ? v2Settlements : stats.count;
+  const displayGross = showSnapshot ? `${v2GrossTusd8} ${token.symbol}` : fmt(stats.gross);
+  const displayNetMoved = showSnapshot ? `${v2NetMovedTusd8} ${token.symbol}` : fmt(stats.netMoved);
+  const displaySavedPct = showSnapshot ? v2SavedPct : stats.savedPct;
+
   async function runPreview() {
     if (!client) return;
     setNotice(null);
@@ -235,17 +260,54 @@ export default function NettingPage() {
           </p>
         </div>
         <div className="score">
-          <span className="score-num">{stats.savedPct.toFixed(1)}%</span>
-          <span className="fine">of gross never moved, across {stats.count} live settlements</span>
+          <span className="score-num">{displaySavedPct.toFixed(1)}%</span>
+          <span className="fine">of gross never moved, across {displayCount} {showSnapshot ? "verified" : "live"} settlements</span>
         </div>
       </div>
 
       <div className="stats">
-        <div className="stat"><span className="score-num">{stats.payments}</span><span className="fine">payments settled by netting</span></div>
-        <div className="stat"><span className="score-num">{fmt(stats.gross)}</span><span className="fine">gross obligations</span></div>
-        <div className="stat"><span className="score-num">{fmt(stats.netMoved)}</span><span className="fine">actually moved</span></div>
+        <div className="stat"><span className="score-num">{displayPayments}</span><span className="fine">payments settled by netting</span></div>
+        <div className="stat"><span className="score-num">{displayGross}</span><span className="fine">gross obligations</span></div>
+        <div className="stat"><span className="score-num">{displayNetMoved}</span><span className="fine">actually moved</span></div>
         <div className="stat"><span className="score-num">0</span><span className="fine">contract custody, always</span></div>
       </div>
+      <p className="fine" style={{ marginTop: 10 }}>
+        {showSnapshot
+          ? `Showing the verified snapshot at block ${v2AsOfBlock.toLocaleString("en-US")} while the live chain read loads.`
+          : `Read live from NetSettled events. Verified snapshot floor: ${v2Payments} payments / ${v2Settlements} settlements (${v2GrossTusd8} → ${v2NetMovedTusd8} tUSD8) at block ${v2AsOfBlock.toLocaleString("en-US")}.`}
+      </p>
+
+      {hasEpochStats && (
+        <section className="card" style={{ marginTop: 20 }}>
+          <h2 className="section-title">Epoch run</h2>
+          <p className="fine">Live epoch settlement totals, on top of the V2 figures above.</p>
+          <div className="stats" style={{ marginTop: 12 }}>
+            <div className="stat"><span className="score-num">{epochPayments}</span><span className="fine">epoch payments settled</span></div>
+            <div className="stat"><span className="score-num">{epochSettlements}</span><span className="fine">epoch settlements</span></div>
+            {epochGrossTusd8 && epochNetMovedTusd8 && (
+              <div className="stat"><span className="score-num">{epochGrossTusd8} → {epochNetMovedTusd8}</span><span className="fine">{token.symbol} gross → moved (epoch)</span></div>
+            )}
+            <div className="stat"><span className="score-num">{v2Payments + epochPayments}</span><span className="fine">payments netted, V2 + epoch</span></div>
+          </div>
+          {v3Address && (
+            <p className="fine" style={{ marginTop: 10 }}>
+              AevumPayV3:{" "}
+              <a href={addressUrl(v3Address)} target="_blank" rel="noreferrer" className="mono">{v3Address}</a>
+            </p>
+          )}
+        </section>
+      )}
+      {!hasEpochStats && v3Address && (
+        <section className="card" style={{ marginTop: 20 }}>
+          <h2 className="section-title">AevumPayV3</h2>
+          <p className="fine">
+            Deployed at{" "}
+            <a href={addressUrl(v3Address)} target="_blank" rel="noreferrer" className="mono">{v3Address}</a> — batch
+            create, 128-invoice sets, sub-agent delegation, guardian kill-switch. Epoch totals appear here after the
+            live epoch run.
+          </p>
+        </section>
+      )}
 
       <section className="card flush" style={{ marginTop: 20 }}>
         <div style={{ padding: "16px 20px", borderBottom: "1px solid var(--line)" }}>
