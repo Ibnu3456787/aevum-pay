@@ -43,5 +43,21 @@ export const epochNetMovedTusd8 = "1.633";
 /** Deployed AevumPayV3 address (block 4,863,145). */
 export const v3Address = "0x72dd648737ded62a2bd101d4d4df9eb74319a3b4";
 
+/** V4 epoch-run payments: 64 sets × 128 invoices, verified from NetSettled events (ONCHAIN-EVIDENCE §I). */
+export const v4EpochPayments = 8192;
+/** V4 epoch-run settlements. */
+export const v4EpochSettlements = 64;
+/** V4 epoch-run gross (tUSD8 decimal string): 16,385,846 base units. */
+export const v4EpochGrossTusd8 = "16.386";
+/** V4 epoch-run amount moved (tUSD8 decimal string): 1,088,159 base units (93.4% never moved). */
+export const v4EpochNetMovedTusd8 = "1.088";
+/** Deployed AevumPayV4 address (block 4,907,796). */
+export const v4Address = "0x54f2eef29193f2d0d084e02961ca350fcd96a6a2";
+/** Deployed AevumSubscriptions address (block 4,907,800). */
+export const subscriptionsAddress = "0x0b28340fb62882cd0724620d4440d20ed2e18ea7";
+/** Combined live netting across V2 + V3 + V4 epoch runs. */
+export const combinedPayments = v2Payments + epochPayments + v4EpochPayments;
+export const combinedSettlements = v2Settlements + epochSettlements + v4EpochSettlements;
+
 /** True once the epoch numbers have been filled in. */
 export const hasEpochStats = epochPayments > 0 || epochSettlements > 0;

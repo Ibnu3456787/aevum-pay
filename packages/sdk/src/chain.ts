@@ -41,6 +41,15 @@ export const AEVUM_PAY_V2_ADDRESS: Address = "0xea545EB6131951670C311D16B4E08BEf
 /** AevumPayV3 on Aevum testnet (batch creation, 128-invoice netting, sub-agent delegation, guardian kill-switch). */
 export const AEVUM_PAY_V3_ADDRESS: Address = "0x72dd648737ded62a2bd101d4d4df9eb74319a3b4";
 
+/** AevumPayV4 on Aevum testnet (approval queue, CoP skeletons, ERC-8004 binding; whole V3 surface). */
+export const AEVUM_PAY_V4_ADDRESS: Address = "0x54f2eef29193f2d0d084e02961ca350fcd96a6a2";
+
+/** AevumSubscriptions on Aevum testnet (recurring plans collected against AevumPayV4). */
+export const AEVUM_SUBSCRIPTIONS_ADDRESS: Address = "0x0b28340fb62882cd0724620d4440d20ed2e18ea7";
+
+/** ERC-8004 IdentityRegistry on Aevum testnet. */
+export const ERC8004_IDENTITY_REGISTRY_ADDRESS: Address = "0x0F384d4AedD450614F258D209EFD81138a6F983f";
+
 /** The AevumPay deployment the client targets by default. Re-pointed at V3 when V3 ships. */
 export const AEVUM_PAY_ADDRESS: Address = AEVUM_PAY_V2_ADDRESS;
 
@@ -52,6 +61,9 @@ export const AEVUM_PAY_EIP712_DOMAIN = { name: "AevumPayV2", version: "1" } as c
 
 /** EIP-712 domain of AevumPayV3 (netting consents signed against the V3 deployment). */
 export const AEVUM_PAY_V3_EIP712_DOMAIN = { name: "AevumPayV3", version: "1" } as const;
+
+/** EIP-712 domain of AevumPayV4 (netting consents signed against the V4 deployment). */
+export const AEVUM_PAY_V4_EIP712_DOMAIN = { name: "AevumPayV4", version: "1" } as const;
 
 /** EIP-712 domain of tUSD8 (EIP-3009 authorizations). */
 export function tusd8Domain(chainId: number, verifyingContract: Address) {

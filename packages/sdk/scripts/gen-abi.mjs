@@ -21,6 +21,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(here, "../../..");
 const ARTIFACT = resolve(ROOT, "contracts/out/AevumPayV2.sol/AevumPayV2.json");
 const ARTIFACT_V3 = resolve(ROOT, "contracts/out/AevumPayV3.sol/AevumPayV3.json");
+const ARTIFACT_V4 = resolve(ROOT, "contracts/out/AevumPayV4.sol/AevumPayV4.json");
+const ARTIFACT_SUBS = resolve(ROOT, "contracts/out/AevumSubscriptions.sol/AevumSubscriptions.json");
 const OUT = resolve(here, "../src/abi.ts");
 const MARKER = "// ---- hand-written ABIs below (preserved by gen-abi) ----";
 
@@ -31,6 +33,8 @@ if (!existsSync(ARTIFACT)) {
 
 const abi = JSON.parse(readFileSync(ARTIFACT, "utf8")).abi;
 const abiV3 = existsSync(ARTIFACT_V3) ? JSON.parse(readFileSync(ARTIFACT_V3, "utf8")).abi : null;
+const abiV4 = existsSync(ARTIFACT_V4) ? JSON.parse(readFileSync(ARTIFACT_V4, "utf8")).abi : null;
+const abiSubs = existsSync(ARTIFACT_SUBS) ? JSON.parse(readFileSync(ARTIFACT_SUBS, "utf8")).abi : null;
 
 const header = `// Generated from contracts/out/AevumPayV2.sol/AevumPayV2.json — do not edit the
 // AevumPayV2 portion by hand. Regenerate: \`forge build\` in contracts/, then
@@ -49,6 +53,12 @@ export const aevumPayV2Abi = ${JSON.stringify(abi, null, 2)} as const satisfies 
 
 /** Full ABI of contracts/src/AevumPayV3.sol (Solidity 0.8.24, Shanghai). */
 export const aevumPayV3Abi = ${JSON.stringify(abiV3, null, 2)} as const satisfies Abi;
+
+/** Full ABI of contracts/src/AevumPayV4.sol (Solidity 0.8.24, Shanghai). */
+export const aevumPayV4Abi = ${JSON.stringify(abiV4, null, 2)} as const satisfies Abi;
+
+/** Full ABI of contracts/src/AevumSubscriptions.sol (Solidity 0.8.24, Shanghai). */
+export const aevumSubscriptionsAbi = ${JSON.stringify(abiSubs, null, 2)} as const satisfies Abi;
 
 /** The AevumPay ABI the client uses by default (V2). */
 export const aevumPayAbi = aevumPayV2Abi;

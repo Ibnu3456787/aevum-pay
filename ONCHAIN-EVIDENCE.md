@@ -448,3 +448,127 @@ record plus one 2-invoice SDK smoke settlement (tx `0x68b7a0b6…`, gross
 
 **Combined live netting (V2 + V3): 13,191 payments netted in 225
 settlements** (V2: 903/129 at block 4,745,451, §G; V3 epoch: 12,288/96).
+
+## §I AevumPayV4 + AevumSubscriptions — approval queue, CoP skeletons, subscriptions, ERC-8004 (5 Dec 2026)
+
+V4 is a companion pair: v1–v3 are untouched and still live. It preserves
+every v3 function and adds four things a 5 Dec competitor sweep showed the
+field moving toward: a **human approval queue** for agent payments above a
+per-payment auto-approve limit, **Confirmation-of-Payee name skeletons** with
+timelocked name changes, **recurring subscriptions** (human- and
+agent-funded), and **ERC-8004 agent-identity binding**. The non-custodial
+invariant is unchanged: the contracts never hold funds (balance 0 after
+every flow below).
+
+### Deploy (both source-verified on Blockscout)
+
+| | AevumPayV4 | AevumSubscriptions |
+|---|---|---|
+| Contract | `0x54f2eef29193f2d0d084e02961ca350fcd96a6a2` ([explorer](https://explorer-test.qday.info/address/0x54f2eef29193f2d0d084e02961ca350fcd96a6a2)) | `0x0b28340fb62882cd0724620d4440d20ed2e18ea7` ([explorer](https://explorer-test.qday.info/address/0x0b28340fb62882cd0724620d4440d20ed2e18ea7)) |
+| Deploy tx | [`0xbf17bf27…`](https://explorer-test.qday.info/tx/0xbf17bf274fe171576108bc7770aaee9a47b755d2b25401b6ea4c19e32fcb1306) | [`0x06f4d7a5…`](https://explorer-test.qday.info/tx/0x06f4d7a5a676029774d38572ff808939d4cf34a0103d08a864fb9f9c7736757b) |
+| Block / gas | 4,907,796 / 5,403,573 | 4,907,800 / 1,318,229 |
+| Wiring | `setSubscriptionsContract` (deployer-only, once) — [`0xa05cfe13…`](https://explorer-test.qday.info/tx/0xa05cfe13f71d33f734421c66a717ee4812ff049e1511e3e060dbd57ef93d60ef) | |
+
+Compiler: solc 0.8.24, EVM Shanghai, viaIR, optimizer 1 run (record:
+`tools/v4-deploy.json`). V4 runtime is 24,559 bytes — 17 bytes under the
+EIP-170 limit; subscriptions live in the companion contract for exactly
+this reason, wired through two gated hooks (`createInvoiceFor`,
+`collectInvoicePayment[AsAgent]`) that only the subscriptions contract can
+call.
+
+### What V4 adds
+
+- **Approval queue.** `setAgentAutoApproveLimit` (0 = disabled, v3
+  semantics). Above the limit, every agent payment path — direct, batch,
+  gasless, netting — reverts `ApprovalRequired`. The agent calls
+  `requestAgentPayment` (24h TTL, one pending request per invoice+agent);
+  the root owner approves (all rails re-checked at execution: limit chain,
+  allowlist, expiry, invoice still open) or rejects (invoice stays open for
+  a human). Guardians can kill an agent but can never approve.
+- **CoP skeletons.** Merchant names are unique by confusable skeleton:
+  lowercase, separators (`-_.` + space) dropped, `0→o 1→l 3→e 5→s 8→b
+  @→a $→s` folded; anything outside `[a-z0-9@$_.-]` reverts. First
+  registration is immediate; a name *change* is timelocked 24h
+  (`registerName` → pending → `executeNameChange`, skeleton re-checked at
+  execution), so a rebrand can never silently swap the payee behind a
+  name. `merchantOfSkeleton` resolves any lookalike spelling to the one
+  true merchant.
+- **Subscriptions.** Plans (`createPlan`, min interval 60s) and
+  subscriptions with optional `maxPeriods`. `collectSubscription` is
+  permissionless and atomic: it creates that period's invoice and pays it
+  in the same tx. Missed periods are forgiven, never stacked — a keeper
+  can only collect the current period. Agent-funded subscriptions debit
+  the agent chain gross, exactly like a direct agent payment.
+- **ERC-8004 identity.** `setAgentIdentity` binds an agent key to an
+  IdentityRegistry entry (registry + agentId); `agentIdentityOf` reads it
+  back. The demo agent is registered live (below).
+
+### Tests (local, same revision)
+
+**255 tests passing, 0 failing**: 244 forge tests (8 suites) + 11 fork
+tests against the real tUSD8 (`--fork-url aevum`). The 49 new V4 tests
+cover the approval lifecycle (auto/queue/approve/reject/cancel/expire,
+approve-after-revoke/paid-elsewhere/allowlist-removed, batch+netting+
+gasless over-limit reverts, sub-agent requests approved by the root
+owner), CoP (14 lookalike spellings refused, invalid-character names,
+timelock execution + skeleton re-check, skeleton grab during timelock),
+subscriptions (3-period collect, missed-period forgiveness, cancel/
+deactivate/maxPeriods paths, agent-funded chain debit), identity binding,
+and the gated-hook access control. Attack-named tests (`test_attack_*`)
+assert the named revert for each misuse; §F/§G remain the live mined
+attack evidence (33 refused txs on V1/V2). A larger live V4 campaign is
+scripted in `examples/v4-attack-campaign.mjs` and was not run to
+completion in this pass — no campaign numbers are claimed here.
+
+### Live V4 flows (5 Dec 2026, blocks 4,909,048–4,909,419)
+
+Script: `examples/v4-evidence.mjs`; record: `tools/v4-testnet-results.json`.
+Every tx was simulated before broadcast and verified from receipts, events,
+and state reads. Independent re-reads after the run confirm: agent
+`v4-helper` spent 11,000 (auto-limit 2,000), name `modtdoctor` live with
+`modtdoctor-pay` pending, identity bound (registry `0x0F38…83f`, id 9),
+requests #1 Approved / #2 Rejected / #3 Approved, V4 balance 0.
+
+| Flow | Result | Tx |
+|---|---|---|
+| Register name `modtdoctor` | skeleton resolves lookalike `m0dtd0ct0r` → merchant | [`0x18ef2215…`](https://explorer-test.qday.info/tx/0x18ef2215a6cabfcd74de33fd3796719caae9d24ccff41466beac461321b892dd) |
+| Request name change → `modtdoctor-pay` | pending, executeAfter 1796527997; old name still live (execution after 24h proven by forge warp tests) | [`0xe05fd72d…`](https://explorer-test.qday.info/tx/0xe05fd72d3ec14a02accc0e9d5aec73760fb302d9245746a44a9a91d0f8aad23f) |
+| Agent pays 0.001 under auto-limit | Paid instantly, no queue | [`0xf8b0a085…`](https://explorer-test.qday.info/tx/0xf8b0a08504812bc29cbe878d91870054bcd3d1ee4a36cc43a2ea2678ec8d7378) |
+| Agent queues 0.005 → owner approves | request #1 → Paid; agent spent 6,000 gross | [req `0xd06d6e86…`](https://explorer-test.qday.info/tx/0xd06d6e86bc76aeaf7133a7a3aebe28449936c1d1cb8cfcc10874a68c45f0f133) · [approve `0x5d76062f…`](https://explorer-test.qday.info/tx/0x5d76062fd45138f4e2136ea8e93b5683330f09f2ae70a4d8142bc8fd6cf02a00) |
+| Agent queues 0.004 → owner rejects → human pays | request #2 Rejected; invoice stayed open; human `pay` settled it | [`0xe075527b…`](https://explorer-test.qday.info/tx/0xe075527bea5189140f9c8255d7154a7fbdd253e13deb6168e1224b48030c81bc) |
+| Sub-agent queues 0.003 → root owner approves | request #3 → Paid; sub spent 3,000, parent chain-debited to 9,000 | invoice `0xec98bee7…` |
+| ERC-8004 register + bind | identityId **9** on registry `0x0F384d4A…`; `agentIdentityOf` readback matches; tokenURI → `examples/agent-registration.json` | [register `0x0425ca87…`](https://explorer-test.qday.info/tx/0x0425ca87ffde0d80d8fddd12c502da2f63fee890eb60a9dfcca0e03954e6fd6b) · [bind `0x0715f0a0…`](https://explorer-test.qday.info/tx/0x0715f0a02777b76f4b19026e4bfd9d9c7a6366d34a96e19eb8884b3f21811d13) |
+| Human subscription, 3 periods × 0.003 | plan #1 / sub #1; each collect created+paid its invoice; sub completed (active=false) | [p1 `0x55590a16…`](https://explorer-test.qday.info/tx/0x55590a16a4407a47dc1c335fed039f94c15355b286533353bc994c9222b94ebd) · [p2 `0x053deff8…`](https://explorer-test.qday.info/tx/0x053deff881dd50bf0cf8bd3a09ab84509f249e7ba9542d7088f6aad771644528) · [p3 `0xc1844c5a…`](https://explorer-test.qday.info/tx/0xc1844c5a3209da7b567762b124b771fe42fd1f285ea9bc347db59f8b3c4e75cc) |
+| Refund subscription period 2 | merchant refunded period-2 invoice | [`0x7bdc9439…`](https://explorer-test.qday.info/tx/0x7bdc94393616691b964ffe0a2c2a3dba8057ddadde8a53e4e36db6c04a66508c) |
+| Agent-funded subscription, 2 × 0.001 | plan #2 / sub #2; collects debited agent chain (spent → 11,000) | [p1 `0xe824a94a…`](https://explorer-test.qday.info/tx/0xe824a94ad9de04b754edc711eb6f1a22a809e0bd0f097b21abef093ac2049382) · [p2 `0x02a6174c…`](https://explorer-test.qday.info/tx/0x02a6174c55dba70cea717ee952c5ae52834c6a8adb194bd32a57d298e636edaa) |
+| Gasless pay on V4 (EIP-3009) | relayer settled; payer spent no gas | [`0xec9f79e0…`](https://explorer-test.qday.info/tx/0xec9f79e0df19dc70464210054499b96576e03903cc5dc96c69863050b7636c36) |
+| Zero-move netting cycle on V4 | 3 invoices, gross 3,000 → netMoved 0 | [`0x93e8cfd9…`](https://explorer-test.qday.info/tx/0x93e8cfd9dd42b1e9cd2e3ddfffba82920e1e877baee8913b3126f5c820b6e8ee) |
+
+### Live V4 epoch run (5 Dec 2026): 8,192 payments netted
+
+Script: `examples/v4-epoch-run.mjs`; record: `tools/v4-epoch-results.json`
+(64 settlements, each with its settlement tx and all batch-create txs).
+Same protocol as §H: 20 actors, 128-invoice ring sets, EIP-712 capped
+consents from every net debtor, simulate-before-broadcast, per-set
+`NetSettled` verification (count = 128, gross/netMoved == preview), Paid
+spot-checks, and contract balance 0 before recording.
+
+| | |
+|---|---|
+| Epochs / actors | 64 / 20 |
+| Payments netted | **8,192** (64 × 128) |
+| Settlements | **64** |
+| Gross → moved | **16.385846 → 1.088159 tUSD8 (93.36% never moved)** |
+| Blocks | 4,908,701 (first settle) → 4,911,213 (last settle) |
+| Contract balance | 0 after every settlement |
+
+**Independent verification** (`examples/v4-verify-epoch.mjs`, re-reads
+every `NetSettled` event from chain head 4,912,631): chain totals 65
+settlements / 8,195 payments / gross 16,388,846 / netMoved 1,088,159 —
+exactly the epoch record plus the 3-invoice zero-move evidence cycle
+above (gross 3,000, net 0). Every epoch tx in the record is present
+on-chain (`fileTxsMissingOnChain: []`); contract tUSD8 balance 0.
+
+**Combined live netting (V2 + V3 + V4): 21,383 payments netted in 289
+settlements** (V2: 903/129, §G; V3 epoch: 12,288/96, §H; V4 epoch:
+8,192/64) — all re-verifiable from `NetSettled` events, all non-custodial.

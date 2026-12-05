@@ -51,6 +51,27 @@ testnet — built for **Aevum Builder Challenge #1** (DoraHacks, QDay).
 > guardian demo live: sub-agent paid an invoice with chain debiting, then
 > the guardian kill-switch revoked the parent and the sub's next payment
 > reverted. Evidence: §H.
+>
+> **V4 (5 Dec 2026):** AevumPayV4
+> `0x54f2eef29193f2d0d084e02961ca350fcd96a6a2`
+> ([explorer](https://explorer-test.qday.info/address/0x54f2eef29193f2d0d084e02961ca350fcd96a6a2),
+> block 4,907,796, source verified) + AevumSubscriptions
+> `0x0b28340fb62882cd0724620d4440d20ed2e18ea7` (block 4,907,800, source
+> verified) add a **human approval queue** (agent payments above a
+> per-payment auto-approve limit wait for the owner; approval re-runs
+> every rail), **Confirmation-of-Payee name skeletons** (lookalikes fold
+> to one skeleton; name changes timelocked 24h), **recurring
+> subscriptions** (human- and agent-funded; each period creates+paid its
+> invoice atomically; missed periods forgiven, never stacked), and
+> **ERC-8004 agent-identity binding** (demo agent registered live,
+> identityId 9). Suite: **255 tests, 0 failures** (244 forge + 11 fork).
+> All 11 V4 flows proven live on testnet (queue approve/reject, sub-agent
+> chain debit through the queue, 3-period human subscription + refund,
+> agent-funded subscription, gasless pay, zero-move netting cycle).
+> V4 epoch run: **8,192 more payments netted in 64 settlements**
+> (16.386 tUSD8 gross → 1.088 moved, 93.4% never moved), independently
+> re-verified from `NetSettled` events — **21,383 payments netted live
+> across V2+V3+V4**. Evidence: §I.
 
 ## Demo video (2:03)
 
@@ -68,16 +89,20 @@ manifest: [`web/demo-shots/`](web/demo-shots/) · narration:
 
 ## Live demo
 
-[https://aevum-jmjprdj90-james-projects-319fda44.vercel.app](https://aevum-jmjprdj90-james-projects-319fda44.vercel.app)
-— the full app on Vercel, connected to the deployed AevumPay contract on
+[https://aevum-pay.vercel.app](https://aevum-pay.vercel.app)
+— the full app on Vercel, connected to the deployed AevumPay contracts on
 the Aevum testnet. Try every flow in the browser, no local setup needed:
 create an invoice, pay it (standard or gasless), register an agent, check
-the dashboard and receipts. The v2 **Netting page** (live settlements,
-open-invoice picker, on-chain preview, consent signing) and the **x402**
-routes ship in this repo (`web/src/app/netting`, `web/src/app/api/x402`)
-and go live with the next deploy; both are already proven against the
-testnet (§G). Testnet only — get tQDAY + tUSD8 from the QDay Discord
-faucet first.
+the dashboard and receipts. The **Netting page** (live settlements,
+open-invoice picker, on-chain preview, consent signing), the v4
+**Approvals page** (human approval queue for agent payments) and
+**Subscriptions page** (plans, subscribe, collect), and the **x402**
+routes ship in this repo (`web/src/app/netting`, `web/src/app/approvals`,
+`web/src/app/subscriptions`, `web/src/app/api/x402`) and are proven
+against the testnet (§G, §I). Machine-readable discovery for agents:
+[`/llms.txt`](https://aevum-pay.vercel.app/llms.txt) and
+[`/.well-known/mcp.json`](https://aevum-pay.vercel.app/.well-known/mcp.json).
+Testnet only — get tQDAY + tUSD8 from the QDay Discord faucet first.
 
 ## Live on testnet — what was actually proven
 
@@ -106,7 +131,11 @@ error each, while the 10 honest transactions in the same run all succeeded
 and the contract's tUSD8 balance stayed 0. Every refusal is a failed
 transaction you can open in the explorer:
 [docs/ATTACK-TEST.md](docs/ATTACK-TEST.md) ·
-[ONCHAIN-EVIDENCE.md](ONCHAIN-EVIDENCE.md) §F.
+[ONCHAIN-EVIDENCE.md](ONCHAIN-EVIDENCE.md) §F. V2 repeated the exercise
+(16/16 refused, §G), and V4's 49-test misuse suite names every refusal
+for the approval queue, CoP skeletons and subscriptions (§I); a scripted
+220+-transaction live V4 campaign ships in
+`examples/v4-attack-campaign.mjs` for the next pass.
 
 ## What Aevum Pay does
 
@@ -120,10 +149,20 @@ More than a payment button — the full stack, in one app:
   countdown, CSV export.
 - **Agents:** register many agents (name, spend limit, expiry); per-agent
   spent/limit progress; one-click approve + instant revoke; payment history
-  per agent. V2 adds an optional **payee allowlist** per agent.
-- **Merchant names (confirmation of payee, v2):** register a unique name
+  per agent. V2 adds an optional **payee allowlist** per agent. V4 adds a
+  **human approval queue**: payments above the agent's auto-approve limit
+  wait for the owner's approve/reject (24h TTL, rails re-checked on
+  approval), plus **ERC-8004 identity binding** per agent.
+- **Merchant names (confirmation of payee, v2+v4):** register a unique name
   bound to your address on-chain; the pay page shows name + address read
-  from the contract before anyone signs.
+  from the contract before anyone signs. V4 makes names unique by
+  **confusable skeleton** (`m0dtd0ct0r`, `MODT-DOCTOR` and `modtdoctor`
+  are the same name) and timelocks name changes for 24h, with the pending
+  change shown on the pay page and in x402 responses.
+- **Subscriptions (v4):** recurring plans collected period-by-period —
+  every collect creates and pays that period's invoice atomically, missed
+  periods are forgiven (never stacked), and subscriptions can be funded by
+  an agent inside its spend rails.
 - **Batch settlement (v2):** pay many invoices in one transaction
   (`payBatch` / `payBatchAsAgent`) with exact-amount enforcement per invoice.
 - **Non-custodial netting (v2):** settle a whole set of invoices atomically
@@ -167,38 +206,50 @@ flow, not one step of it.
 
 ### How it compares to the other Challenge builds
 
-Checked 30 Nov 2026, updated 3 Dec 2026 (PayWarden demo video corrected;
-Aevum Clearing House added) against the public pages/repos of the other
-builds (builds stay open until 11 Dec, so this table can move).
+Checked 30 Nov 2026, updated 5 Dec 2026 against the public pages/repos of
+the other builds (builds stay open until 11 Dec, so this table can move).
+The 5 Dec sweep found two new serious entrants — **Clerk** and **Parapet** —
+and Aevum Pay V4 (§I) answers the gaps they opened.
 
-|  | Aevum Pay | Aevum Clearing House | PayWarden | Brake | Lamplight Escrow | AutoTasker Hub | x402-aevum | SurePay |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Focus | invoices + agents + netting | agent-payment netting (custodial ledger) | AI payroll | payroll stop-payment | escrow | x402 data sales | HTTP-402 gate | payee-verified invoices |
-| Live public demo | ✅ https://aevum-jmjprdj90-james-projects-319fda44.vercel.app | ✅ live clearing floor | ✅ paywarden.me | ✅ app.brake.edycu.dev | — (video only) | ✅ Vercel + tunnel | — | not found |
-| Contract deployed | ✅ v1 + v2, source verified | ✅ (source not explorer-verified) | ✅ | ✅ | ✅ | ✅ (2 contracts) | — (blocked on gas) | ✅ (2 contracts, 30 Nov) |
-| Invoices + receipts | ✅ link + QR + receipt page | — (vouchers, no invoices) | payslip NFT (payroll) | — | — | — | — | ✅ (claimed) |
-| Agent payments with spend limit + revoke | ✅ + payee allowlist | ✅ session caps + strikes | propose-only + owner signs | veto-only (cancel) | escrow release | per-request x402 | — | unknown |
-| Gasless EIP-3009 | ✅ human + agent | ✅ deposits only | — | — | — | ✅ (x402 settle) | ✅ (not live) | unknown |
-| Netting / batch settlement | ✅ non-custodial netting + batch, balance 0 | ✅ multilateral netting inside a collateral ledger (holds funds) | batch payday | Multicall3 batch | — | batch charges | — | unknown |
-| Adversarial proof | ✅ 17/17 live attack txs refused + 56 attack tests + fuzz 10k + invariants (+ v2 set, §G) | ✅ 49 forge tests + invariants + Slither + live inject demo | ✅ 71/71 attack txs refused + 138 tests | ✅ injection suite | E2E claimed | — | — | not found |
-| Demo video | ✅ 2:03, real testnet UI | — (live floor instead) | ✅ 3:08 + 30 s cut | ✅ 3:00 YouTube | ✅ | unknown | unknown | not found |
-| On-chain evidence doc | ✅ §A–G + ATTACK-TEST + NETTING + JUDGING | ✅ JUDGING + SECURITY + evidence tab | ✅ ATTACK-TEST + security review | ✅ tx hashes in writeup | ✅ E2E claimed | ✅ ONCHAIN-EVIDENCE | — | not found |
+|  | Aevum Pay | Aevum Clearing House | Clerk | Parapet | PayWarden | Brake | Lamplight Escrow | AutoTasker Hub | x402-aevum | SurePay |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Focus | invoices + agents + netting + subscriptions | agent-payment netting (custodial ledger) | agent payments, adversarially evaluated | confirmation of payee | AI payroll | payroll stop-payment | escrow | x402 data sales | HTTP-402 gate | payee-verified invoices |
+| Live public demo | ✅ aevum-pay.vercel.app | ✅ live clearing floor | ✅ approval page + judge sandbox | ✅ (demo data) | ✅ paywarden.me | ✅ app.brake.edycu.dev | — (video only) | ✅ Vercel + tunnel | — | not found |
+| Contract deployed | ✅ v1–v4 + subscriptions, source verified | ✅ (source not explorer-verified) | ✅ source-verified | ✅ source-verified | ✅ | ✅ | ✅ | ✅ (2 contracts) | — (blocked on gas) | ✅ (2 contracts, 30 Nov) |
+| Invoices + receipts | ✅ link + QR + receipt page | — (vouchers, no invoices) | ✅ invoice processing (160-invoice eval) | — ("decided, not built") | payslip NFT (payroll) | — | — | — | — | ✅ (claimed) |
+| Agent payments with spend limit + revoke | ✅ + allowlist + sub-agent delegation + guardian | ✅ session caps + strikes | ✅ + approval page | ✅ approval window | propose-only + owner signs | veto-only (cancel) | escrow release | per-request x402 | — | unknown |
+| Human approval queue (threshold escalation) | ✅ v4: queue + re-checked rails, guardians cannot approve | — | ✅ approval page | ✅ 24h approval window | owner signs every line | — | — | — | — | unknown |
+| Confirmation of payee | ✅ v4: skeleton-unique names + 24h timelocked changes | — | extractor grounding | ✅ lookalikes + hash lock + timelock | — | — | — | — | — | ✅ (claimed) |
+| Subscriptions | ✅ v4: human + agent-funded, atomic per-period invoices | — | — | — | recurring payroll runs | — | — | — | — | unknown |
+| ERC-8004 agent identity | ✅ v4: live registry binding (id 9) + MCP discovery | — | ✅ identity reads | — | — | — | — | — | — | unknown |
+| Gasless EIP-3009 | ✅ human + agent | ✅ deposits only | unknown | — (simulated only) | — | — | — | ✅ (x402 settle) | ✅ (not live) | unknown |
+| Netting / batch settlement | ✅ non-custodial netting (128-sets) + batch, balance 0 | ✅ multilateral netting inside a collateral ledger (holds funds) | — | — ("decided, not built") | batch payday | Multicall3 batch | — | batch charges | — | unknown |
+| Adversarial proof | ✅ 33 live attack txs refused (§F+§G) + 255 tests (94 adversarial + fuzz 10k + invariants + v4 misuse suite) | ✅ 49 forge tests + invariants + Slither + live inject demo | ✅ 130/130 attack lines refused, 55/55 genuine paid (testnet eval) | ✅ 187 hostile attempts on-chain + 444 tests | ✅ 71/71 attack txs refused + 138 tests | ✅ injection suite | E2E claimed | — | — | not found |
+| Demo video | ✅ 2:03, real testnet UI | — (live floor instead) | ✅ 3:01 | ✅ | ✅ 3:08 + 30 s cut | ✅ 3:00 YouTube | ✅ | unknown | unknown | not found |
+| On-chain evidence doc | ✅ §A–I + ATTACK-TEST + NETTING + JUDGING | ✅ JUDGING + SECURITY + evidence tab | ✅ eval record | ✅ | ✅ ATTACK-TEST + security review | ✅ tx hashes in writeup | ✅ E2E claimed | ✅ ONCHAIN-EVIDENCE | — | not found |
 
 Brake's idea is genuinely different and good — the agent gets the *cancel*,
 not a key that can pay (EIP-3009 `cancelAuthorization`), with a measured
 injection suite. PayWarden makes the strongest payroll case in the field:
 workers sign their own pay lines, so an injected line is impossible rather
-than capped. The Clearing House makes the strongest scale case: 635
-settlements clearing 403k agent payments with 96.8% of value netted away —
-inside a collateral ledger the contract holds. Aevum Pay answers the same
-questions for invoices: the merchant fixes the invoice terms on-chain, so
-an agent (hijacked or prompt-injected) cannot invent a payee or an amount;
-it can only settle real invoices at their exact amounts, inside its session
-rails — and when invoices form a cycle, `settleNet` settles the whole set
-atomically moving only the nets, with the contract holding nothing before
-or after. The attack evidence for those claims is in
-[docs/ATTACK-TEST.md](docs/ATTACK-TEST.md) and
-[ONCHAIN-EVIDENCE.md](ONCHAIN-EVIDENCE.md) §F–G — see below.
+than capped. The Clearing House makes the strongest raw-scale case: its
+live node reports ~623k payments netted with 96.7% of value never moving —
+inside a collateral ledger the contract holds, so sellers carry settlement
+risk Aevum Pay's direct transfers never create. Clerk makes the strongest
+adversarial-eval case (130/130 attack lines refused with genuine payments
+still landing) and Parapet the deepest payee-verification case; V4 answers
+both directly — a human approval queue whose approval re-runs every rail,
+skeleton-unique payee names with timelocked changes, and a 49-test misuse
+suite naming every refusal — while keeping the parts neither has:
+non-custodial netting at epoch scale, subscriptions, and the full
+invoice→receipt flow. Aevum Pay's core claim is unchanged: the merchant
+fixes the invoice terms on-chain, so an agent (hijacked or prompt-injected)
+cannot invent a payee or an amount; it can only settle real invoices at
+their exact amounts, inside its session rails — and when invoices form a
+cycle, `settleNet` settles the whole set atomically moving only the nets,
+with the contract holding nothing before or after. The attack evidence for
+those claims is in [docs/ATTACK-TEST.md](docs/ATTACK-TEST.md) and
+[ONCHAIN-EVIDENCE.md](ONCHAIN-EVIDENCE.md) §F–I — see below.
 
 ### Netting and batch settlement (v2)
 
@@ -231,7 +282,12 @@ live v2 attack transactions refused on-chain. A follow-up scale run
 (20 actors, 25 epochs) netted **800 more payments in 100 settlements**
 (1.90 gross → 0.501 moved). Chain-wide at block 4,745,451, verified by two
 independent event reads: **129 settlements, 903 payments, 6.29 → 1.531
-(75.7% never moved)**.
+(75.7% never moved)**. The V3 epoch run then netted **12,288 payments in
+96 settlements** (24.578 → 1.633, 93.4% never moved; §H), and the V4 epoch
+run **8,192 payments in 64 settlements** (16.386 → 1.088, 93.4% never
+moved; §I) — **21,383 payments netted live in total**, every settlement
+re-verifiable from `NetSettled` events with the contract balance at 0
+throughout.
 Design and honest limits: [docs/NETTING.md](docs/NETTING.md).
 
 ### Safety: least privilege by design

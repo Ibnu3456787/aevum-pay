@@ -1,0 +1,41 @@
+{
+  "agentRegistration": "https://raw.githubusercontent.com/Ibnu3456787/aevum-pay/main/examples/agent-registration.json",
+  "chain": {
+    "explorer": "https://explorer-test.qday.info",
+    "id": 44005,
+    "name": "QDay Aevum Testnet",
+    "rpc": "https://rpc-test.qday.info"
+  },
+  "contracts": {
+    "AevumPay": "0x711DAF19FE981C46Ca05CaA8cDaea43136e17C13",
+    "AevumPayV2": "0xea545EB6131951670C311D16B4E08BEf52D86575",
+    "AevumPayV3": "0x72dd648737ded62a2bd101d4d4df9eb74319a3b4",
+    "AevumPayV4": "0x54f2eef29193f2d0d084e02961ca350fcd96a6a2",
+    "AevumSubscriptions": "0x0b28340fb62882cd0724620d4440d20ed2e18ea7",
+    "ERC8004IdentityRegistry": "0x0F384d4AedD450614F258D209EFD81138a6F983f",
+    "tUSD8": "0x456569838f1d43009A91ebA4263147Afd7233483"
+  },
+  "description": "Non-custodial stablecoin payments for AI agents on Aevum testnet (chain 44005): invoices, gasless EIP-3009 pays, x402 HTTP payments, agent spend rails with human approval queue, multilateral netting, subscriptions, Confirmation-of-Payee names.",
+  "homepage": "https://aevum-pay.vercel.app",
+  "http": {
+    "relay": "POST /api/relay settles payWithAuthorization / payAsAgentWithAuthorization (simulated first)",
+    "x402Invoice": "GET /api/x402/invoice/<invoiceId> -> 402 + EIP-3009 requirements; POST with X-PAYMENT header to settle gaslessly"
+  },
+  "mcp": {
+    "note": "A local MCP server ships in the repo (examples/mcp-server.mjs, stdio JSON-RPC 2.0) exposing invoice reads/creation, agent payments, netting preview/settle, CoP name resolution, approval-queue requests and ERC-8004 identity reads. This file is the discovery index; run the server from the repo: claude mcp add aevum-pay -- node examples/mcp-server.mjs",
+    "tools": [
+      "aevum_invoice_status",
+      "aevum_create_invoice",
+      "aevum_pay_as_agent",
+      "aevum_preview_net",
+      "aevum_settle_net_as_agent",
+      "aevum_resolve_merchant_name",
+      "aevum_request_agent_payment",
+      "aevum_agent_identity"
+    ]
+  },
+  "name": "aevum-pay",
+  "repository": "https://github.com/Ibnu3456787/aevum-pay",
+  "safety": "Simulate before broadcast. Agent spend limits debit gross (netting cannot evade). Payments above an agent's auto-approve limit require human approval. Testnet only.",
+  "version": "4.0.0"
+}

@@ -1,0 +1,50 @@
+# Aevum Pay — agent-readable index
+
+Aevum Pay is a non-custodial stablecoin payment protocol for humans and AI agents
+on the Aevum testnet (QDay chain 44005). Merchants create invoices; anyone pays
+the exact amount once — by wallet, gaslessly via EIP-3009, over HTTP x402, or
+through an AI agent operating under on-chain spend rails. Multilateral netting
+settles many invoices in one transaction so most value never moves. The
+contracts never hold funds: every payment is a direct transferFrom at settle
+time, and the contract balance is always zero.
+
+## Live contracts (Aevum testnet 44005, source-verified)
+
+- AevumPayV4 (current): 0x54f2eef29193f2d0d084e02961ca350fcd96a6a2
+- AevumSubscriptions: 0x0b28340fb62882cd0724620d4440d20ed2e18ea7
+- AevumPayV3: 0x72dd648737ded62a2bd101d4d4df9eb74319a3b4
+- AevumPayV2: 0xea545EB6131951670C311D16B4E08BEf52D86575
+- AevumPay (v1): 0x711DAF19FE981C46Ca05CaA8cDaea43136e17C13
+- Payment token tUSD8 (6 decimals, EIP-3009): 0x456569838f1d43009A91ebA4263147Afd7233483
+- ERC-8004 IdentityRegistry: 0x0F384d4AedD450614F258D209EFD81138a6F983f
+- Explorer: https://explorer-test.qday.info
+- RPC: https://rpc-test.qday.info
+
+## What an agent can do
+
+- Pay an invoice over HTTP: GET /api/x402/invoice/<invoiceId> returns 402 with
+  EIP-3009 requirements; POST the signed authorization to settle gaslessly.
+- Pay as a registered agent: payAsAgent / payBatchAsAgent / settleNetAsAgent /
+  payAsAgentWithAuthorization, bounded by spend limit, expiry, payee allowlist,
+  sub-agent delegation chain debits, guardian kill-switch, and a human approval
+  queue for payments above the owner's auto-approve limit.
+- Net obligations: previewNet + EIP-712 capped consents + settleNet (up to 128
+  invoices per settlement).
+- Subscribe to recurring plans (subscribeAsAgent) collected per period.
+- Verify a payee before paying: nameOf / merchantOfSkeleton resolve
+  Confirmation-of-Payee names with confusable-skeleton uniqueness and
+  timelocked name changes.
+- Read receipts: invoiceOf / statusOf / isPaid; every payment emits InvoicePaid.
+
+## Machine-readable discovery
+
+- MCP discovery: /.well-known/mcp.json
+- Agent registration (ERC-8004): /examples/agent-registration.json in the repo
+- Source, SDK, MCP server, and on-chain evidence: https://github.com/Ibnu3456787/aevum-pay
+
+## Safety model
+
+Simulate before broadcast. Agents can never exceed their gross spend limit
+(netting debits gross, so cycles cannot evade limits). Consents are capped,
+expiring, and set-bound. Approvals re-run every rail at execution time.
+Testnet only — tUSD8 has no monetary value.

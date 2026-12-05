@@ -21,7 +21,9 @@ import { explain } from "@/lib/errors";
  *        /api/relay: amount from chain, status must be Open, simulated first)
  *        and returns 200 + X-PAYMENT-RESPONSE with the tx hash and receipt.
  *
- * Targets AevumPayV2 when NEXT_PUBLIC_AEVUMPAY_V2_AEVUM is set, else v1.
+ * Targets AevumPayV4 when NEXT_PUBLIC_AEVUMPAY_V4_AEVUM is set (falling back to
+ * the verified V4 deployment), else AevumPayV2 when NEXT_PUBLIC_AEVUMPAY_V2_AEVUM
+ * is set, else v1. V4/V2 share the invoice ABI shape used here.
  * The payer needs tUSD8 only — no gas. Testnet only.
  */
 export const runtime = "nodejs";
@@ -30,8 +32,10 @@ const TUSD8 = "0x456569838f1d43009A91ebA4263147Afd7233483" as const;
 const MAX_WINDOW_SECONDS = 3600n;
 const PER_IP_PER_MINUTE = 20;
 
+const v4Address = (process.env.NEXT_PUBLIC_AEVUMPAY_V4_AEVUM?.trim() || "0x54f2eef29193f2d0d084e02961ca350fcd96a6a2") as string;
 const v2Address = (process.env.NEXT_PUBLIC_AEVUMPAY_V2_AEVUM?.trim() || "") as string;
-const useV2 = isAddress(v2Address);
+const useV4 = isAddress(v4Address);
+const useV2 = !useV4 && isAddress(v2Address);
 
 const abiV1 = parseAbi([
   "function invoiceOf(bytes32 invoiceId) view returns ((address creator, address payer, uint256 amount, uint64 dueAt, uint64 paidAt, uint8 status, string memo))",
@@ -88,6 +92,7 @@ function clientIp(req: Request): string {
 }
 
 function contractAddress(): Hex | undefined {
+  if (useV4) return v4Address as Hex;
   if (useV2) return v2Address as Hex;
   return defaultNetwork.checkout;
 }
@@ -97,7 +102,7 @@ async function readInvoice(id: Hex) {
   const address = contractAddress();
   if (!address) return undefined;
   const client = createPublicClient({ chain: net.chain, transport: http() });
-  const abi = useV2 ? abiV2 : abiV1;
+  const abi = useV4 || useV2 ? abiV2 : abiV1;
   const invoice = (await client.readContract({
     address, abi, functionName: "invoiceOf", args: [id],
   })) as unknown as InvoiceShape;
@@ -105,10 +110,19 @@ async function readInvoice(id: Hex) {
   const status = Number(await client.readContract({ address, abi, functionName: "statusOf", args: [id] }));
   const nonce = await client.readContract({ address, abi, functionName: "authorizationNonce", args: [id] });
   let merchantName = "";
-  if (useV2) {
+  let pendingNameChange = "";
+  if (useV4 || useV2) {
     merchantName = await client.readContract({ address, abi: abiV2, functionName: "nameOf", args: [invoice.creator] }).catch(() => "");
   }
-  return { client, address, abi, invoice, status, nonce, merchantName };
+  if (useV4) {
+    // Confirmation of Payee: surface a timelocked name change so payers can spot a rebrand in flight.
+    const pending = await client.readContract({
+      address, abi: parseAbi(["function pendingNameChangeOf(address merchant) view returns (string newName, uint64 executeAfter)"]),
+      functionName: "pendingNameChangeOf", args: [invoice.creator],
+    }).catch(() => undefined);
+    if (pending && pending[0]) pendingNameChange = pending[0];
+  }
+  return { client, address, abi, invoice, status, nonce, merchantName, pendingNameChange };
 }
 
 function receiptJson(id: Hex, r: NonNullable<Awaited<ReturnType<typeof readInvoice>>>) {
@@ -119,13 +133,14 @@ function receiptJson(id: Hex, r: NonNullable<Awaited<ReturnType<typeof readInvoi
     status: STATUS[r.status],
     merchant: inv.creator,
     ...(r.merchantName ? { merchantName: r.merchantName } : {}),
+    ...(r.pendingNameChange ? { merchantPendingNameChange: r.pendingNameChange } : {}),
     payer: inv.payer,
     amount: inv.amount.toString(),
     asset: TUSD8,
     memo: inv.memo,
     dueAt: inv.dueAt.toString(),
     paidAt: inv.paidAt.toString(),
-    ...(useV2 && inv.pqAttestationHash ? { pqAttestationHash: inv.pqAttestationHash } : {}),
+    ...((useV4 || useV2) && inv.pqAttestationHash ? { pqAttestationHash: inv.pqAttestationHash } : {}),
   };
 }
 
@@ -159,6 +174,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
         nonce: r.nonce,
         merchant: r.invoice.creator,
         ...(r.merchantName ? { merchantName: r.merchantName } : {}),
+        ...(r.pendingNameChange ? { merchantPendingNameChange: r.pendingNameChange } : {}),
         memo: r.invoice.memo,
         validAfter: 0,
         validBefore: now + 3600,

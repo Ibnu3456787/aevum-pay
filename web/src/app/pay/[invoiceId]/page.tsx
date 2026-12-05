@@ -13,6 +13,7 @@ import { QrCode } from "@/components/QrCode";
 import { useToast } from "@/components/Toast";
 import { useToken } from "@/components/useToken";
 import { aevumPayAbi } from "@/lib/aevumPayAbi";
+import { aevumPayV4Abi, aevumPayV4Address } from "@/lib/aevumPayV4";
 import { explain } from "@/lib/errors";
 import { deriveStatus, formatDue, invoiceLabel, relativeDue, STATUS_LABEL, STATUS_TONE } from "@/lib/invoice";
 import { useNetwork } from "@/lib/network";
@@ -108,6 +109,24 @@ export default function PayPage() {
     query: { enabled: mode === "agent" && Boolean(aevumPayAddress) && isHex(agentAddressInput) && agentAddressInput.length === 42 },
   });
   const agent = agentLookup.data;
+
+  // Confirmation of Payee (V4): the seller's registered name + any timelocked change in flight.
+  const sellerName = useReadContract({
+    address: aevumPayV4Address,
+    abi: aevumPayV4Abi,
+    functionName: "nameOf",
+    args: inv && inv.creator !== ZERO ? [inv.creator] : undefined,
+    chainId: appChain.id,
+    query: { enabled: Boolean(inv && inv.creator !== ZERO) },
+  });
+  const sellerPending = useReadContract({
+    address: aevumPayV4Address,
+    abi: aevumPayV4Abi,
+    functionName: "pendingNameChangeOf",
+    args: inv && inv.creator !== ZERO ? [inv.creator] : undefined,
+    chainId: appChain.id,
+    query: { enabled: Boolean(inv && inv.creator !== ZERO) },
+  });
   const agentActive = Boolean(agent && agent.owner !== ZERO && !agent.revoked);
   const agentExpired = Boolean(agent && agent.owner !== ZERO && !agent.revoked && agent.expiry * 1000n < BigInt(Date.now()));
   const remaining = agent ? (agent.spendLimit > agent.spent ? agent.spendLimit - agent.spent : 0n) : 0n;
@@ -345,6 +364,25 @@ export default function PayPage() {
               <dt>Invoice id</dt>
               <dd>{invoiceId}</dd>
             </dl>
+            <div style={{ border: "1px solid var(--line)", borderRadius: 10, padding: "10px 12px", fontSize: 13 }}>
+              <p className="field-label" style={{ margin: "0 0 4px" }}>Payee check (Confirmation of Payee)</p>
+              {sellerName.data ? (
+                <p style={{ margin: 0, color: "var(--text-2)" }}>
+                  Registered name: <strong>{sellerName.data}</strong> — names are unique by confusable skeleton
+                  (0/O, 1/l, separators and case all fold together), so a lookalike cannot impersonate this seller.
+                </p>
+              ) : (
+                <p style={{ margin: 0, color: "var(--text-2)" }}>
+                  This seller has no registered name on AevumPayV4. Double-check the seller address above before paying.
+                </p>
+              )}
+              {sellerPending.data && sellerPending.data[0] && (
+                <p style={{ margin: "6px 0 0", color: "var(--warn, var(--text-2))" }}>
+                  ⚠ Name change in flight: this seller is renaming to <strong>{sellerPending.data[0]}</strong>, effective{" "}
+                  {new Date(Number(sellerPending.data[1]) * 1000).toLocaleString()} (24h timelock). The current name stays valid until then.
+                </p>
+              )}
+            </div>
             {isCreator && derived === 1 && (
               <button type="button" className="btn secondary" disabled={busy} onClick={() => onCreatorAction("refund")}>
                 Refund the buyer

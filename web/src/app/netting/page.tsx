@@ -11,6 +11,8 @@ import { explain } from "@/lib/errors";
 import { invoiceLabel, short } from "@/lib/invoice";
 import { useNetwork } from "@/lib/network";
 import {
+  combinedPayments,
+  combinedSettlements,
   epochGrossTusd8,
   epochNetMovedTusd8,
   epochPayments,
@@ -23,6 +25,11 @@ import {
   v2SavedPct,
   v2Settlements,
   v3Address,
+  v4Address,
+  v4EpochGrossTusd8,
+  v4EpochNetMovedTusd8,
+  v4EpochPayments,
+  v4EpochSettlements,
 } from "@/lib/stats";
 
 interface SettlementRow {
@@ -279,15 +286,19 @@ export default function NettingPage() {
 
       {hasEpochStats && (
         <section className="card" style={{ marginTop: 20 }}>
-          <h2 className="section-title">Epoch run</h2>
-          <p className="fine">Live epoch settlement totals, on top of the V2 figures above.</p>
+          <h2 className="section-title">Epoch runs (V3 + V4)</h2>
+          <p className="fine">Live epoch settlement totals, on top of the V2 figures above. Each epoch: 128-invoice sets settled with capped EIP-712 consents, independently re-verified from NetSettled events.</p>
           <div className="stats" style={{ marginTop: 12 }}>
-            <div className="stat"><span className="score-num">{epochPayments}</span><span className="fine">epoch payments settled</span></div>
-            <div className="stat"><span className="score-num">{epochSettlements}</span><span className="fine">epoch settlements</span></div>
+            <div className="stat"><span className="score-num">{epochPayments}</span><span className="fine">V3 epoch payments settled</span></div>
+            <div className="stat"><span className="score-num">{epochSettlements}</span><span className="fine">V3 epoch settlements</span></div>
             {epochGrossTusd8 && epochNetMovedTusd8 && (
-              <div className="stat"><span className="score-num">{epochGrossTusd8} → {epochNetMovedTusd8}</span><span className="fine">{token.symbol} gross → moved (epoch)</span></div>
+              <div className="stat"><span className="score-num">{epochGrossTusd8} → {epochNetMovedTusd8}</span><span className="fine">{token.symbol} gross → moved (V3 epoch)</span></div>
             )}
-            <div className="stat"><span className="score-num">{v2Payments + epochPayments}</span><span className="fine">payments netted, V2 + epoch</span></div>
+            <div className="stat"><span className="score-num">{v4EpochPayments}</span><span className="fine">V4 epoch payments settled</span></div>
+            <div className="stat"><span className="score-num">{v4EpochSettlements}</span><span className="fine">V4 epoch settlements</span></div>
+            <div className="stat"><span className="score-num">{v4EpochGrossTusd8} → {v4EpochNetMovedTusd8}</span><span className="fine">{token.symbol} gross → moved (V4 epoch)</span></div>
+            <div className="stat"><span className="score-num">{combinedPayments}</span><span className="fine">payments netted live, V2 + V3 + V4</span></div>
+            <div className="stat"><span className="score-num">{combinedSettlements}</span><span className="fine">settlements, V2 + V3 + V4</span></div>
           </div>
           {v3Address && (
             <p className="fine" style={{ marginTop: 10 }}>
@@ -295,6 +306,11 @@ export default function NettingPage() {
               <a href={addressUrl(v3Address)} target="_blank" rel="noreferrer" className="mono">{v3Address}</a>
             </p>
           )}
+          <p className="fine" style={{ marginTop: 6 }}>
+            AevumPayV4:{" "}
+            <a href={addressUrl(v4Address)} target="_blank" rel="noreferrer" className="mono">{v4Address}</a>
+            {" "}· approval queue, CoP skeletons, subscriptions, ERC-8004
+          </p>
         </section>
       )}
       {!hasEpochStats && v3Address && (

@@ -50,6 +50,54 @@ export interface Agent {
   guardian?: Address;
   /** V3 only: delegation depth (0 = top-level). */
   depth?: number;
+  /** V4 only: per-payment auto-approve limit (0 = approval queue disabled). */
+  autoApproveLimit?: bigint;
+}
+
+/** Approval-request lifecycle codes (`AevumPayV4.ApprovalStatus`). */
+export const ApprovalStatus = {
+  Pending: 0,
+  Approved: 1,
+  Rejected: 2,
+  Cancelled: 3,
+} as const;
+
+export type ApprovalStatusCode = (typeof ApprovalStatus)[keyof typeof ApprovalStatus];
+
+/** Decoded `approvalRequestOf` result (V4). */
+export interface ApprovalRequest {
+  invoiceId: Hex;
+  agent: Address;
+  /** Root owner who may approve/reject. */
+  owner: Address;
+  /** Unix seconds; the request is void after this. */
+  expiresAt: bigint;
+  status: ApprovalStatusCode;
+}
+
+/** Decoded `planOf` result (AevumSubscriptions). */
+export interface SubscriptionPlan {
+  merchant: Address;
+  /** Per-period amount, tUSD8 base units. */
+  amount: bigint;
+  intervalSeconds: bigint;
+  memo: string;
+  active: boolean;
+}
+
+/** Decoded `subscriptionOf` result (AevumSubscriptions). */
+export interface Subscription {
+  planId: bigint;
+  /** Funds source: the human subscriber, or the agent's owner for agent-funded subs. */
+  subscriber: Address;
+  /** Agent key for agent-funded subscriptions; zero address for human subs. */
+  agent: Address;
+  periodsPaid: number;
+  /** 0 = until cancelled. */
+  maxPeriods: number;
+  /** Unix seconds when the next period becomes collectable. */
+  nextDueAt: bigint;
+  active: boolean;
 }
 
 /** One net debtor's capped EIP-712 consent to a netting set. */

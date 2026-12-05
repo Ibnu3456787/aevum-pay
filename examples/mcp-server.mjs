@@ -10,7 +10,10 @@
  *
  * Env:
  *   RPC_URL            default https://rpc-test.qday.info
- *   AEVUMPAY_V2        AevumPayV2 address (preferred; enables netting tools)
+ *   AEVUMPAY_V4        AevumPayV4 address (preferred; default is the verified
+ *                      testnet deployment — enables netting, approval-queue,
+ *                      CoP name and identity tools)
+ *   AEVUMPAY_V2        AevumPayV2 address (fallback; netting tools only)
  *   AEVUMPAY_V1        AevumPay v1 address (fallback for status/create/pay)
  *   AGENT_PRIVATE_KEY  throwaway testnet key (never a real wallet)
  *   AGENT_ADDRESS      the registered agent address for AGENT_PRIVATE_KEY
@@ -25,17 +28,21 @@ import {
 import { privateKeyToAccount } from "viem/accounts";
 
 const RPC = process.env.RPC_URL || "https://rpc-test.qday.info";
+const V4 = process.env.AEVUMPAY_V4 || "0x54f2eef29193f2d0d084e02961ca350fcd96a6a2";
 const V2 = process.env.AEVUMPAY_V2;
 const V1 = process.env.AEVUMPAY_V1 || "0x711DAF19FE981C46Ca05CaA8cDaea43136e17C13";
-const CONTRACT = V2 || V1;
+const CONTRACT = V4 || V2 || V1;
+const NETTING = V4 || V2;
 const AGENT_ADDRESS = process.env.AGENT_ADDRESS;
 
-const invoiceTuple = V2
+const invoiceTuple = V4 || V2
   ? "function invoiceOf(bytes32 invoiceId) view returns ((address creator, address payer, uint256 amount, uint64 dueAt, uint64 paidAt, uint8 status, string memo, bytes32 pqAttestationHash))"
   : "function invoiceOf(bytes32 invoiceId) view returns ((address creator, address payer, uint256 amount, uint64 dueAt, uint64 paidAt, uint8 status, string memo))";
-const agentTuple = V2
-  ? "function agentOf(address agentAddress) view returns ((address owner, address agentAddress, string name, uint256 spendLimit, uint256 spent, uint64 expiry, bool revoked, bool allowlistOnly))"
-  : "function agentOf(address agentAddress) view returns ((address owner, address agentAddress, string name, uint256 spendLimit, uint256 spent, uint64 expiry, bool revoked))";
+const agentTuple = V4
+  ? "function agentOf(address agentAddress) view returns ((address owner, address agentAddress, string name, uint256 spendLimit, uint256 spent, uint64 expiry, bool revoked, bool allowlistOnly, address parent, address guardian, uint8 depth, uint256 autoApproveLimit))"
+  : V2
+    ? "function agentOf(address agentAddress) view returns ((address owner, address agentAddress, string name, uint256 spendLimit, uint256 spent, uint64 expiry, bool revoked, bool allowlistOnly))"
+    : "function agentOf(address agentAddress) view returns ((address owner, address agentAddress, string name, uint256 spendLimit, uint256 spent, uint64 expiry, bool revoked))";
 
 const abi = parseAbi([
   "function createInvoice(uint256 amount, string memo, uint64 dueAt) returns (bytes32)",
@@ -46,6 +53,11 @@ const abi = parseAbi([
   "function previewNet(bytes32[] invoiceIds, address[] payers) view returns (address[] parties, int256[] nets, uint256 gross, uint256 netMoved)",
   "function netSetHash(bytes32[] invoiceIds, address[] payers) view returns (bytes32)",
   "function settleNetAsAgent(bytes32[] invoiceIds, address[] payers, address agentAddress, (bytes32 setHash, uint256 maxDebit, uint256 expiry)[] consents, bytes[] signatures)",
+  "function nameOf(address merchant) view returns (string)",
+  "function merchantOfSkeleton(string name) view returns (address)",
+  "function pendingNameChangeOf(address merchant) view returns (string newName, uint64 executeAfter)",
+  "function requestAgentPayment(bytes32 invoiceId, address agentAddress) returns (uint256)",
+  "function agentIdentityOf(address agentAddress) view returns (address registry, uint256 identityId)",
   "event InvoiceCreated(bytes32 indexed invoiceId, address indexed creator, uint256 amount, uint64 dueAt, string memo)",
 ]);
 
@@ -112,7 +124,7 @@ const tools = [
   },
   {
     name: "aevum_preview_net",
-    description: "Preview a non-custodial netting settlement (AevumPayV2): parties, net positions, gross and the amount that would actually move.",
+    description: "Preview a non-custodial netting settlement (AevumPayV4/V2): parties, net positions, gross and the amount that would actually move.",
     inputSchema: {
       type: "object",
       properties: {
@@ -122,11 +134,11 @@ const tools = [
       required: ["invoiceIds", "payers"],
     },
     async run({ invoiceIds, payers }) {
-      if (!V2) throw new Error("AEVUMPAY_V2 is not set; netting needs the v2 contract.");
+      if (!NETTING) throw new Error("No netting contract configured (set AEVUMPAY_V4 or AEVUMPAY_V2).");
       const [parties, nets, gross, netMoved] = await pub.readContract({
-        address: V2, abi, functionName: "previewNet", args: [invoiceIds, payers],
+        address: NETTING, abi, functionName: "previewNet", args: [invoiceIds, payers],
       });
-      const setHash = await pub.readContract({ address: V2, abi, functionName: "netSetHash", args: [invoiceIds, payers] });
+      const setHash = await pub.readContract({ address: NETTING, abi, functionName: "netSetHash", args: [invoiceIds, payers] });
       return { setHash, parties, nets: nets.map(String), gross: gross.toString(), netMoved: netMoved.toString() };
     },
   },
@@ -150,15 +162,52 @@ const tools = [
       required: ["invoiceIds", "payers"],
     },
     async run({ invoiceIds, payers, consents = [] }) {
-      if (!V2) throw new Error("AEVUMPAY_V2 is not set; netting needs the v2 contract.");
+      if (!NETTING) throw new Error("No netting contract configured (set AEVUMPAY_V4 or AEVUMPAY_V2).");
       if (!AGENT_ADDRESS || !isAddress(AGENT_ADDRESS)) throw new Error("AGENT_ADDRESS is not set.");
-      const setHash = await pub.readContract({ address: V2, abi, functionName: "netSetHash", args: [invoiceIds, payers] });
+      const setHash = await pub.readContract({ address: NETTING, abi, functionName: "netSetHash", args: [invoiceIds, payers] });
       const consentArgs = consents.map((c) => ({ setHash, maxDebit: BigInt(c.maxDebit), expiry: BigInt(c.expiry) }));
       const signatures = consents.map((c) => c.signature);
       return send({
-        address: V2, abi, functionName: "settleNetAsAgent",
+        address: NETTING, abi, functionName: "settleNetAsAgent",
         args: [invoiceIds, payers, AGENT_ADDRESS, consentArgs, signatures],
       });
+    },
+  },
+  {
+    name: "aevum_resolve_merchant_name",
+    description: "Confirmation of Payee (AevumPayV4): resolve a merchant name through its confusable skeleton — lookalikes (0/O, 1/l, separators, case) map to the same skeleton, so a name can never impersonate another. Returns the merchant address, its live name, and any timelocked name change in flight. Use before paying a name you were given.",
+    inputSchema: { type: "object", properties: { name: { type: "string" } }, required: ["name"] },
+    async run({ name }) {
+      if (!V4) throw new Error("AEVUMPAY_V4 is not set; name resolution needs the v4 contract.");
+      const merchant = await pub.readContract({ address: V4, abi, functionName: "merchantOfSkeleton", args: [name] });
+      if (merchant === "0x0000000000000000000000000000000000000000") return { name, registered: false };
+      const liveName = await pub.readContract({ address: V4, abi, functionName: "nameOf", args: [merchant] });
+      const [pendingName, executeAfter] = await pub.readContract({ address: V4, abi, functionName: "pendingNameChangeOf", args: [merchant] });
+      return { name, registered: true, merchant, liveName, pendingNameChange: pendingName || null, pendingExecuteAfter: pendingName ? executeAfter.toString() : null };
+    },
+  },
+  {
+    name: "aevum_request_agent_payment",
+    description: "Queue an agent payment for human approval (AevumPayV4). Use when a payment exceeds the agent's auto-approve limit (payAsAgent reverts ApprovalRequired): the request waits up to 24h for the owner to approve on the Approvals page; approval re-runs every rail before paying.",
+    inputSchema: { type: "object", properties: { invoiceId: { type: "string" } }, required: ["invoiceId"] },
+    async run({ invoiceId }) {
+      if (!V4) throw new Error("AEVUMPAY_V4 is not set; the approval queue needs the v4 contract.");
+      if (!AGENT_ADDRESS || !isAddress(AGENT_ADDRESS)) throw new Error("AGENT_ADDRESS is not set.");
+      const sim = await pub.simulateContract({
+        address: V4, abi, functionName: "requestAgentPayment", args: [invoiceId, AGENT_ADDRESS], account: account.address,
+      });
+      const tx = await send({ address: V4, abi, functionName: "requestAgentPayment", args: [invoiceId, AGENT_ADDRESS] });
+      return { requestId: sim.result.toString(), ...tx };
+    },
+  },
+  {
+    name: "aevum_agent_identity",
+    description: "Read an agent's ERC-8004 identity binding (AevumPayV4): the IdentityRegistry address and agentId the owner bound to this agent key, or nulls when unbound. Read-only.",
+    inputSchema: { type: "object", properties: { agentAddress: { type: "string" } }, required: ["agentAddress"] },
+    async run({ agentAddress }) {
+      if (!V4) throw new Error("AEVUMPAY_V4 is not set; identity binding needs the v4 contract.");
+      const [registry, identityId] = await pub.readContract({ address: V4, abi, functionName: "agentIdentityOf", args: [agentAddress] });
+      return { agentAddress, registry, identityId: identityId.toString(), bound: registry !== "0x0000000000000000000000000000000000000000" };
     },
   },
 ];
@@ -181,7 +230,7 @@ rl.on("line", async (line) => {
       reply(id, {
         protocolVersion: "2024-11-05",
         capabilities: { tools: {} },
-        serverInfo: { name: "aevum-pay", version: "2.0.0" },
+        serverInfo: { name: "aevum-pay", version: "4.0.0" },
       });
     } else if (method === "notifications/initialized" || method === "notifications/cancelled") {
       // no response

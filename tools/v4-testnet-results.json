@@ -1,0 +1,117 @@
+{
+  "contract": "0x54f2eef29193f2d0d084e02961ca350fcd96a6a2",
+  "subscriptions": "0x0b28340fb62882cd0724620d4440d20ed2e18ea7",
+  "chainId": 44005,
+  "flows": [
+    {
+      "flow": "cop-skeleton-and-timelock",
+      "registerTx": "0x18ef2215a6cabfcd74de33fd3796719caae9d24ccff41466beac461321b892dd",
+      "changeTx": "0xe05fd72d3ec14a02accc0e9d5aec73760fb302d9245746a44a9a91d0f8aad23f",
+      "pendingName": "modtdoctor-pay",
+      "executeAfter": 1796527997,
+      "liveName": "modtdoctor",
+      "block": 4909048
+    },
+    {
+      "flow": "approval-auto-under-limit",
+      "invoiceId": "0x35ffbff6aa052ad7c43bc98b302198577215aa04496a31ae9fa49213c8e24f01",
+      "tx": "0xf8b0a08504812bc29cbe878d91870054bcd3d1ee4a36cc43a2ea2678ec8d7378",
+      "block": 4909073
+    },
+    {
+      "flow": "approval-queue-approve",
+      "invoiceId": "0x502c742ee9ede4883d74adf523af7c5744298b855e9a2197f2b78379e95a0e33",
+      "requestId": 1,
+      "requestTx": "0xd06d6e86bc76aeaf7133a7a3aebe28449936c1d1cb8cfcc10874a68c45f0f133",
+      "approveTx": "0x5d76062fd45138f4e2136ea8e93b5683330f09f2ae70a4d8142bc8fd6cf02a00",
+      "block": 4909086
+    },
+    {
+      "flow": "approval-queue-reject-then-human-pay",
+      "invoiceId": "0xfc92a9e24e536f8d7e9af1a28ef8d7d52a7686ece04541a3b5ad91759ef70c46",
+      "requestId": 2,
+      "humanPayTx": "0xe075527bea5189140f9c8255d7154a7fbdd253e13deb6168e1224b48030c81bc"
+    },
+    {
+      "flow": "approval-subagent-chain-debit",
+      "invoiceId": "0xec98bee7b2100f66b81d78371e19a38c90ea140edb2c06ebbea3a7a15cdc95fd",
+      "requestId": 3
+    },
+    {
+      "flow": "erc8004-identity-binding",
+      "identityRegistry": "0x0F384d4AedD450614F258D209EFD81138a6F983f",
+      "identityId": 9,
+      "registerTx": "0x0425ca87ffde0d80d8fddd12c502da2f63fee890eb60a9dfcca0e03954e6fd6b",
+      "bindTx": "0x0715f0a02777b76f4b19026e4bfd9d9c7a6366d34a96e19eb8884b3f21811d13",
+      "tokenURI": "https://raw.githubusercontent.com/Ibnu3456787/aevum-pay/main/examples/agent-registration.json"
+    },
+    {
+      "flow": "subscription-human-3-periods",
+      "planId": 1,
+      "subId": 1,
+      "collects": [
+        {
+          "period": 1,
+          "invoiceId": "0x98a19b1f24f591a176dea193a41e63d2b79d5957fc7b734477ad30aed1ed4df6",
+          "tx": "0x55590a16a4407a47dc1c335fed039f94c15355b286533353bc994c9222b94ebd",
+          "block": 4909158
+        },
+        {
+          "period": 2,
+          "invoiceId": "0xfee6243a112a72b962b6fc6115ae4cbf2e1fbd81a33667b82698b8f4a237c6e3",
+          "tx": "0x053deff881dd50bf0cf8bd3a09ab84509f249e7ba9542d7088f6aad771644528",
+          "block": 4909239
+        },
+        {
+          "period": 3,
+          "invoiceId": "0x78664525ac66f9f8698628cd6aab4ff91b657b165400c66b9f9ecb36bb0a9a7f",
+          "tx": "0xc1844c5a3209da7b567762b124b771fe42fd1f285ea9bc347db59f8b3c4e75cc",
+          "block": 4909310
+        }
+      ]
+    },
+    {
+      "flow": "subscription-period-refund",
+      "invoiceId": "0xfee6243a112a72b962b6fc6115ae4cbf2e1fbd81a33667b82698b8f4a237c6e3",
+      "tx": "0x7bdc94393616691b964ffe0a2c2a3dba8057ddadde8a53e4e36db6c04a66508c"
+    },
+    {
+      "flow": "subscription-agent-funded",
+      "planId": 2,
+      "subId": 2,
+      "collects": [
+        {
+          "period": 1,
+          "invoiceId": "0x3ef7b53c32156999d0fed8ef3528c66a9a92ded4b3b1d3e67bb17815427f6362",
+          "tx": "0xe824a94ad9de04b754edc711eb6f1a22a809e0bd0f097b21abef093ac2049382"
+        },
+        {
+          "period": 2,
+          "invoiceId": "0x4e347696248f8619947958e722b37aeceec17724af2f0f535a8ba4b6248bc0d9",
+          "tx": "0x02a6174c55dba70cea717ee952c5ae52834c6a8adb194bd32a57d298e636edaa"
+        }
+      ]
+    },
+    {
+      "flow": "gasless-pay-v4",
+      "invoiceId": "0x6df7a45a1a6629f10ed35d7af889a468b84d968da38762cd9be513ee3cbf4fdb",
+      "tx": "0xec9f79e0df19dc70464210054499b96576e03903cc5dc96c69863050b7636c36",
+      "block": 4909419
+    },
+    {
+      "flow": "netting-zero-move-cycle-v4",
+      "invoiceIds": [
+        "0xc020fd0301c03140520895c19a1591c4a76f3a20c1d1e57cb497336b014561d6",
+        "0x7b3de093f500d270d9ea0161a619080b63bebfbe49661fad64ca050788753724",
+        "0xf7ab39600084ecab2837d1198e8659d3a2f796ac998579e06943ea9d3f176a11"
+      ],
+      "tx": "0x93e8cfd9dd42b1e9cd2e3ddfffba82920e1e877baee8913b3126f5c820b6e8ee",
+      "gross": 3000,
+      "netMoved": 0,
+      "block": 4909440
+    }
+  ],
+  "startedAt": "2026-12-05T03:32:02.088Z",
+  "contractBalance": "0",
+  "finishedAt": "2026-12-05T03:40:08.099Z"
+}

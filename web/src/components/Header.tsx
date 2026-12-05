@@ -14,6 +14,8 @@ const links = [
   { href: "/invoices", label: "Invoices" },
   { href: "/invoices/new", label: "New invoice" },
   { href: "/agents", label: "Agents" },
+  { href: "/approvals", label: "Approvals" },
+  { href: "/subscriptions", label: "Subscriptions" },
   { href: "/netting", label: "Netting" },
   { href: "/activity", label: "Activity" },
   { href: "/docs", label: "Docs" },

@@ -1,10 +1,13 @@
 import { addressUrl } from "@aevum-kit/aevum";
 import Link from "next/link";
 import {
+  combinedPayments,
+  combinedSettlements,
   epochNetMovedTusd8,
   epochPayments,
   epochSettlements,
   hasEpochStats,
+  subscriptionsAddress,
   v2AsOfBlock,
   v2GrossTusd8,
   v2NetMovedTusd8,
@@ -12,10 +15,15 @@ import {
   v2SavedPct,
   v2Settlements,
   v3Address,
+  v4Address,
+  v4EpochNetMovedTusd8,
+  v4EpochPayments,
+  v4EpochSettlements,
 } from "@/lib/stats";
 
 const V1 = "0x711DAF19FE981C46Ca05CaA8cDaea43136e17C13";
 const V2 = "0xea545EB6131951670C311D16B4E08BEf52D86575";
+const V4 = "0x54f2eef29193f2d0d084e02961ca350fcd96a6a2";
 const TOKEN = "0x456569838f1d43009A91ebA4263147Afd7233483";
 
 const TOC: Array<[string, string]> = [
@@ -145,8 +153,11 @@ export default function DocsPage() {
             settlement list.
             {hasEpochStats && (
               <>
-                {" "}The epoch run added {epochPayments} payments across {epochSettlements} settlements
-                {epochNetMovedTusd8 ? `, with ${epochNetMovedTusd8} tUSD8 actually moved` : ""}.
+                {" "}The V3 epoch run added {epochPayments} payments across {epochSettlements} settlements
+                {epochNetMovedTusd8 ? `, with ${epochNetMovedTusd8} tUSD8 actually moved` : ""}; the V4 epoch run
+                added {v4EpochPayments} payments across {v4EpochSettlements} settlements
+                {v4EpochNetMovedTusd8 ? `, with ${v4EpochNetMovedTusd8} tUSD8 actually moved` : ""} —{" "}
+                {combinedPayments} payments netted live across V2+V3+V4 in {combinedSettlements} settlements.
               </>
             )}
           </p>
@@ -424,6 +435,43 @@ await agentClient.settleNetAsAgent({ invoiceIds, payers, consents });`}</code></
             separate registered agents per task, tight limits and short expiries, allowlist-only mode for production
             agents, and owner-key revocation as the kill-switch.
           </p>
+
+          <h3>V4 (live): approval queue, CoP skeletons, subscriptions, ERC-8004</h3>
+          <p>
+            Four features ship in <code>AevumPayV4</code> + <code>AevumSubscriptions</code> (live since 5 Dec 2026,
+            source verified; V4 keeps the whole V3 surface):
+          </p>
+          <ul>
+            <li>
+              <strong>Human approval queue</strong> (<code>setAgentAutoApproveLimit</code>,{" "}
+              <code>requestAgentPayment</code>) — agent payments at or below the auto-approve limit execute
+              instantly; above it, every payment path (direct, batch, gasless, netting) reverts{" "}
+              <code>ApprovalRequired</code> and the agent queues a request instead. The root owner approves or
+              rejects on the <Link href="/approvals">Approvals page</Link>; approval re-runs every rail (limit
+              chain, allowlist, expiry, invoice still open) before paying. Requests expire after 24h; guardians
+              can kill an agent but can never approve. Proven live: request #1 approved and paid, #2 rejected then
+              paid by a human, #3 a sub-agent request approved by the root owner with chain debiting.
+            </li>
+            <li>
+              <strong>Confirmation-of-Payee skeletons</strong> — merchant names are unique by confusable skeleton
+              (lowercase; <code>-_. </code> dropped; <code>0→o 1→l 3→e 5→s 8→b @→a $→s</code>), so{" "}
+              <code>m0dtd0ct0r</code> can never impersonate <code>modtdoctor</code>. Name changes are timelocked
+              24h with the skeleton re-checked at execution; the pay page and x402 responses surface any pending
+              change before you sign.
+            </li>
+            <li>
+              <strong>Subscriptions</strong> (<code>AevumSubscriptions</code>) — recurring plans collected
+              period-by-period on the <Link href="/subscriptions">Subscriptions page</Link>. Each collect creates
+              and pays that period&apos;s invoice atomically; missed periods are forgiven, never stacked.
+              Subscriptions can be agent-funded, debiting the agent chain gross like any agent payment.
+            </li>
+            <li>
+              <strong>ERC-8004 identity</strong> (<code>setAgentIdentity</code>) — bind an agent key to an
+              IdentityRegistry entry. The demo agent is registered live (registry <code>0x0F38…83f</code>,
+              identityId 9); machine-readable discovery lives at <code>/llms.txt</code> and{" "}
+              <code>/.well-known/mcp.json</code>.
+            </li>
+          </ul>
         </section>
 
         <section id="mcp">
@@ -435,12 +483,14 @@ await agentClient.settleNetAsAgent({ invoiceIds, payers, consents });`}</code></
             read-only.
           </p>
           <pre className="code"><code>{`cd examples && npm install
-AGENT_PRIVATE_KEY=0x… AGENT_ADDRESS=0x… AEVUMPAY_V2=${V2} \\
+AGENT_PRIVATE_KEY=0x… AGENT_ADDRESS=0x… AEVUMPAY_V4=${V4} \\
   claude mcp add aevum-pay -- node examples/mcp-server.mjs`}</code></pre>
           <p>
-            Env: <code>RPC_URL</code> (default <code>https://rpc-test.qday.info</code>), <code>AEVUMPAY_V2</code>{" "}
-            (preferred; enables the netting tools), <code>AEVUMPAY_V1</code> (fallback for status/create/pay),{" "}
-            <code>AGENT_PRIVATE_KEY</code> + <code>AGENT_ADDRESS</code> (the registered agent). Tools exposed:
+            Env: <code>RPC_URL</code> (default <code>https://rpc-test.qday.info</code>), <code>AEVUMPAY_V4</code>{" "}
+            (preferred; defaults to the verified V4 deployment and enables the netting, CoP and approval-queue
+            tools), <code>AEVUMPAY_V2</code> / <code>AEVUMPAY_V1</code> (fallbacks),{" "}
+            <code>AGENT_PRIVATE_KEY</code> + <code>AGENT_ADDRESS</code> (the registered agent). Discovery index:{" "}
+            <code>/.well-known/mcp.json</code>. Tools exposed:
           </p>
           <div className="table-wrap">
             <table className="data docs-table">
@@ -469,7 +519,7 @@ AGENT_PRIVATE_KEY=0x… AGENT_ADDRESS=0x… AEVUMPAY_V2=${V2} \\
                 <tr>
                   <th scope="row"><code>aevum_preview_net</code></th>
                   <td>
-                    Previews a netting settlement (V2): parties, net positions, gross, netMoved — plus the{" "}
+                    Previews a netting settlement (V4/V2): parties, net positions, gross, netMoved — plus the{" "}
                     <code>setHash</code> debtors consent over. Read-only.
                   </td>
                 </tr>
@@ -481,6 +531,24 @@ AGENT_PRIVATE_KEY=0x… AGENT_ADDRESS=0x… AEVUMPAY_V2=${V2} \\
                     <code>{"{maxDebit, expiry, signature}"}</code> over the preview&apos;s setHash, in parties order
                     skipping the owner.
                   </td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>aevum_resolve_merchant_name</code></th>
+                  <td>
+                    Confirmation of Payee (V4): resolves any spelling of a merchant name through its confusable
+                    skeleton to the one true merchant, with live name + pending timelocked change. Read-only.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>aevum_request_agent_payment</code></th>
+                  <td>
+                    Queues an over-threshold agent payment for human approval (V4) when <code>payAsAgent</code>{" "}
+                    reverts <code>ApprovalRequired</code>; the owner decides on the Approvals page.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>aevum_agent_identity</code></th>
+                  <td>Reads an agent&apos;s ERC-8004 identity binding (registry + agentId). Read-only.</td>
                 </tr>
               </tbody>
             </table>
@@ -530,13 +598,15 @@ AGENT_PRIVATE_KEY=0x… AGENT_ADDRESS=0x… AEVUMPAY_V2=${V2} \\
               zero-allowance settlement that reverted atomically with both target invoices read back Open.
             </li>
             <li>
-              <strong>Local suites:</strong> 206 tests passing, 0 failing — v1 116 + v2 72 + v3 18, including 94
-              adversarial Foundry tests (malleable signatures, cross-contract replay, reentrant token,
+              <strong>Local suites:</strong> 255 tests passing, 0 failing — v1 116 + v2 72 + v3 18 + v4 49 (plus 11
+              fork tests vs the real tUSD8), including 94 adversarial Foundry tests (malleable signatures, cross-contract replay, reentrant token,
               hijacked-agent damage capped exactly at the limit), fuzzers at 10,000 runs each (including a
               mesh-conservation fuzzer proving each party&apos;s balance delta equals its previewed net), stateful
               invariant campaigns over 128,000 handler calls (agent <code>spent</code> ≤ limit; contract token
-              balance always 0; merchant balance always equals paid − refunded), and V3 delegation tests (chain
-              debiting, dynamic parent exhaustion, revoke cascade, guardian kill-switch).
+              balance always 0; merchant balance always equals paid − refunded), V3 delegation tests (chain
+              debiting, dynamic parent exhaustion, revoke cascade, guardian kill-switch), and V4 tests (approval
+              lifecycle incl. approve-after-revoke, CoP lookalikes + timelock, subscription collect/cancel paths,
+              gated-hook access control).
             </li>
           </ul>
 
@@ -616,6 +686,16 @@ AGENT_PRIVATE_KEY=0x… AGENT_ADDRESS=0x… AEVUMPAY_V2=${V2} \\
                   </dd>
                 </>
               )}
+              <dt>AevumPayV4</dt>
+              <dd>
+                <a href={addressUrl(v4Address)} target="_blank" rel="noreferrer">{v4Address}</a> · deploy block
+                4,907,796 — approval queue, CoP skeletons, ERC-8004 binding
+              </dd>
+              <dt>AevumSubscriptions</dt>
+              <dd>
+                <a href={addressUrl(subscriptionsAddress)} target="_blank" rel="noreferrer">{subscriptionsAddress}</a> ·
+                deploy block 4,907,800 — recurring plans collected against V4
+              </dd>
               <dt>Token</dt>
               <dd>
                 tUSD8 ·{" "}
@@ -630,14 +710,15 @@ AGENT_PRIVATE_KEY=0x… AGENT_ADDRESS=0x… AEVUMPAY_V2=${V2} \\
               <dd>Verified on the Aevum explorer (solc 0.8.24, optimizer 200 runs, Shanghai)</dd>
               <dt>Netting totals</dt>
               <dd>
-                {v2Settlements} settlements · {v2Payments} payments · {v2GrossTusd8} → {v2NetMovedTusd8} tUSD8 (
-                {v2SavedPct.toFixed(1)}% never moved), verified at block {v2AsOfBlock.toLocaleString("en-US")} — live
-                figures on the <Link href="/netting">Netting page</Link>
+                {combinedSettlements} settlements · {combinedPayments} payments netted live across V2+V3+V4
+                (V2 snapshot: {v2GrossTusd8} → {v2NetMovedTusd8} tUSD8, {v2SavedPct.toFixed(1)}% never moved,
+                verified at block {v2AsOfBlock.toLocaleString("en-US")}) — live figures on the{" "}
+                <Link href="/netting">Netting page</Link>
               </dd>
             </dl>
           </div>
           <p>
-            V1, V2 and V3 are companions: each version re-implements every earlier function with identical
+            V1, V2, V3 and V4 are companions: each version re-implements every earlier function with identical
             semantics and adds its own surface, so existing invoices and agents keep working on their contract while
             new flows use the newest. V3 is live — its address is in the table above; treat any other
             &quot;V3&quot; address as unverified.

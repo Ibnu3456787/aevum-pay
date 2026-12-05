@@ -1,0 +1,26 @@
+{
+  "network": "QDay Aevum Testnet",
+  "chainId": 44005,
+  "compiler": {
+    "solc": "0.8.24",
+    "evmVersion": "shanghai",
+    "viaIR": true,
+    "optimizerRuns": 1,
+    "bytecodeHash": "none"
+  },
+  "aevumPayV4": {
+    "address": "0x54f2eef29193f2d0d084e02961ca350fcd96a6a2",
+    "hash": "0xbf17bf274fe171576108bc7770aaee9a47b755d2b25401b6ea4c19e32fcb1306",
+    "block": 4907796,
+    "gasUsed": 5403573
+  },
+  "aevumSubscriptions": {
+    "address": "0x0b28340fb62882cd0724620d4440d20ed2e18ea7",
+    "hash": "0x06f4d7a5a676029774d38572ff808939d4cf34a0103d08a864fb9f9c7736757b",
+    "block": 4907800,
+    "gasUsed": 1318229
+  },
+  "wireTx": "0xa05cfe13f71d33f734421c66a717ee4812ff049e1511e3e060dbd57ef93d60ef",
+  "deployer": "0xC4dB483AF4A058a331186F3721cdc5eEB2d9A83C",
+  "token": "0x456569838f1d43009A91ebA4263147Afd7233483"
+}

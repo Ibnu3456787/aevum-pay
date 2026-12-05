@@ -15,13 +15,16 @@ import {
   type Transport,
   type WalletClient,
 } from "viem";
-import { aevumPayAbi, aevumPayV3Abi, erc20Abi } from "./abi";
+import { aevumPayAbi, aevumPayV3Abi, aevumPayV4Abi, aevumSubscriptionsAbi, erc20Abi } from "./abi";
 import {
   AEVUM_PAY_ADDRESS,
   AEVUM_PAY_EIP712_DOMAIN,
   AEVUM_PAY_V3_ADDRESS,
   AEVUM_PAY_V3_EIP712_DOMAIN,
+  AEVUM_PAY_V4_ADDRESS,
+  AEVUM_PAY_V4_EIP712_DOMAIN,
   AEVUM_RPC_URL,
+  AEVUM_SUBSCRIPTIONS_ADDRESS,
   TUSD8_ADDRESS,
   TUSD8_DECIMALS,
   aevumTestnet,
@@ -29,6 +32,7 @@ import {
 } from "./chain";
 import type {
   Agent,
+  ApprovalRequest,
   CreateInvoiceResult,
   Invoice,
   InvoiceStatusCode,
@@ -36,6 +40,8 @@ import type {
   NetPreview,
   PaymentAuthorization,
   SignedNetConsent,
+  Subscription,
+  SubscriptionPlan,
   TxResult,
 } from "./types";
 import { INVOICE_STATUS_LABELS } from "./types";
@@ -91,11 +97,14 @@ export interface AevumPayClientOptions {
   /** AevumPay contract address. Default the V2 testnet deployment. */
   address?: Address;
   /**
-   * Contract version targeted. Default: 3 when `address` is the V3 testnet
-   * deployment, else 2. V3 adds batch invoice creation, 128-invoice netting
-   * sets, sub-agent delegation and guardian kill-switch.
+   * Contract version targeted. Default: 4 when `address` is the V4 testnet
+   * deployment, 3 for V3, else 2. V3 adds batch invoice creation, 128-invoice
+   * netting sets, sub-agent delegation and guardian kill-switch; V4 adds the
+   * approval queue, CoP skeletons, subscriptions and ERC-8004 binding.
    */
-  version?: 2 | 3;
+  version?: 2 | 3 | 4;
+  /** AevumSubscriptions address (V4). Default the testnet deployment. */
+  subscriptionsAddress?: Address;
   /** Token address. Default tUSD8 on Aevum testnet. */
   tokenAddress?: Address;
   /** Legacy gas price in wei. Default 2,000,000 (works on Aevum testnet). */
@@ -129,7 +138,8 @@ interface WriteCall {
 export class AevumPayClient {
   readonly chain: Chain;
   readonly address: Address;
-  readonly version: 2 | 3;
+  readonly version: 2 | 3 | 4;
+  readonly subscriptionsAddress: Address;
   readonly tokenAddress: Address;
   readonly publicClient: PublicClient;
   readonly account?: Account;
@@ -145,7 +155,12 @@ export class AevumPayClient {
     this.address = options.address ?? AEVUM_PAY_ADDRESS;
     this.version =
       options.version ??
-      (this.address.toLowerCase() === AEVUM_PAY_V3_ADDRESS.toLowerCase() ? 3 : 2);
+      (this.address.toLowerCase() === AEVUM_PAY_V4_ADDRESS.toLowerCase()
+        ? 4
+        : this.address.toLowerCase() === AEVUM_PAY_V3_ADDRESS.toLowerCase()
+          ? 3
+          : 2);
+    this.subscriptionsAddress = options.subscriptionsAddress ?? AEVUM_SUBSCRIPTIONS_ADDRESS;
     this.tokenAddress = options.tokenAddress ?? TUSD8_ADDRESS;
     this.publicClient =
       options.publicClient ??
@@ -166,6 +181,7 @@ export class AevumPayClient {
       chain: this.chain,
       address: this.address,
       version: this.version,
+      subscriptionsAddress: this.subscriptionsAddress,
       tokenAddress: this.tokenAddress,
       gasPrice: this.gasPrice,
       gasMultiplier: this.gasMultiplier,
@@ -175,13 +191,21 @@ export class AevumPayClient {
 
   /** The ABI matching this client's contract version. */
   private get abi(): Abi {
-    return (this.version === 3 ? aevumPayV3Abi : aevumPayAbi) as Abi;
+    return (this.version === 4 ? aevumPayV4Abi : this.version === 3 ? aevumPayV3Abi : aevumPayAbi) as Abi;
   }
 
   private requireV3(method: string): void {
-    if (this.version !== 3) {
+    if (this.version < 3) {
       throw new Error(
-        `AevumPayClient.${method} requires AevumPayV3 — construct the client with { address: AEVUM_PAY_V3_ADDRESS } or { version: 3 }`,
+        `AevumPayClient.${method} requires AevumPayV3+ — construct the client with { address: AEVUM_PAY_V3_ADDRESS } (or V4) or { version: 3 }`,
+      );
+    }
+  }
+
+  private requireV4(method: string): void {
+    if (this.version !== 4) {
+      throw new Error(
+        `AevumPayClient.${method} requires AevumPayV4 — construct the client with { address: AEVUM_PAY_V4_ADDRESS } or { version: 4 }`,
       );
     }
   }
@@ -253,6 +277,19 @@ export class AevumPayClient {
     return (await this.publicClient.readContract({
       address: this.address,
       abi: this.abi,
+      functionName,
+      args,
+    } as never)) as T;
+  }
+
+  private subs_(functionName: string, args: readonly unknown[]): Promise<TxResult> {
+    return this.write({ address: this.subscriptionsAddress, abi: aevumSubscriptionsAbi as Abi, functionName, args });
+  }
+
+  private async readSubs<T>(functionName: string, args: readonly unknown[] = []): Promise<T> {
+    return (await this.publicClient.readContract({
+      address: this.subscriptionsAddress,
+      abi: aevumSubscriptionsAbi,
       functionName,
       args,
     } as never)) as T;
@@ -686,7 +723,7 @@ export class AevumPayClient {
     };
     const signature = await this.signTypedData(account, {
       domain: {
-        ...(this.version === 3 ? AEVUM_PAY_V3_EIP712_DOMAIN : AEVUM_PAY_EIP712_DOMAIN),
+        ...(this.version === 4 ? AEVUM_PAY_V4_EIP712_DOMAIN : this.version === 3 ? AEVUM_PAY_V3_EIP712_DOMAIN : AEVUM_PAY_EIP712_DOMAIN),
         chainId: this.chain.id,
         verifyingContract: this.address,
       },
@@ -862,6 +899,159 @@ export class AevumPayClient {
   /** Anchor a post-quantum attestation hash to an invoice, exactly once. Creator only. */
   async anchorAttestation(invoiceId: Hex, hash: Hex): Promise<TxResult> {
     return this.pay_("anchorAttestation", [invoiceId, hash]);
+  }
+
+  // ------------------------------------------------- V4: approval queue
+
+  /** Set an agent's per-payment auto-approve limit (0 disables the queue). Root owner only. */
+  async setAgentAutoApproveLimit(agent: Address, limit: bigint): Promise<TxResult> {
+    this.requireV4("setAgentAutoApproveLimit");
+    return this.pay_("setAgentAutoApproveLimit", [agent, limit]);
+  }
+
+  /**
+   * Queue an over-threshold agent payment for human approval. Call as the
+   * agent key when `payAsAgent` reverts `ApprovalRequired`. Returns the
+   * request id (from simulation; the tx is verified before returning).
+   */
+  async requestAgentPayment(invoiceId: Hex, agentAddress?: Address): Promise<TxResult & { requestId: bigint }> {
+    this.requireV4("requestAgentPayment");
+    const agent = agentAddress ?? this.requireAccount().address;
+    const { result } = await this.publicClient.simulateContract({
+      address: this.address, abi: this.abi, functionName: "requestAgentPayment",
+      args: [invoiceId, agent], account: this.requireAccount().address,
+    } as never);
+    const tx = await this.pay_("requestAgentPayment", [invoiceId, agent]);
+    return { ...tx, requestId: result as bigint };
+  }
+
+  /** Approve a queued payment (root owner only). Re-runs every rail, then pays. */
+  async approveAgentPayment(requestId: bigint): Promise<TxResult> {
+    this.requireV4("approveAgentPayment");
+    return this.pay_("approveAgentPayment", [requestId]);
+  }
+
+  /** Reject a queued payment (root owner only). The invoice stays open. */
+  async rejectAgentPayment(requestId: bigint): Promise<TxResult> {
+    this.requireV4("rejectAgentPayment");
+    return this.pay_("rejectAgentPayment", [requestId]);
+  }
+
+  /** Cancel your own pending request (agent key only). */
+  async cancelAgentPaymentRequest(requestId: bigint): Promise<TxResult> {
+    this.requireV4("cancelAgentPaymentRequest");
+    return this.pay_("cancelAgentPaymentRequest", [requestId]);
+  }
+
+  /** Read a queued payment request. A nonexistent id returns zeroed fields. */
+  async approvalRequestOf(requestId: bigint): Promise<ApprovalRequest> {
+    this.requireV4("approvalRequestOf");
+    return this.read<ApprovalRequest>("approvalRequestOf", [requestId]);
+  }
+
+  // ------------------------------------------------- V4: CoP names + identity
+
+  /** Resolve any spelling of a merchant name through its confusable skeleton (zero address = unregistered). */
+  async merchantOfSkeleton(name: string): Promise<Address> {
+    this.requireV4("merchantOfSkeleton");
+    return this.read<Address>("merchantOfSkeleton", [name]);
+  }
+
+  /** A merchant's timelocked name change in flight (`newName` empty = none). */
+  async pendingNameChangeOf(merchant: Address): Promise<{ newName: string; executeAfter: bigint }> {
+    this.requireV4("pendingNameChangeOf");
+    const [newName, executeAfter] = await this.read<[string, bigint]>("pendingNameChangeOf", [merchant]);
+    return { newName, executeAfter };
+  }
+
+  /** Execute your pending name change once its 24h timelock has passed. */
+  async executeNameChange(): Promise<TxResult> {
+    this.requireV4("executeNameChange");
+    return this.pay_("executeNameChange", []);
+  }
+
+  /** Bind an agent key to an ERC-8004 IdentityRegistry entry. Root owner only. */
+  async setAgentIdentity(agent: Address, registry: Address, identityId: bigint): Promise<TxResult> {
+    this.requireV4("setAgentIdentity");
+    return this.pay_("setAgentIdentity", [agent, registry, identityId]);
+  }
+
+  /** An agent's ERC-8004 binding (zero registry = unbound). */
+  async agentIdentityOf(agent: Address): Promise<{ registry: Address; identityId: bigint }> {
+    this.requireV4("agentIdentityOf");
+    const [registry, identityId] = await this.read<[Address, bigint]>("agentIdentityOf", [agent]);
+    return { registry, identityId };
+  }
+
+  // ------------------------------------------------- V4: subscriptions
+
+  /** Create a recurring plan (you are the merchant). Interval ≥ 60s. Returns the plan id. */
+  async createPlan(params: { amount: bigint; intervalSeconds: bigint; memo: string }): Promise<TxResult & { planId: bigint }> {
+    this.requireV4("createPlan");
+    const { result } = await this.publicClient.simulateContract({
+      address: this.subscriptionsAddress, abi: aevumSubscriptionsAbi, functionName: "createPlan",
+      args: [params.amount, params.intervalSeconds, params.memo], account: this.requireAccount().address,
+    } as never);
+    const tx = await this.subs_("createPlan", [params.amount, params.intervalSeconds, params.memo]);
+    return { ...tx, planId: result as bigint };
+  }
+
+  /** Deactivate your plan: no new subscriptions or collections. */
+  async deactivatePlan(planId: bigint): Promise<TxResult> {
+    this.requireV4("deactivatePlan");
+    return this.subs_("deactivatePlan", [planId]);
+  }
+
+  /** Subscribe (human-funded; approve AevumPayV4 for the token first). `maxPeriods` 0 = until cancelled. */
+  async subscribe(planId: bigint, maxPeriods = 0): Promise<TxResult & { subId: bigint }> {
+    this.requireV4("subscribe");
+    const { result } = await this.publicClient.simulateContract({
+      address: this.subscriptionsAddress, abi: aevumSubscriptionsAbi, functionName: "subscribe",
+      args: [planId, maxPeriods], account: this.requireAccount().address,
+    } as never);
+    const tx = await this.subs_("subscribe", [planId, maxPeriods]);
+    return { ...tx, subId: result as bigint };
+  }
+
+  /** Subscribe funded by an agent (call as the agent key; collects debit the agent chain gross). */
+  async subscribeAsAgent(planId: bigint, agentAddress?: Address, maxPeriods = 0): Promise<TxResult & { subId: bigint }> {
+    this.requireV4("subscribeAsAgent");
+    const agent = agentAddress ?? this.requireAccount().address;
+    const { result } = await this.publicClient.simulateContract({
+      address: this.subscriptionsAddress, abi: aevumSubscriptionsAbi, functionName: "subscribeAsAgent",
+      args: [planId, agent, maxPeriods], account: this.requireAccount().address,
+    } as never);
+    const tx = await this.subs_("subscribeAsAgent", [planId, agent, maxPeriods]);
+    return { ...tx, subId: result as bigint };
+  }
+
+  /** Collect the current period (permissionless): creates + pays that period's invoice atomically. */
+  async collectSubscription(subId: bigint): Promise<TxResult & { invoiceId: Hex }> {
+    this.requireV4("collectSubscription");
+    const { result } = await this.publicClient.simulateContract({
+      address: this.subscriptionsAddress, abi: aevumSubscriptionsAbi, functionName: "collectSubscription",
+      args: [subId], account: this.requireAccount().address,
+    } as never);
+    const tx = await this.subs_("collectSubscription", [subId]);
+    return { ...tx, invoiceId: result as Hex };
+  }
+
+  /** Cancel a subscription (subscriber, or the agent's root owner for agent-funded subs). */
+  async cancelSubscription(subId: bigint): Promise<TxResult> {
+    this.requireV4("cancelSubscription");
+    return this.subs_("cancelSubscription", [subId]);
+  }
+
+  /** Read a plan. */
+  async planOf(planId: bigint): Promise<SubscriptionPlan> {
+    this.requireV4("planOf");
+    return this.readSubs<SubscriptionPlan>("planOf", [planId]);
+  }
+
+  /** Read a subscription. */
+  async subscriptionOf(subId: bigint): Promise<Subscription> {
+    this.requireV4("subscriptionOf");
+    return this.readSubs<Subscription>("subscriptionOf", [subId]);
   }
 
   // ----------------------------------------------------------------- signing

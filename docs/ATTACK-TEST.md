@@ -138,3 +138,39 @@ mesh fuzzer (2–6 parties, random sets, 10,000 runs) proves conservation:
 each party's balance delta equals its previewed net and the contract never
 holds funds. Live: 16/16 broadcast attack transactions refused on-chain
 ([ONCHAIN-EVIDENCE.md](../ONCHAIN-EVIDENCE.md) §G).
+
+## V4 attack surface (5 Dec 2026)
+
+`AevumPayV4.t.sol` (49 tests, incl. `test_attack_*`) covers the three new
+surfaces end to end, each asserting the named revert:
+
+- **Approval queue:** direct/batch/gasless/netting payments above the
+  auto-approve limit; approve by stranger, guardian, or the agent itself;
+  double approve; approve after reject/cancel/revoke/paid-elsewhere/
+  invoice-cancelled/allowlist-removed; expired requests; duplicate pending
+  requests; requests for nonexistent, paid, or over-chain-limit invoices;
+  sub-agent requests (only the root owner approves; chain debit on
+  approval).
+- **CoP skeletons:** 14 lookalike spellings of a registered name
+  (case, separators, `0/o`, `1/l`, `3/e`, `5/s`, `8/b`, `@/a`, `$/s`
+  folds) all refused; invalid-character and oversized names; early
+  `executeNameChange`; execution after the target skeleton was grabbed
+  during the timelock (re-checked, refused); change-to-taken-skeleton.
+- **Subscriptions:** early/double collect; collect after cancel,
+  deactivation, completion, allowance exhaustion, or agent revoke;
+  subscribe to nonexistent/deactivated plans; agent collect above the
+  auto-approve limit; gated-hook calls (`createInvoiceFor`,
+  `collectInvoicePayment[AsAgent]`) from any non-subscriptions caller;
+  identity binding by non-owners.
+
+Test totals at this revision: **255 passing, 0 failing** — v1 116 + v2 72
++ v3 18 + v4 49 forge tests, plus 11 fork tests against the real tUSD8.
+Live V4 evidence is the honest-flow record in
+[ONCHAIN-EVIDENCE.md](../ONCHAIN-EVIDENCE.md) §I (queue approve/reject,
+sub-agent chain debit, subscriptions, CoP registration + timelocked
+change). A scripted live V4 attack campaign
+(`examples/v4-attack-campaign.mjs`, 220+ mined attack transactions with
+genuine controls, same method as §F/§G) is prepared in-repo; it was not
+run to completion in the 5 Dec pass, so no live V4 attack count is
+claimed — the §F/§G live refusals (17/17 + 16/16) remain the mined-attack
+evidence.
