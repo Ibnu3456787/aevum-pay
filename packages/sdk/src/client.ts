@@ -94,7 +94,7 @@ export interface AevumPayClientOptions {
   rpcUrl?: string;
   /** Chain definition. Default `aevumTestnet` (44005). */
   chain?: Chain;
-  /** AevumPay contract address. Default the V2 testnet deployment. */
+  /** AevumPay contract address. Default the V4 testnet deployment. */
   address?: Address;
   /**
    * Contract version targeted. Default: 4 when `address` is the V4 testnet
@@ -123,7 +123,7 @@ interface WriteCall {
 }
 
 /**
- * Typed client for AevumPay (V2) on QDay Aevum testnet.
+ * Typed client for AevumPay (V4 by default; V2/V3 selectable) on QDay Aevum testnet.
  *
  * Safety model, applied to every write:
  *  1. `eth_call` simulation first — a reverting call throws the decoded

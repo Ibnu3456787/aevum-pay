@@ -6530,7 +6530,7 @@ export const aevumSubscriptionsAbi = [
   }
 ] as const satisfies Abi;
 
-/** The AevumPay ABI the client uses by default (V2). */
+/** Legacy alias for the V2 ABI (the client picks its ABI by contract version; the default deployment is V4). */
 export const aevumPayAbi = aevumPayV2Abi;
 
 // ---- hand-written ABIs below (preserved by gen-abi) ----

@@ -50,8 +50,8 @@ export const AEVUM_SUBSCRIPTIONS_ADDRESS: Address = "0x0b28340fb62882cd0724620d4
 /** ERC-8004 IdentityRegistry on Aevum testnet. */
 export const ERC8004_IDENTITY_REGISTRY_ADDRESS: Address = "0x0F384d4AedD450614F258D209EFD81138a6F983f";
 
-/** The AevumPay deployment the client targets by default. Re-pointed at V3 when V3 ships. */
-export const AEVUM_PAY_ADDRESS: Address = AEVUM_PAY_V2_ADDRESS;
+/** The AevumPay deployment the client targets by default: V4 (approval queue, CoP skeletons, subscriptions, ERC-8004 binding). V2/V3 stay selectable via { address } or { version }. */
+export const AEVUM_PAY_ADDRESS: Address = AEVUM_PAY_V4_ADDRESS;
 
 /**
  * EIP-712 domain of the AevumPay contract itself (netting consents).
