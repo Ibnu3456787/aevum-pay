@@ -132,10 +132,16 @@ and the contract's tUSD8 balance stayed 0. Every refusal is a failed
 transaction you can open in the explorer:
 [docs/ATTACK-TEST.md](docs/ATTACK-TEST.md) ·
 [ONCHAIN-EVIDENCE.md](ONCHAIN-EVIDENCE.md) §F. V2 repeated the exercise
-(16/16 refused, §G), and V4's 49-test misuse suite names every refusal
-for the approval queue, CoP skeletons and subscriptions (§I); a scripted
-220+-transaction live V4 campaign ships in
-`examples/v4-attack-campaign.mjs` for the next pass.
+(16/16 refused, §G), and on 10 Dec 2026 the V4 campaign ran live:
+**215/215 attack transactions refused on-chain** across 13 categories
+(approval queue 41, confirmation-of-payee 39, core 26, agent rails 25,
+subscriptions 25, netting 22, batch 11, delegation 6, gasless 5, wiring 5,
+guardian 4, attestation 4, identity 2), each mined with status 0 and a
+decoded named error, while **324 genuine control transactions** in the
+same run all succeeded and both contracts' tUSD8 balances stayed 0.
+Combined live refusals across V1–V4: **248**. Full record:
+[ONCHAIN-EVIDENCE.md](ONCHAIN-EVIDENCE.md) §J ·
+`tools/v4-attack-results.json` · rerun `examples/v4-attack-campaign.mjs`.
 
 ## What Aevum Pay does
 
@@ -206,27 +212,30 @@ flow, not one step of it.
 
 ### How it compares to the other Challenge builds
 
-Checked 30 Nov 2026, updated 5 Dec 2026 against the public pages/repos of
+Checked 30 Nov 2026, updated 10 Dec 2026 against the public pages/repos of
 the other builds (builds stay open until 11 Dec, so this table can move).
 The 5 Dec sweep found two new serious entrants — **Clerk** and **Parapet** —
-and Aevum Pay V4 (§I) answers the gaps they opened.
+and Aevum Pay V4 (§I) answers the gaps they opened. The 10 Dec sweep found
+**Otto**, the strongest refused-count case in the field (224 refused,
+285 tests); the V4 live attack campaign (§J, 215/215 refused, 248 combined
+with §F+§G) answers it the same day.
 
-|  | Aevum Pay | Aevum Clearing House | Clerk | Parapet | PayWarden | Brake | Lamplight Escrow | AutoTasker Hub | x402-aevum | SurePay |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Focus | invoices + agents + netting + subscriptions | agent-payment netting (custodial ledger) | agent payments, adversarially evaluated | confirmation of payee | AI payroll | payroll stop-payment | escrow | x402 data sales | HTTP-402 gate | payee-verified invoices |
-| Live public demo | ✅ aevum-pay.vercel.app | ✅ live clearing floor | ✅ approval page + judge sandbox | ✅ (demo data) | ✅ paywarden.me | ✅ app.brake.edycu.dev | — (video only) | ✅ Vercel + tunnel | — | not found |
-| Contract deployed | ✅ v1–v4 + subscriptions, source verified | ✅ (source not explorer-verified) | ✅ source-verified | ✅ source-verified | ✅ | ✅ | ✅ | ✅ (2 contracts) | — (blocked on gas) | ✅ (2 contracts, 30 Nov) |
-| Invoices + receipts | ✅ link + QR + receipt page | — (vouchers, no invoices) | ✅ invoice processing (160-invoice eval) | — ("decided, not built") | payslip NFT (payroll) | — | — | — | — | ✅ (claimed) |
-| Agent payments with spend limit + revoke | ✅ + allowlist + sub-agent delegation + guardian | ✅ session caps + strikes | ✅ + approval page | ✅ approval window | propose-only + owner signs | veto-only (cancel) | escrow release | per-request x402 | — | unknown |
-| Human approval queue (threshold escalation) | ✅ v4: queue + re-checked rails, guardians cannot approve | — | ✅ approval page | ✅ 24h approval window | owner signs every line | — | — | — | — | unknown |
-| Confirmation of payee | ✅ v4: skeleton-unique names + 24h timelocked changes | — | extractor grounding | ✅ lookalikes + hash lock + timelock | — | — | — | — | — | ✅ (claimed) |
-| Subscriptions | ✅ v4: human + agent-funded, atomic per-period invoices | — | — | — | recurring payroll runs | — | — | — | — | unknown |
-| ERC-8004 agent identity | ✅ v4: live registry binding (id 9) + MCP discovery | — | ✅ identity reads | — | — | — | — | — | — | unknown |
-| Gasless EIP-3009 | ✅ human + agent | ✅ deposits only | unknown | — (simulated only) | — | — | — | ✅ (x402 settle) | ✅ (not live) | unknown |
-| Netting / batch settlement | ✅ non-custodial netting (128-sets) + batch, balance 0 | ✅ multilateral netting inside a collateral ledger (holds funds) | — | — ("decided, not built") | batch payday | Multicall3 batch | — | batch charges | — | unknown |
-| Adversarial proof | ✅ 33 live attack txs refused (§F+§G) + 255 tests (94 adversarial + fuzz 10k + invariants + v4 misuse suite) | ✅ 49 forge tests + invariants + Slither + live inject demo | ✅ 130/130 attack lines refused, 55/55 genuine paid (testnet eval) | ✅ 187 hostile attempts on-chain + 444 tests | ✅ 71/71 attack txs refused + 138 tests | ✅ injection suite | E2E claimed | — | — | not found |
-| Demo video | ✅ 2:03, real testnet UI | — (live floor instead) | ✅ 3:01 | ✅ | ✅ 3:08 + 30 s cut | ✅ 3:00 YouTube | ✅ | unknown | unknown | not found |
-| On-chain evidence doc | ✅ §A–I + ATTACK-TEST + NETTING + JUDGING | ✅ JUDGING + SECURITY + evidence tab | ✅ eval record | ✅ | ✅ ATTACK-TEST + security review | ✅ tx hashes in writeup | ✅ E2E claimed | ✅ ONCHAIN-EVIDENCE | — | not found |
+|  | Aevum Pay | Aevum Clearing House | Clerk | Parapet | Otto | PayWarden | Brake | Lamplight Escrow | AutoTasker Hub | x402-aevum | SurePay |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Focus | invoices + agents + netting + subscriptions | agent-payment netting (custodial ledger) | agent payments, adversarially evaluated | confirmation of payee | agent payments (ERC-4337 session keys) | AI payroll | payroll stop-payment | escrow | x402 data sales | HTTP-402 gate | payee-verified invoices |
+| Live public demo | ✅ aevum-pay.vercel.app | ✅ live clearing floor | ✅ approval page + judge sandbox | ✅ (demo data) | ✅ MCP server + open challenge | ✅ paywarden.me | ✅ app.brake.edycu.dev | — (video only) | ✅ Vercel + tunnel | — | not found |
+| Contract deployed | ✅ v1–v4 + subscriptions, source verified | ✅ (source not explorer-verified) | ✅ source-verified | ✅ source-verified | ✅ (page claim) | ✅ | ✅ | ✅ | ✅ (2 contracts) | — (blocked on gas) | ✅ (2 contracts, 30 Nov) |
+| Invoices + receipts | ✅ link + QR + receipt page | — (vouchers, no invoices) | ✅ invoice processing (160-invoice eval) | — ("decided, not built") | ✅ signed EIP-712 invoices | payslip NFT (payroll) | — | — | — | — | ✅ (claimed) |
+| Agent payments with spend limit + revoke | ✅ + allowlist + sub-agent delegation + guardian | ✅ session caps + strikes | ✅ + approval page | ✅ approval window | ✅ session keys + caps | propose-only + owner signs | veto-only (cancel) | escrow release | per-request x402 | — | unknown |
+| Human approval queue (threshold escalation) | ✅ v4: queue + re-checked rails, guardians cannot approve | — | ✅ approval page | ✅ 24h approval window | — | owner signs every line | — | — | — | — | unknown |
+| Confirmation of payee | ✅ v4: skeleton-unique names + 24h timelocked changes | — | extractor grounding | ✅ lookalikes + hash lock + timelock | identity-gated payees (no skeletons/timelock) | — | — | — | — | — | ✅ (claimed) |
+| Subscriptions | ✅ v4: human + agent-funded, atomic per-period invoices | — | — | — | — | recurring payroll runs | — | — | — | — | unknown |
+| ERC-8004 agent identity | ✅ v4: live registry binding (id 9) + MCP discovery | — | ✅ identity reads | — | identity gate (ERC-8004 not named) | — | — | — | — | — | unknown |
+| Gasless EIP-3009 | ✅ human + agent | ✅ deposits only | unknown | — (simulated only) | unknown | — | — | — | ✅ (x402 settle) | ✅ (not live) | unknown |
+| Netting / batch settlement | ✅ non-custodial netting (128-sets) + batch, balance 0 | ✅ multilateral netting inside a collateral ledger (holds funds) | — | — ("decided, not built") | — | batch payday | Multicall3 batch | — | batch charges | — | unknown |
+| Adversarial proof | ✅ 248 live attack txs refused (§F+§G+§J: 215 vs V4 + 324 genuine controls) + 255 tests (94 adversarial + fuzz 10k + invariants + v4 misuse suite) | ✅ 49 forge tests + invariants + Slither + live inject demo | ✅ 130/130 attack lines refused, 55/55 genuine paid (testnet eval) | ✅ 187 hostile attempts on-chain + 444 tests | ✅ 224 refused + 285 tests (164 unit + 121 fork) + 108-case injection eval, 0/46 paid | ✅ 71/71 attack txs refused + 138 tests | ✅ injection suite | E2E claimed | — | — | not found |
+| Demo video | ✅ 2:03, real testnet UI | — (live floor instead) | ✅ 3:01 | ✅ | unknown | ✅ 3:08 + 30 s cut | ✅ 3:00 YouTube | ✅ | unknown | unknown | not found |
+| On-chain evidence doc | ✅ §A–J + ATTACK-TEST + NETTING + JUDGING | ✅ JUDGING + SECURITY + evidence tab | ✅ eval record | ✅ | unknown | ✅ ATTACK-TEST + security review | ✅ tx hashes in writeup | ✅ E2E claimed | ✅ ONCHAIN-EVIDENCE | — | not found |
 
 Brake's idea is genuinely different and good — the agent gets the *cancel*,
 not a key that can pay (EIP-3009 `cancelAuthorization`), with a measured
@@ -242,7 +251,12 @@ both directly — a human approval queue whose approval re-runs every rail,
 skeleton-unique payee names with timelocked changes, and a 49-test misuse
 suite naming every refusal — while keeping the parts neither has:
 non-custodial netting at epoch scale, subscriptions, and the full
-invoice→receipt flow. Aevum Pay's core claim is unchanged: the merchant
+invoice→receipt flow. Otto (10 Dec) makes the strongest refused-count case
+— 224 refusals and 285 tests behind ERC-4337 session keys — and the V4
+campaign answers it on the same axis: 215/215 live attacks refused with
+324 genuine controls succeeding (§J, 248 combined with §F+§G), across
+surfaces Otto does not have (netting, subscriptions, approval queue,
+CoP skeletons with timelocked changes). Aevum Pay's core claim is unchanged: the merchant
 fixes the invoice terms on-chain, so an agent (hijacked or prompt-injected)
 cannot invent a payee or an amount; it can only settle real invoices at
 their exact amounts, inside its session rails — and when invoices form a
@@ -306,12 +320,14 @@ Design and honest limits: [docs/NETTING.md](docs/NETTING.md).
   `payAsAgentWithAuthorization`, and the owner can revoke instantly. A
   compromised agent can at most spend up to its remaining limit — and only
   on invoices, never arbitrary transfers.
-- **Proven, not claimed.** 17/17 live attack transactions refused on-chain
-  (2 Dec 2026), 64 adversarial Foundry tests (56 attack tests + honest-path
-  controls + fuzzers at 10,000 runs) and
+- **Proven, not claimed.** 248 live attack transactions refused on-chain
+  across V1–V4 (17/17 on 2 Dec 2026, 16/16 V2, 215/215 V4 on 10 Dec 2026
+  with 324 genuine controls succeeding), 64 adversarial Foundry tests
+  (56 attack tests + honest-path controls + fuzzers at 10,000 runs) and
   4 stateful invariants over 128,000 calls — including malleable-signature,
   cross-contract replay and reentrant-token attacks. Full record:
-  [docs/ATTACK-TEST.md](docs/ATTACK-TEST.md).
+  [docs/ATTACK-TEST.md](docs/ATTACK-TEST.md) ·
+  [ONCHAIN-EVIDENCE.md](ONCHAIN-EVIDENCE.md) §F/§G/§J.
 - **Netting consent is explicit and bounded.** Every net debtor signs an
   EIP-712 consent for the exact invoice set with a max debit and expiry;
   forged, expired, replayed or malleable consents revert, and a settlement

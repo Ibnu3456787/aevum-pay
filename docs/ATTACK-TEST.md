@@ -1,6 +1,6 @@
 # Attack test — AevumPay under fire
 
-Every claim in this document is reproducible. Two layers:
+Every claim in this document is reproducible. Three layers:
 
 1. **On-chain (live testnet, 2 Dec 2026):** 17 attack transactions fired at the
    *deployed* AevumPay contract `0x711DAF19FE981C46Ca05CaA8cDaea43136e17C13`
@@ -9,6 +9,19 @@ Every claim in this document is reproducible. Two layers:
    balance after the run: **0** (it never holds funds). Full machine-readable
    record: [`tools/testnet-attack-results.json`](../tools/testnet-attack-results.json);
    rerun with `node web/testnet-attack-suite.mjs`.
+1b. **V4 live attack campaign (10 Dec 2026):** 215 attack transactions fired
+   at the deployed AevumPayV4 `0x54f2eef29193f2d0d084e02961ca350fcd96a6a2` +
+   AevumSubscriptions `0x0b28340fb62882cd0724620d4440d20ed2e18ea7` across 13
+   categories (approval queue 41, confirmation-of-payee 39, core 26, agent
+   rails 25, subscriptions 25, netting 22, batch 11, delegation 6, gasless 5,
+   wiring 5, guardian 4, attestation 4, identity 2). **215/215 refused**
+   (mined status 0, named error decoded by block−1 replay), **324/324 genuine
+   controls succeeded**, both contracts' tUSD8 balances 0 after the run.
+   Combined with V1 (17/17) and V2 (16/16): **248 live refusals**. Full
+   record: [ONCHAIN-EVIDENCE.md](../ONCHAIN-EVIDENCE.md) §J +
+   [`tools/v4-attack-results.json`](../tools/v4-attack-results.json);
+   rerun with `node examples/v4-attack-campaign.mjs` (testnet only; needs
+   the demo keys, simulates before broadcast, throws if any attack succeeds).
 2. **Local adversarial suite (Foundry):** 56 dedicated attack tests + 7 fuzzers
    (10,000 runs each) + 4 stateful invariants over 128,000 handler calls, on
    top of the original 51 unit/fork tests. **116 tests total, 0 failures.**
@@ -116,6 +129,8 @@ forge test --match-path 'test/fork/*' --fork-url aevum   # 11 fork tests vs real
 FOUNDRY_FUZZ_RUNS=10000 forge test --match-test testFuzz # fuzzers at 10k runs
 cd .. && node web/testnet-attack-suite.mjs        # v1 live testnet attacks (needs deployer key)
 AEVUMPAY_V2=0xea545EB6131951670C311D16B4E08BEf52D86575 node examples/v2-testnet-evidence.mjs  # v2 flows + 16 live attacks
+node examples/v4-attack-campaign.mjs              # v4 live campaign: 215 attacks + genuine controls (needs demo keys)
+node examples/gen-section-j.mjs                   # regenerate §J evidence from the campaign record
 ```
 
 Test totals at this revision: **188 passing, 0 failing** — v1 116 (45 unit +

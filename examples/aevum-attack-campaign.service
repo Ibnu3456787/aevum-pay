@@ -1,0 +1,16 @@
+[Unit]
+Description=AevumPayV4 live attack campaign (QDay testnet 44005)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hatch/workspace/qday-aevum/aevum-pay/examples
+Environment=HOME=/home/hatch
+ExecStartPre=/bin/sh -c 'cp /home/hatch/workspace/qday-aevum/aevum-pay/tools/v4-attack-results.json /home/hatch/workspace/qday-aevum/v4-attack-results-prev-$(date +%%s).json 2>/dev/null || true'
+ExecStart=/usr/bin/node /home/hatch/workspace/qday-aevum/aevum-pay/examples/v4-attack-campaign.mjs
+StandardOutput=append:/home/hatch/workspace/qday-aevum/v4-attack-campaign-2026-12-10.log
+StandardError=append:/home/hatch/workspace/qday-aevum/v4-attack-campaign-2026-12-10.log
+
+[Install]
+WantedBy=multi-user.target

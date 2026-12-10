@@ -10,12 +10,12 @@
  * revert, then broadcast raw with an explicit gas limit so it mines as a
  * failed transaction anyone can open in the explorer. Testnet only.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { createPublicClient, http, parseAbi, parseEventLogs, encodeFunctionData, keccak256, decodeErrorResult } from "viem";
 import { privateKeyToAccount, generatePrivateKey } from "viem/accounts";
 
 const HOME = process.env.HOME;
-const RPC = "https://rpc-test.qday.info";
+const RPC = process.env.AEVUM_RPC || "https://rpc-test.qday.info";
 const TUSD8 = "0x456569838f1d43009A91ebA4263147Afd7233483";
 const GAS_PRICE = 2_000_000n;
 const deploy = JSON.parse(readFileSync(new URL("../tools/v4-deploy.json", import.meta.url), "utf8"));
@@ -36,6 +36,11 @@ const erc20 = parseAbi([
 const demo = JSON.parse(readFileSync(`${HOME}/workspace/qday-aevum/keys/v3-demo.json`, "utf8"));
 const sdk = JSON.parse(readFileSync(`${HOME}/workspace/qday-aevum/keys/sdk-examples.json`, "utf8"));
 const buyer = privateKeyToAccount(JSON.parse(readFileSync(`${HOME}/workspace/qday-aevum/keys/v4-funder.json`, "utf8")).private_key);
+// Persist stranger keys across runs so reruns do not re-fund fresh wallets.
+const strangerPath = `${HOME}/workspace/qday-aevum/keys/atk-strangers.json`;
+const strangerKeys = existsSync(strangerPath)
+  ? JSON.parse(readFileSync(strangerPath, "utf8"))
+  : (() => { const k = { stranger: generatePrivateKey(), stranger2: generatePrivateKey() }; writeFileSync(strangerPath, JSON.stringify(k), { mode: 0o600 }); return k; })();
 const A = {
   owner: privateKeyToAccount(demo.owner),
   agent: privateKeyToAccount(demo.agent),
@@ -48,8 +53,8 @@ const A = {
   partyB: privateKeyToAccount(sdk.partyB),
   partyC: privateKeyToAccount(sdk.partyC),
   partyD: privateKeyToAccount(sdk.partyD),
-  stranger: privateKeyToAccount(generatePrivateKey()),
-  stranger2: privateKeyToAccount(generatePrivateKey()),
+  stranger: privateKeyToAccount(strangerKeys.stranger),
+  stranger2: privateKeyToAccount(strangerKeys.stranger2),
 };
 
 const results = { contract: V4, subscriptions: SUBS, chainId: 44005, attacks: [], genuine: [], startedAt: new Date().toISOString() };
@@ -58,18 +63,43 @@ let attackN = 0;
 let genuineN = 0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+const TRANSIENT = /timed out|timeout|fetch failed|ECONN|socket|502|503|504|429|Invalid parameters/i;
+async function withRetry(fn, label) {
+  for (let i = 0; ; i++) {
+    try { return await fn(); }
+    catch (e) {
+      const m = `${e.shortMessage || ""} ${e.message || ""} ${e.details || ""}`;
+      if (/insufficient funds/i.test(m)) throw e;
+      if (/reverted/i.test(m)) throw e;
+      if (i >= 6 || !TRANSIENT.test(m)) throw e;
+      console.log(`retry ${label} (${i + 1}): ${m.slice(0, 80)}`);
+      await sleep(3000 * (i + 1));
+    }
+  }
+}
+
 async function broadcast(account, to, data, gas) {
-  const nonce = await pub.getTransactionCount({ address: account.address, blockTag: "pending" });
+  const nonce = await withRetry(() => pub.getTransactionCount({ address: account.address, blockTag: "pending" }), "nonce");
   const raw = await account.signTransaction({ to, data, gas, nonce, gasPrice: GAS_PRICE, chainId: 44005, type: "legacy" });
   const hash = keccak256(raw);
-  await pub.sendRawTransaction({ serializedTransaction: raw });
-  return pub.waitForTransactionReceipt({ hash, timeout: 240000 });
+  for (let i = 0; ; i++) {
+    try { await pub.sendRawTransaction({ serializedTransaction: raw }); break; }
+    catch (e) {
+      const m = `${e.shortMessage || ""} ${e.message || ""} ${e.details || ""}`;
+      if (/insufficient funds/i.test(m)) throw e;
+      if (/already known|already imported|nonce too low/i.test(m)) break;
+      if (i >= 6 || !TRANSIENT.test(m)) throw e;
+      await sleep(3000 * (i + 1));
+    }
+  }
+  return withRetry(() => pub.waitForTransactionReceipt({ hash, timeout: 240000 }), "receipt");
 }
 
 async function genuine(name, account, call, gasFloor = 400_000n) {
+  console.log(`genuine: ${name}`);
   const data = encodeFunctionData(call);
-  await pub.simulateContract({ ...call, account: account.address });
-  const est = await pub.estimateGas({ to: call.address, data, account: account.address });
+  await withRetry(() => pub.simulateContract({ ...call, account: account.address }), `simulate ${name}`);
+  const est = await withRetry(() => pub.estimateGas({ to: call.address, data, account: account.address }), `estimate ${name}`);
   const rc = await broadcast(account, call.address, data, est * 2n > gasFloor ? est * 2n : gasFloor);
   if (rc.status !== "success") throw new Error(`genuine tx reverted (${name}): ${rc.transactionHash}`);
   genuineN++;
@@ -92,7 +122,7 @@ async function attack(category, name, account, call, gas = 900_000n) {
   attackN++;
   let expected = "unknown";
   try {
-    await pub.simulateContract({ ...call, account: account.address });
+    await withRetry(() => pub.simulateContract({ ...call, account: account.address }), `attack-sim ${name}`);
     expected = "SIMULATION-SUCCEEDED";
   } catch (e) {
     expected = errorName(e, call.abi);
@@ -114,11 +144,11 @@ const T = (functionName, args) => ({ address: TUSD8, abi: erc20, functionName, a
 
 async function fund(account, tusd8Target = 20_000n) {
   const gas = await pub.getBalance({ address: account.address });
-  if (gas < 1_200_000_000_000_000n) {
-    const nonce = await pub.getTransactionCount({ address: buyer.address, blockTag: "pending" });
-    const raw = await buyer.signTransaction({ to: account.address, value: 1_200_000_000_000_000n - gas, gas: 60_000n, nonce, gasPrice: GAS_PRICE, chainId: 44005, type: "legacy" });
-    await pub.sendRawTransaction({ serializedTransaction: raw });
-    await pub.waitForTransactionReceipt({ hash: keccak256(raw) });
+  if (gas < 300_000_000_000_000n) {
+    const nonce = await withRetry(() => pub.getTransactionCount({ address: buyer.address, blockTag: "pending" }), "fund nonce");
+    const raw = await buyer.signTransaction({ to: account.address, value: 300_000_000_000_000n - gas, data: "0x", gas: 60_000n, nonce, gasPrice: GAS_PRICE, chainId: 44005, type: "legacy" });
+    await withRetry(async () => { try { return await pub.sendRawTransaction({ serializedTransaction: raw }); } catch (e) { if (/already known|already imported|nonce too low/i.test(`${e.shortMessage || ""} ${e.message || ""}`)) return keccak256(raw); throw e; } }, "fund send");
+    await withRetry(() => pub.waitForTransactionReceipt({ hash: keccak256(raw) }), "fund receipt");
   }
   const bal = await read(TUSD8, erc20, "balanceOf", [account.address]);
   if (bal < tusd8Target) await genuine(`fund ${account.address.slice(0, 8)}`, buyer, T("transfer", [account.address, tusd8Target - bal]));
@@ -149,7 +179,7 @@ async function signConsent(account, setHash, maxDebit, expiry, malleable = false
 
 async function main() {
   console.log(`attack campaign vs V4 ${V4}`);
-  for (const a of Object.values(A)) await fund(a);
+  for (const a of Object.values(A)) { if (typeof a === "function") continue; await fund(a); }
   await fund(A.owner, 80_000n);
   await fund(A.payer, 80_000n);
   for (const a of [A.owner, A.payer, A.partyA, A.partyB, A.partyC, A.partyD, A.merchant, A.merchant2]) {
@@ -159,7 +189,16 @@ async function main() {
   const now = () => BigInt(Math.floor(Date.now() / 1000));
 
   // ============ CoP attacks ============
-  await genuine("register name modtdoctor (already)", A.merchant, V("registerName", ["modtdoctor"])).catch(() => {});
+  // Restart state (10 Dec run 5 executed the matured name change live,
+  // tx 0x11dcc35e…): merchant is now "modtdoctor-pay", merchant2 is
+  // "globex" with a pending "newbrand" change, stranger owns "new_brand",
+  // and the "modtdoctor" skeleton is free. stranger2 grabs it first so
+  // every lookalike below is refused against a live registration.
+  if ((await read(V4, v4Abi, "nameOf", [A.stranger2.address])) !== "modtdoctor") {
+    await genuine("stranger2 grabs freed modtdoctor skeleton", A.stranger2, V("registerName", ["modtdoctor"]));
+  } else {
+    console.log("stranger2 already owns modtdoctor (prior partial run) — grab skipped");
+  }
   const lookalikes = ["m0dtd0ctor", "modtd0ctor", "modtdoct0r", "MODTDOCTOR", "ModtDoctor", "modt-doctor", "modt_doctor", "modt.doctor", "modt doctor", "m0dtd0ct0r", "modtd0ct0r", "m0dtdoct0r", "modtdoctor-", "-modtdoctor", "modtdoctor.", "modt..doctor", "modtdoctor__", "MODTDOCT0R", "modtdoctoR", "m0dt-d0ct0r"];
   for (const name of lookalikes) {
     await attack("cop", `lookalike name "${name}"`, A.stranger, V("registerName", [name]));
@@ -171,15 +210,20 @@ async function main() {
   await attack("cop", "empty name", A.stranger, V("registerName", [""]));
   await attack("cop", "33-byte name", A.stranger, V("registerName", ["a".repeat(33)]));
   await attack("cop", "execute change with none pending", A.stranger, V("executeNameChange", []));
-  // merchant has pending change to modtdoctor-pay (from evidence run)
-  await attack("cop", "execute name change before timelock", A.merchant, V("executeNameChange", []));
-  await attack("cop", "execute name change early (again)", A.merchant, V("executeNameChange", []));
-  await genuine("register globex", A.merchant2, V("registerName", ["globex"]));
+  // The matured timelock execution itself was proven live in run 5
+  // (tx 0x11dcc35e…); merchant now has nothing pending.
+  await attack("cop", "execute name change with none pending (after execution)", A.merchant, V("executeNameChange", []));
+  await attack("cop", "execute name change again (still none pending)", A.merchant, V("executeNameChange", []));
+  check((await read(V4, v4Abi, "nameOf", [A.merchant2.address])) === "globex", "merchant2 is globex (run 5)");
+  await attack("cop", "register taken globex by stranger2", A.stranger2, V("registerName", ["globex"]));
   await attack("cop", "change to taken skeleton gl0bex", A.merchant, V("registerName", ["gl0bex"]));
   await attack("cop", "change to taken exact globex", A.merchant, V("registerName", ["globex"]));
-  // skeleton grab during timelock: merchant2 requests change, stranger grabs skeleton first
-  await genuine("merchant2 requests newbrand", A.merchant2, V("registerName", ["newbrand"]));
-  await genuine("stranger grabs new_brand skeleton", A.stranger, V("registerName", ["new_brand"]));
+  // skeleton grab during timelock (run 5): merchant2's "newbrand" change
+  // is still pending inside its 24h timelock and stranger already owns
+  // the "new_brand" skeleton.
+  const [pendName] = await read(V4, v4Abi, "pendingNameChangeOf", [A.merchant2.address]);
+  check(pendName === "newbrand", "merchant2 pending newbrand (run 5)");
+  check((await read(V4, v4Abi, "nameOf", [A.stranger.address])) === "new_brand", "stranger owns new_brand (run 5)");
   await attack("cop", "execute change after skeleton grabbed", A.merchant2, V("executeNameChange", [])); // not ready yet (timelock) — still refused
   await attack("cop", "stranger executes merchant2 change", A.stranger, V("executeNameChange", []));
 
@@ -203,8 +247,8 @@ async function main() {
   await genuine("honest cancel inv2", A.merchant, V("cancelInvoice", [inv2]));
   await attack("core", "pay cancelled invoice", A.payer, V("pay", [inv2, 3_000n]));
   await attack("core", "cancel cancelled invoice", A.merchant, V("cancelInvoice", [inv2]));
-  const invExp = await mkInvoice(A.merchant, 1_000n, "core-exp", now() + 4n);
-  await sleep(6_000);
+  const invExp = await mkInvoice(A.merchant, 1_000n, "core-exp", now() + 25n);
+  await sleep(30_000);
   await attack("core", "pay expired invoice", A.payer, V("pay", [invExp, 1_000n]));
   await attack("core", "cancel expired invoice", A.merchant, V("cancelInvoice", [invExp]));
   await attack("core", "create zero-amount invoice", A.merchant, V("createInvoice", [0n, "zero", 0n]));
@@ -224,7 +268,7 @@ async function main() {
   // Clean up evidence-run agents (v4-helper / v4-sub) so registrations start fresh.
   for (const a of [A.sub, A.agent]) {
     const info = await read(V4, v4Abi, "agentOf", [a.address]);
-    if (info.active) await genuine(`cleanup revoke ${a.address.slice(0, 8)}`, A.owner, V("revokeAgent", [a.address]));
+    if (!info.revoked && info.owner !== "0x0000000000000000000000000000000000000000") await genuine(`cleanup revoke ${a.address.slice(0, 8)}`, A.owner, V("revokeAgent", [a.address]));
   }
   await genuine("register agent atk", A.owner, V("registerAgent", ["atk-agent", A.agent.address, 20_000n, expiry]));
   await attack("agent", "register duplicate agent", A.owner, V("registerAgent", ["atk-agent-2", A.agent.address, 1_000n, expiry]));
@@ -250,8 +294,8 @@ async function main() {
   await attack("agent", "setAgentPayee by stranger", A.stranger, V("setAgentPayee", [A.agent.address, A.stranger.address, true]));
   await attack("agent", "setAllowlistOnly by stranger", A.stranger, V("setAgentAllowlistOnly", [A.agent.address, false]));
   await genuine("allowlist off", A.owner, V("setAgentAllowlistOnly", [A.agent.address, false]));
-  const invAE = await mkInvoice(A.merchant, 1_000n, "agent-exp", now() + 4n);
-  await sleep(6_000);
+  const invAE = await mkInvoice(A.merchant, 1_000n, "agent-exp", now() + 25n);
+  await sleep(30_000);
   await attack("agent", "agent pays expired invoice", A.agent, V("payAsAgent", [invAE, A.agent.address]));
   const invAC = await mkInvoice(A.merchant, 1_000n, "agent-cancelled");
   await genuine("cancel agent-cancelled", A.merchant, V("cancelInvoice", [invAC]));
@@ -316,11 +360,21 @@ async function main() {
   const invS3 = await mkInvoice(A.merchant, 1_000n, "sub-3");
   await attack("delegation", "sub pays after parent killed", A.sub, V("payAsAgent", [invS3, A.sub.address]));
   await genuine("re-register agent 2", A.owner, V("registerAgent", ["atk-agent", A.agent.address, 50_000n, expiry]));
+  // Parent revoke blocks sub payments via the ancestor chain but does not
+  // clear the sub's registration record — revoke it explicitly first.
+  const subInfo = await read(V4, v4Abi, "agentOf", [A.sub.address]);
+  if (!subInfo.revoked && subInfo.owner !== "0x0000000000000000000000000000000000000000") {
+    await genuine("revoke sub record before re-register", A.owner, V("revokeAgent", [A.sub.address]));
+  }
   await genuine("re-register sub", A.owner, V("registerSubAgent", [A.agent.address, "atk-sub", A.sub.address, 30_000n, expiry]));
   // depth cap: chain sub->sub2->sub3->sub4->sub5 (depth 5 must fail)
   const chainAgents = [A.partyA, A.partyB, A.partyC, A.partyD];
   let parent = A.sub;
   for (let d = 1; d <= 3; d++) {
+    const dinfo = await read(V4, v4Abi, "agentOf", [chainAgents[d - 1].address]);
+    if (!dinfo.revoked && dinfo.owner !== "0x0000000000000000000000000000000000000000") {
+      await genuine(`revoke depth ${d + 1} record (prior run)`, A.owner, V("revokeAgent", [chainAgents[d - 1].address]));
+    }
     await genuine(`register depth ${d + 1}`, A.owner, V("registerSubAgent", [parent.address, `depth-${d}`, chainAgents[d - 1].address, 5_000n, expiry]));
     parent = chainAgents[d - 1];
   }
@@ -405,13 +459,20 @@ async function main() {
   const invQ6 = await mkInvoice(A.merchant, 5_000n, "appr-queue-6");
   const req6Rc = await genuine("agent requests 6", A.agent, V("requestAgentPayment", [invQ6, A.agent.address]));
   const [reqEv6] = parseEventLogs({ abi: v4Abi, logs: req6Rc.logs, eventName: "AgentPaymentRequested" });
-  await attack("approval", "cancel request by owner (not agent key)", A.owner, V("cancelAgentPaymentRequest", [reqEv6.args.requestId]));
+  // Cancel is owner-or-agent by design (_closeApproval ownerOnly=false):
+  // the owner cancelling is a fail-safe genuine control, not an attack.
+  await genuine("owner cancels request (owner-or-agent cancel by design)", A.owner, V("cancelAgentPaymentRequest", [reqEv6.args.requestId]));
+  await attack("approval", "approve owner-cancelled request", A.owner, V("approveAgentPayment", [reqEv6.args.requestId]));
+  await attack("approval", "agent cancels already-cancelled request", A.agent, V("cancelAgentPaymentRequest", [reqEv6.args.requestId]));
+  const invQ7 = await mkInvoice(A.merchant, 5_000n, "appr-queue-7");
+  const req7Rc = await genuine("agent requests 7", A.agent, V("requestAgentPayment", [invQ7, A.agent.address]));
+  const [reqEv7] = parseEventLogs({ abi: v4Abi, logs: req7Rc.logs, eventName: "AgentPaymentRequested" });
   await genuine("owner allowance to zero", A.owner, T("approve", [V4, 0n]));
-  await attack("approval", "approve with zero owner allowance", A.owner, V("approveAgentPayment", [reqEv6.args.requestId]));
+  await attack("approval", "approve with zero owner allowance", A.owner, V("approveAgentPayment", [reqEv7.args.requestId]));
   await genuine("owner allowance restore", A.owner, T("approve", [V4, 2n ** 256n - 1n]));
-  await genuine("agent cancels own request", A.agent, V("cancelAgentPaymentRequest", [reqEv6.args.requestId]));
-  await attack("approval", "approve cancelled request", A.owner, V("approveAgentPayment", [reqEv6.args.requestId]));
-  await attack("approval", "reject cancelled request", A.owner, V("rejectAgentPayment", [reqEv6.args.requestId]));
+  await genuine("agent cancels own request", A.agent, V("cancelAgentPaymentRequest", [reqEv7.args.requestId]));
+  await attack("approval", "approve cancelled request", A.owner, V("approveAgentPayment", [reqEv7.args.requestId]));
+  await attack("approval", "reject cancelled request", A.owner, V("rejectAgentPayment", [reqEv7.args.requestId]));
   for (const amt of [2_100n, 2_500n, 4_999n]) {
     const inv = await mkInvoice(A.merchant, amt, "appr-direct2");
     await attack("approval", `direct pay above auto limit (2) ${amt}`, A.agent, V("payAsAgent", [inv, A.agent.address]));
@@ -503,9 +564,9 @@ async function main() {
   const setHash5 = await read(V4, v4Abi, "netSetHash", [ids5, payers5]);
   await attack("netting", "consent signed by creditor not debtor", A.keeper(), V("settleNet", [ids5, payers5, [{ setHash: setHash5, maxDebit: 2_000n, expiry: exp2 }], [await signConsent(A.merchant, setHash5, 2_000n, exp2)]], 3_000_000n));
   await attack("netting", "settleNetAsAgent by owner not agent key", A.owner, V("settleNetAsAgent", [ids5, payers5, A.agent.address, [], []], 3_000_000n));
-  const net6a = await mkInvoice(A.merchant, 1_000n, "net6-exp", now() + 4n);
+  const net6a = await mkInvoice(A.merchant, 1_000n, "net6-exp", now() + 25n);
   const net6b = await mkInvoice(A.payer, 1_000n, "net6-b");
-  await sleep(6_000);
+  await sleep(30_000);
   await attack("netting", "settle with expired member", A.keeper(), V("settleNet", [[net6a, net6b], [A.payer.address, A.merchant.address], [], []], 3_000_000n));
 
   // ============ Subscriptions attacks ============
@@ -547,7 +608,7 @@ async function main() {
   const plan2Rc = await genuine("create plan atk 2", A.merchant, S("createPlan", [2_000n, 60n, "atk plan 2"]));
   const [planEv2] = parseEventLogs({ abi: subsAbi, logs: plan2Rc.logs, eventName: "PlanCreated" });
   await genuine("partyB approve exact", A.partyB, T("approve", [V4, 2_000n]));
-  const sub4Rc = await genuine("subscribe atk 4", A.partyB, S("subscribe", [plan2Ev.args.planId, 0]));
+  const sub4Rc = await genuine("subscribe atk 4", A.partyB, S("subscribe", [planEv2.args.planId, 0]));
   const [subEv4] = parseEventLogs({ abi: subsAbi, logs: sub4Rc.logs, eventName: "Subscribed" });
   await genuine("collect atk4 p1", A.keeper(), S("collectSubscription", [subEv4.args.subId]));
   await sleep(62_000);
@@ -570,7 +631,11 @@ async function main() {
   // subs extras
   const plan4Rc = await genuine("create plan atk 4 (big)", A.merchant, S("createPlan", [60_000n, 60n, "atk plan 4"]));
   const [planEv4] = parseEventLogs({ abi: subsAbi, logs: plan4Rc.logs, eventName: "PlanCreated" });
-  await attack("subs", "subscribeAsAgent above remaining limit", A.agent, S("subscribeAsAgent", [planEv4.args.planId, A.agent.address, 0]));
+  // Subscribe moves no money and does not check the spend limit; the
+  // limit is enforced atomically at collect time. Prove both halves.
+  const subBigRc = await genuine("agent subscribes above-limit plan (no money moves)", A.agent, S("subscribeAsAgent", [planEv4.args.planId, A.agent.address, 0]));
+  const [subBigEv] = parseEventLogs({ abi: subsAbi, logs: subBigRc.logs, eventName: "Subscribed" });
+  await attack("subs", "collect above-limit agent sub", A.keeper(), S("collectSubscription", [subBigEv.args.subId]));
   await genuine("partyC approve big", A.partyC, T("approve", [V4, 60_000n]));
   const sub6Rc = await genuine("partyC subscribes big plan", A.partyC, S("subscribe", [planEv4.args.planId, 0]));
   const [subEv6] = parseEventLogs({ abi: subsAbi, logs: sub6Rc.logs, eventName: "Subscribed" });
@@ -625,4 +690,4 @@ async function main() {
 function check(cond, msg) { if (!cond) throw new Error(`CHECK FAILED: ${msg}`); }
 A.keeper = () => A.partyD;
 
-main().catch((e) => { console.error("CAMPAIGN FAILED:", e.shortMessage || e.message); save(); process.exit(1); });
+main().catch((e) => { console.error("CAMPAIGN FAILED:", e.shortMessage || e.message); console.error("name:", e.name, "| details:", e.details, "| cause:", e.cause?.name, e.cause?.shortMessage, e.cause?.details); console.error((e.stack || "").split("\n").slice(0, 8).join("\n")); save(); process.exit(1); });

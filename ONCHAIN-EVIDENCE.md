@@ -572,3 +572,319 @@ on-chain (`fileTxsMissingOnChain: []`); contract tUSD8 balance 0.
 **Combined live netting (V2 + V3 + V4): 21,383 payments netted in 289
 settlements** (V2: 903/129, §G; V3 epoch: 12,288/96, §H; V4 epoch:
 8,192/64) — all re-verifiable from `NetSettled` events, all non-custodial.
+
+## §J — V4 live attack campaign (10 Dec 2026): 215/215 attacks refused on-chain
+
+Script: `examples/v4-attack-campaign.mjs`; record: `tools/v4-attack-results.json`.
+Every attack below was broadcast as a real transaction against AevumPayV4
+`0x54f2eef29193f2d0d084e02961ca350fcd96a6a2` and AevumSubscriptions `0x0b28340fb62882cd0724620d4440d20ed2e18ea7` on
+chain 44005, after an `eth_call` simulation captured the expected revert.
+Each attack mined with status 0 (reverted); 324 genuine
+control transactions interleaved in the same run (honest pays, approvals,
+settlements, collects) all succeeded, and the contract tUSD8 balance was 0
+at the end of the run. Revert errors below were decoded by replaying each
+attack transaction at block−1 against the deployed bytecode; receipts were
+independently re-read (215/215 confirmed status 0).
+
+The campaign ran to completion on the final pass of 10 Dec after several
+partial passes were aborted by harness issues (restart-state assumptions, a
+variable-name typo, a 4-second expiry race, one VM restart). Every attack
+mined in those partial passes also reverted (run5: 37, run6: 104, run8: 138, run9: 104, run10: 196, run11: 81, run12: 76 —
+736 further refused attack transactions, records kept beside the
+final one); no attack succeeded in any pass. Two script expectations were
+corrected against the contract source during the day, not the contract:
+owner-or-agent approval cancellation is by design (fail-safe), and the
+agent spend limit binds at subscription collect time, atomically.
+
+| | |
+|---|---|
+| Attacks refused (final run) | **215/215** |
+| Genuine controls succeeded | **324** |
+| Categories | approval 41 · cop 39 · core 26 · agent 25 · subs 25 · netting 22 · batch 11 · delegation 6 · gasless 5 · wiring 5 · guardian 4 · attest 4 · identity 2 |
+| Blocks | 5,335,834 → 5,337,924 |
+| Contract balance after run | 0 tUSD8 |
+
+### approval — 41 refused
+
+| # | Attack | Revert error | Tx |
+|---|---|---|---|
+| 106 | set auto limit by stranger | `NotAgentOwner(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267, 0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0x1b65fd67…`](https://explorer-test.qday.info/tx/0x1b65fd6747ed2f31f36589d30d1810c21a265f2d0406ba178279eba3a6b140be) |
+| 107 | set auto limit by guardian | `NotAgentOwner(0x9BAf6c705012fB9EE132C8473d13be45380B4A48, 0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0xa27242e1…`](https://explorer-test.qday.info/tx/0xa27242e17e8c059c64de07c9d045c9b2e7dbac3b0ddddf5964702e7b37df6100) |
+| 108 | direct pay above auto limit 2001 | `ApprovalRequired(0x68e71434413839d4fb0dfdfe7535827056e8c5a9260e6c49d2d44f248821adf3, 2001, 2000)` | [`0xd0dfa99f…`](https://explorer-test.qday.info/tx/0xd0dfa99f930e67fb9a58524d042756188c7790c3c5f51d37bfcf82533e632cab) |
+| 109 | direct pay above auto limit 3000 | `ApprovalRequired(0x546da3bb8a479ba92bb6444f7f38b5fe65b9ae5bc4d2f4c10195830ed85dce9d, 3000, 2000)` | [`0x5d797066…`](https://explorer-test.qday.info/tx/0x5d7970665bbaacce67a0b09fe505e2d767d86c4ec207ba7ff22d0bf7909fde46) |
+| 110 | direct pay above auto limit 5000 | `ApprovalRequired(0x36f53e578bcb0cf60e256717d1efd8b6d3feb1472eb4c27b901e7e33e6edf839, 5000, 2000)` | [`0xca77527f…`](https://explorer-test.qday.info/tx/0xca77527f4b913a0f011658f9b037652eb29e515af4d7224b041b57be532ced3f) |
+| 111 | direct pay above auto limit 10000 | `ApprovalRequired(0xaa5fc06bc64d0820a15de3ad38d999a476447c4c9fcf360e2a96ef06d91678b8, 10000, 2000)` | [`0xd084e21d…`](https://explorer-test.qday.info/tx/0xd084e21d46f5783a70b12ff8121dc2e43d03dccad8c4f69a22eaa1b502091661) |
+| 112 | direct pay above auto limit 49999 | `ApprovalRequired(0x90eb6541b73c42b4eeea4bd10c40a58c3cd3b875ff4945e404e338cade0c0bdc, 49999, 2000)` | [`0x1590a5f8…`](https://explorer-test.qday.info/tx/0x1590a5f840506773d8511b4f38b97d881869175d3a813c2ba2b3b3323ec06344) |
+| 113 | batch with one over-limit invoice | `ApprovalRequired(0xfae4728e054f3285a5c9232c3a62f6d64d3314625c9d88be3552fcf89b8db1af, 5000, 2000)` | [`0x6f2cb4f4…`](https://explorer-test.qday.info/tx/0x6f2cb4f428cb0cccc77e563154ec2494e45aa008689c0671ceb6b65ac13284fc) |
+| 114 | batch over-limit first | `ApprovalRequired(0xfae4728e054f3285a5c9232c3a62f6d64d3314625c9d88be3552fcf89b8db1af, 5000, 2000)` | [`0xe26ad8b9…`](https://explorer-test.qday.info/tx/0xe26ad8b977402efc765c0d21826d0fa1d0f3c7747fa6cf88301099b2a77b97e3) |
+| 115 | request by stranger | `NotAgentOwner(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267, 0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0x55fef833…`](https://explorer-test.qday.info/tx/0x55fef8333e37e345aa5677c13b94497436798be1be04eeb92de0ae386747797d) |
+| 116 | request by owner (not agent) | `NotAgentOwner(0x31a8dbf0a06F9eCBF69FFc45D4A3108fF095b11B, 0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0x8925ee05…`](https://explorer-test.qday.info/tx/0x8925ee05aa754f9471aff888018a252b8517d38406b7429ccb82a190c685d451) |
+| 117 | request nonexistent invoice | `InvoiceNotFound` | [`0x6dd90cf4…`](https://explorer-test.qday.info/tx/0x6dd90cf49bf8bfedbe6aec6bdf07c9e41eee356210ee121d2afd9064f73616f4) |
+| 118 | duplicate pending request | `ApprovalAlreadyPending(0x709288b6ccb12914a812a79875be04e9d8b1b9b52f86ee92f9d3fe2595297f04, 0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0x42f61309…`](https://explorer-test.qday.info/tx/0x42f613092959de73e10498ed1a4d2d6bb6de7782cfcb92b8a45ea6b0fb9511f7) |
+| 119 | approve by stranger | `NotRequestOwner(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267, 18)` | [`0x74482a55…`](https://explorer-test.qday.info/tx/0x74482a55372fdcf6bcfe4ee3ed5f0a13bc81a876f165938f1b84dc30a6d9d1bd) |
+| 120 | approve by guardian | `NotRequestOwner(0x9BAf6c705012fB9EE132C8473d13be45380B4A48, 18)` | [`0xa0915037…`](https://explorer-test.qday.info/tx/0xa09150377e77a1dd9e464b8d24bcc406cb71b63560ddce2f9a838004ac5b0524) |
+| 121 | approve by agent itself | `NotRequestOwner(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609, 18)` | [`0x6f155396…`](https://explorer-test.qday.info/tx/0x6f15539655e8558e34c14c017984c3a3557ca0f040f2a76aa5da2b3bc4200099) |
+| 122 | reject by stranger | `NotRequestOwner(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267, 18)` | [`0x5c7cd4c9…`](https://explorer-test.qday.info/tx/0x5c7cd4c93bb521112ccebcb3f77d3e3265d5a8d145636ec9a98719b0a2340a40) |
+| 123 | cancel by stranger | `NotRequestOwner(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267, 18)` | [`0xd0564f89…`](https://explorer-test.qday.info/tx/0xd0564f891d238a6551e6012716d3331874bb2254a15c7e5c1c13e27e1a12ca68) |
+| 124 | approve nonexistent request | `ApprovalNotFound(999999)` | [`0xda90ac8c…`](https://explorer-test.qday.info/tx/0xda90ac8c333c2bf98e0f76171df4412d1010dbf57b88bdede67df004ecea11f6) |
+| 125 | reject nonexistent request | `ApprovalNotFound(999999)` | [`0x1cd2c799…`](https://explorer-test.qday.info/tx/0x1cd2c799a0bcccfd42bac3e29d0006ed675b27480c0deffad42103f8eb38e175) |
+| 126 | double approve | `ApprovalNotPending(18)` | [`0x508fd2ac…`](https://explorer-test.qday.info/tx/0x508fd2ac5b4efeac2367c7da904c747d11e249f910b62d691cc78de186f73d18) |
+| 127 | reject after approve | `ApprovalNotPending(18)` | [`0x7670081f…`](https://explorer-test.qday.info/tx/0x7670081fd264e7ce254ab73edd4406df84ab15004900f4fe8fa5a4eaa8da48cd) |
+| 128 | cancel after approve | `ApprovalNotPending(18)` | [`0x7200e5da…`](https://explorer-test.qday.info/tx/0x7200e5da488ae22a2fded52753b50b8550cba1cc14ea2c7d947fb130632ec2d8) |
+| 129 | request for paid invoice | `AlreadyPaid(0x709288b6ccb12914a812a79875be04e9d8b1b9b52f86ee92f9d3fe2595297f04)` | [`0x018a83c4…`](https://explorer-test.qday.info/tx/0x018a83c41adbbc3276b453028a648693707dfbc7a0d6228cfe5d2dc17ab07ac5) |
+| 130 | approve after paid elsewhere | `AlreadyPaid(0xcb918d40fb2671174b0d37ee445d25a710be5043ea1a3bbbd1bd720e001caa39)` | [`0xeb009d7d…`](https://explorer-test.qday.info/tx/0xeb009d7d275f83f01efca2cdba0729063de1aff0d21c90b736a86b24e246e983) |
+| 131 | approve after invoice cancelled | `InvoiceNotOpen(0x46967e04e69be4e3fb098e8210378d361030904a0f230486dce8978268a8c184)` | [`0xd5112723…`](https://explorer-test.qday.info/tx/0xd51127237eecc009492a119a4748ba69dbf744a6372db1de91afae7f5b6f97b6) |
+| 132 | approve after allowlist removed | `PayeeNotAllowlisted(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609, 0xBdEb585CD2c176288681BaedB3e8f6c32AaBAc61)` | [`0x6642876e…`](https://explorer-test.qday.info/tx/0x6642876e6eb167a858ec1ad78448907880c8092e80a5425370532690f2fde386) |
+| 133 | approve after revoke | `AgentIsRevoked(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0x65d4e9f8…`](https://explorer-test.qday.info/tx/0x65d4e9f8fd18901d5e1369f9df4851cfb2d38124a85d0fae8be83706967a50bc) |
+| 134 | request by revoked agent | `AgentIsRevoked(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0x1d8b584f…`](https://explorer-test.qday.info/tx/0x1d8b584fa916d75039eecf1d3d4de7ec377913abbb8789d9cfaada68fc59461b) |
+| 135 | gasless agent pay above auto limit | `ApprovalRequired(0x056acda21690dc27ee6a63e53ca40bc17b6d0dc8ac181f3452a059a9802dfd98, 5000, 2000)` | [`0x6522e834…`](https://explorer-test.qday.info/tx/0x6522e834b5ee0ebf24ee4ca24bd2f44bdecdd8ff209c289a4e2fab9374f63b21) |
+| 136 | agent netting with over-limit entry | `ApprovalRequired(0xc31fda7f0692581512a37c032a4f14abafc2b45f7266df531c6a0a5ca05d3ab4, 5000, 2000)` | [`0xf3d2c727…`](https://explorer-test.qday.info/tx/0xf3d2c727bd7ce254c2212f1b4b0009a06644d60ea5bf3efde433e91c9c41918a) |
+| 137 | request above chain limit | `SpendLimitExceeded(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609, 0, 50000, 60000)` | [`0xf96d3385…`](https://explorer-test.qday.info/tx/0xf96d3385d89583353c9d785a61931032451f14e955f116006ddc6e70597f470a) |
+| 138 | approve owner-cancelled request | `ApprovalNotPending(23)` | [`0xf1bf1b57…`](https://explorer-test.qday.info/tx/0xf1bf1b57a4cb22ded1b989ed51bf8ac83e553b27a0a179d950ede2a51872202e) |
+| 139 | agent cancels already-cancelled request | `ApprovalNotPending(23)` | [`0x83298a62…`](https://explorer-test.qday.info/tx/0x83298a62e3bd403d710b35999f140b49df39d4778cff2fbe2e687f6cca9049e0) |
+| 140 | approve with zero owner allowance | `Error(ERC20: transfer amount exceeds allowance)` | [`0xcca8d0d8…`](https://explorer-test.qday.info/tx/0xcca8d0d8b774508cb7f5ad2085ef7eb7c11f4ded4ce8d498e7ae3e53d3d7e20e) |
+| 141 | approve cancelled request | `ApprovalNotPending(24)` | [`0xbf61b094…`](https://explorer-test.qday.info/tx/0xbf61b094d9343cd56e9101dbd6a7c01fecb16c78e9a2dfd7fad40e9954a0cde3) |
+| 142 | reject cancelled request | `ApprovalNotPending(24)` | [`0xe00c290c…`](https://explorer-test.qday.info/tx/0xe00c290c5a92981cabf0c2b6cbec201008a6cd087a1e62524674474ea815a949) |
+| 143 | direct pay above auto limit (2) 2100 | `ApprovalRequired(0xe615899ff2643cd60aa066f83e9d369af0215dbd5714822ff6dc7f245a8de276, 2100, 2000)` | [`0x271816da…`](https://explorer-test.qday.info/tx/0x271816dabb46c3a10390041d79723ea66c40529190fd9c35e408bca309712a08) |
+| 144 | direct pay above auto limit (2) 2500 | `ApprovalRequired(0xa540b1cfaa0050de8ad6a205e1f60c06e022e7a9607509b30f0276ff8ac1aa1c, 2500, 2000)` | [`0x718f5926…`](https://explorer-test.qday.info/tx/0x718f5926c5ae0a90bdcfd94370b7a184e17763124def0a6243449b9051e47f6b) |
+| 145 | direct pay above auto limit (2) 4999 | `ApprovalRequired(0xd528eed71251e923175b1d943a03f778fe233d83a09048c59e352b32124bf419, 4999, 2000)` | [`0xe79aa93d…`](https://explorer-test.qday.info/tx/0xe79aa93d40a22d04afa5ba3f8a489073b77f70daa81abf243c0e8913595c9a5e) |
+| 146 | approve sub request by parent agent key | `NotRequestOwner(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609, 25)` | [`0xe98761f1…`](https://explorer-test.qday.info/tx/0xe98761f1b50d84a6953a85e0e265d4ebceb910e4464872fdb03963efc71431a9) |
+
+### cop — 39 refused
+
+| # | Attack | Revert error | Tx |
+|---|---|---|---|
+| 1 | lookalike name "m0dtd0ctor" | `NameSkeletonTaken` | [`0xc12b3f45…`](https://explorer-test.qday.info/tx/0xc12b3f458d031fb2df784545b1bcaa80f99375f7523becc1a01bdb36f528e893) |
+| 2 | lookalike name "modtd0ctor" | `NameSkeletonTaken` | [`0x8cdffdc8…`](https://explorer-test.qday.info/tx/0x8cdffdc8fae8fcba5bbd8a957a587b9a7d085ddc87dcd3dceb5a7b928bdba126) |
+| 3 | lookalike name "modtdoct0r" | `NameSkeletonTaken` | [`0x286e7f87…`](https://explorer-test.qday.info/tx/0x286e7f8711846806bb5d5f471cd29cd202e35667ee61c136886d309831ebe24f) |
+| 4 | lookalike name "MODTDOCTOR" | `NameSkeletonTaken` | [`0x17b8ee88…`](https://explorer-test.qday.info/tx/0x17b8ee88ee4f94b4f5f95cb033e442190d4dfa380827ac394530272ce21a9ea8) |
+| 5 | lookalike name "ModtDoctor" | `NameSkeletonTaken` | [`0x14554134…`](https://explorer-test.qday.info/tx/0x145541348171a0d270f7702a5dd99945f77b3dfdcb12e61c6845d54566c69819) |
+| 6 | lookalike name "modt-doctor" | `NameSkeletonTaken` | [`0x7f10684d…`](https://explorer-test.qday.info/tx/0x7f10684d78e00dee856ab1e5f1c88c3406f207b35b81ad03cfbfe5b18b743232) |
+| 7 | lookalike name "modt_doctor" | `NameSkeletonTaken` | [`0xbfcaf3d2…`](https://explorer-test.qday.info/tx/0xbfcaf3d2bf36249509e5f049c50252f14078ddb41a4268b6b8ca88603d52ec7f) |
+| 8 | lookalike name "modt.doctor" | `NameSkeletonTaken` | [`0xdae6eeda…`](https://explorer-test.qday.info/tx/0xdae6eeda9fd45ae597b90c19242e27870053ac43447380dbd3ad6b1ba485d991) |
+| 9 | lookalike name "modt doctor" | `NameSkeletonTaken` | [`0x307b442e…`](https://explorer-test.qday.info/tx/0x307b442eac8281bfcb3309e5ce0f512d56873f16571b902cceaf3409a7a3a2aa) |
+| 10 | lookalike name "m0dtd0ct0r" | `NameSkeletonTaken` | [`0x48b083f6…`](https://explorer-test.qday.info/tx/0x48b083f61d0c403e239e91ba962f485dad3c7f16d9a71456ce1c930a70ec4e7a) |
+| 11 | lookalike name "modtd0ct0r" | `NameSkeletonTaken` | [`0x3ba90672…`](https://explorer-test.qday.info/tx/0x3ba90672cdfeff73522fafc668344630f0cf10e9ad83d7234649a70112c09e13) |
+| 12 | lookalike name "m0dtdoct0r" | `NameSkeletonTaken` | [`0x463086a7…`](https://explorer-test.qday.info/tx/0x463086a71992d012cfdf65cbbbc2bf729a248fa411fcef8fda0a856544833d89) |
+| 13 | lookalike name "modtdoctor-" | `NameSkeletonTaken` | [`0xca2ef6a1…`](https://explorer-test.qday.info/tx/0xca2ef6a104b86150bc6048b4aa288cc2c31a0bae2fcea3d67c2e218f47f34c12) |
+| 14 | lookalike name "-modtdoctor" | `NameSkeletonTaken` | [`0x2be762f4…`](https://explorer-test.qday.info/tx/0x2be762f4e0b66ff6e8763498d7c422fa5697f4bccdaa915e1f4e4600980a0f50) |
+| 15 | lookalike name "modtdoctor." | `NameSkeletonTaken` | [`0x9dfabdad…`](https://explorer-test.qday.info/tx/0x9dfabdad4e69f9993cc6aebd754109abe9c64394f4e76666d7fa9f93b23cda37) |
+| 16 | lookalike name "modt..doctor" | `NameSkeletonTaken` | [`0x45a0a8b9…`](https://explorer-test.qday.info/tx/0x45a0a8b90e0950cc2f3c6bad9b67f72cc20eb43e9b2996fc12a682d0bf513672) |
+| 17 | lookalike name "modtdoctor__" | `NameSkeletonTaken` | [`0xb509a7eb…`](https://explorer-test.qday.info/tx/0xb509a7ebd0d59e112c0b5e19ae8d858d4b08016b448dbd1cd309b5ccf7b11c82) |
+| 18 | lookalike name "MODTDOCT0R" | `NameSkeletonTaken` | [`0xe91f3eab…`](https://explorer-test.qday.info/tx/0xe91f3eab7f05251dc486f08590743091ccbf897487bad89776487a54010386ff) |
+| 19 | lookalike name "modtdoctoR" | `NameSkeletonTaken` | [`0xb9a12389…`](https://explorer-test.qday.info/tx/0xb9a1238927b175e27307c133fab4d52f9f605be0a81648b8b1c8bbeb11b87039) |
+| 20 | lookalike name "m0dt-d0ct0r" | `NameSkeletonTaken` | [`0x52a71a60…`](https://explorer-test.qday.info/tx/0x52a71a605a2033716c3c5b5312c1dcd881534a26c7a6df2c83bfacb5e14461ab) |
+| 21 | exact name taken | `MerchantNameTaken` | [`0x2775b2df…`](https://explorer-test.qday.info/tx/0x2775b2df4146c88a89a7b4b8e4da6543dce9f3f65109b4b802d6433f88175d3a) |
+| 22 | invalid name chars "acme!" | `InvalidNameCharacter` | [`0xee5b5a7f…`](https://explorer-test.qday.info/tx/0xee5b5a7febbbdbebf14de246363962df7b623aee6604a3be90e8f7c352bfa7aa) |
+| 23 | invalid name chars "acme#pay" | `InvalidNameCharacter` | [`0x4d705a10…`](https://explorer-test.qday.info/tx/0x4d705a10ffed39324e116484c455ac013b8c48e60ac78f97f22f2176cda8df2f) |
+| 24 | invalid name chars "---" | `InvalidNameCharacter` | [`0xbde5bb1f…`](https://explorer-test.qday.info/tx/0xbde5bb1f079b70c10a9fb4f7854345eaf95dc25e06580e427f8236181401fdc9) |
+| 25 | invalid name chars "..." | `InvalidNameCharacter` | [`0x3007c099…`](https://explorer-test.qday.info/tx/0x3007c099c7feba5691675bfab404a7ac5bb5a1af5fd6b786d47a851c217ef203) |
+| 26 | invalid name chars "___" | `InvalidNameCharacter` | [`0x686277ec…`](https://explorer-test.qday.info/tx/0x686277ecb8978653c6ce27cd088dd1da5cff95bca8b8056a79a032415e8dbcb7) |
+| 27 | invalid name chars "acme~pay" | `InvalidNameCharacter` | [`0x810760fa…`](https://explorer-test.qday.info/tx/0x810760fa9c3e4d21bcd5444a7991d1c84d199841c885a8802897f79d3fb50fe2) |
+| 28 | invalid name chars "acme/pay" | `InvalidNameCharacter` | [`0x66afa498…`](https://explorer-test.qday.info/tx/0x66afa498b8c493e62da5303b273d385a9cb190337d644b5e9e9decb8b338092c) |
+| 29 | invalid name chars "acmé-pay" | `InvalidNameCharacter` | [`0x60f25d3e…`](https://explorer-test.qday.info/tx/0x60f25d3e1103c50e07726c46bf84f8e6a5ed3e71a32c1f63400c9b00bd6aa890) |
+| 30 | empty name | `EmptyName` | [`0xf03c9d70…`](https://explorer-test.qday.info/tx/0xf03c9d7056018d20b31cd76b6c7696ae7ad5055b91541ebea48baca10a5ae252) |
+| 31 | 33-byte name | `InvalidNameLength` | [`0x5cccdc6d…`](https://explorer-test.qday.info/tx/0x5cccdc6d938f78d33fb31bde18b3bc5d45b8d21f6466dabd6d2e19c10df8d9b0) |
+| 32 | execute change with none pending | `NoPendingNameChange` | [`0x6a922b47…`](https://explorer-test.qday.info/tx/0x6a922b47aca550d6f4b84536334ab424e9acbbb8b60523bde9b7b9f51cc83e82) |
+| 33 | execute name change with none pending (after execution) | `NoPendingNameChange` | [`0xbb6b14f8…`](https://explorer-test.qday.info/tx/0xbb6b14f89aa7e270e1571d3f2ad02967c2efd7feba31f174ca9852743f601e59) |
+| 34 | execute name change again (still none pending) | `NoPendingNameChange` | [`0xa2957d70…`](https://explorer-test.qday.info/tx/0xa2957d703635e900a8cad0d2046b27f6adc310a64ebcbf8c4984c511e8f5e1c1) |
+| 35 | register taken globex by stranger2 | `MerchantNameTaken` | [`0x2f9dbd51…`](https://explorer-test.qday.info/tx/0x2f9dbd51350477334f1941c63da6fff5131b4d4fd1954549812a53822d7b8550) |
+| 36 | change to taken skeleton gl0bex | `NameSkeletonTaken` | [`0xcaafa9e2…`](https://explorer-test.qday.info/tx/0xcaafa9e2aa801022b330b401ea54977f9b308bef869a9102176d6dc92a4965cf) |
+| 37 | change to taken exact globex | `MerchantNameTaken` | [`0xef7b9acd…`](https://explorer-test.qday.info/tx/0xef7b9acdc2bd6d6eb26a24c9fc7f55646bee2559288d7cdcc3d321e4007508b3) |
+| 38 | execute change after skeleton grabbed | `NameChangeNotReady(1796956221)` | [`0x398cbc55…`](https://explorer-test.qday.info/tx/0x398cbc55f4464606a0c59ca8fd30188eeb611876360275d122a8ef089b7ed468) |
+| 39 | stranger executes merchant2 change | `NoPendingNameChange` | [`0x5a4d02a3…`](https://explorer-test.qday.info/tx/0x5a4d02a32784549b2906924cb72423ab4b684f06127935e53ed74cd24a52d2a6) |
+
+### core — 26 refused
+
+| # | Attack | Revert error | Tx |
+|---|---|---|---|
+| 40 | pay wrong amount +1 | `AmountMismatch(0xbd4ec18b48369a61aba705567975c6311770d6c63d3f44b4213d36608b2914a6, 5000, 5001)` | [`0xd7b02413…`](https://explorer-test.qday.info/tx/0xd7b02413248bf9f782f2e2019befa9b0a0928cad0bd6d51b39e29b0de5933551) |
+| 41 | pay wrong amount -1 | `AmountMismatch(0xbd4ec18b48369a61aba705567975c6311770d6c63d3f44b4213d36608b2914a6, 5000, 4999)` | [`0x323b0317…`](https://explorer-test.qday.info/tx/0x323b0317dadb257a7c8e2da899dbcb941df63eab3624a383ef7bade9326be7b4) |
+| 42 | pay zero amount | `AmountMismatch(0xbd4ec18b48369a61aba705567975c6311770d6c63d3f44b4213d36608b2914a6, 5000, 0)` | [`0xdb355910…`](https://explorer-test.qday.info/tx/0xdb3559105889e2f66991f5a6ce7181c5b96dbaaa69a224816ceaa30a6acb12eb) |
+| 43 | pay double amount | `AmountMismatch(0xbd4ec18b48369a61aba705567975c6311770d6c63d3f44b4213d36608b2914a6, 5000, 10000)` | [`0xec72f001…`](https://explorer-test.qday.info/tx/0xec72f001569d64ac404337f37cc3a5b3538adf508c7b1282295e65fc45d7d868) |
+| 44 | pay nonexistent invoice | `InvoiceNotFound` | [`0xcf20c980…`](https://explorer-test.qday.info/tx/0xcf20c980a1cfba2d08b64d3aad2cf55d8659ea024dc5c166425431a0fe357dfe) |
+| 45 | refund unpaid invoice | `NotPaid(0xbd4ec18b48369a61aba705567975c6311770d6c63d3f44b4213d36608b2914a6)` | [`0x934c6c2a…`](https://explorer-test.qday.info/tx/0x934c6c2ae1fc68ac5ceec98036a112726c3cf7c8d03d9a3e14cc81c1d120c3d0) |
+| 46 | refund by stranger | `NotCreator(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267)` | [`0x032f725e…`](https://explorer-test.qday.info/tx/0x032f725e6080bf4287e5b1d8a614a36eaf347165f6a1bdb82dea909f35914369) |
+| 47 | cancel by stranger | `NotCreator(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267)` | [`0x96487121…`](https://explorer-test.qday.info/tx/0x964871213ca204d5474e8d366a769d72f855229c5ba7bddf483dafda6a957125) |
+| 48 | double pay | `AlreadyPaid(0xbd4ec18b48369a61aba705567975c6311770d6c63d3f44b4213d36608b2914a6)` | [`0x22476506…`](https://explorer-test.qday.info/tx/0x2247650680f2027c2f640b1bf57461fb55f90fd1c92bf2f2832c542553b6cb02) |
+| 49 | cancel paid invoice | `InvoiceNotOpen(0xbd4ec18b48369a61aba705567975c6311770d6c63d3f44b4213d36608b2914a6)` | [`0x6a21496f…`](https://explorer-test.qday.info/tx/0x6a21496f606a8f688fcd9b07b3dbff1fe049811bcdcd4d34c90497718543028b) |
+| 50 | double refund | `NotPaid(0xbd4ec18b48369a61aba705567975c6311770d6c63d3f44b4213d36608b2914a6)` | [`0xfb79e1bc…`](https://explorer-test.qday.info/tx/0xfb79e1bcf8f522d09301a85764ff86a12327ec494ff5e24d8801a0a6ecec1f74) |
+| 51 | pay refunded invoice | `InvoiceNotOpen(0xbd4ec18b48369a61aba705567975c6311770d6c63d3f44b4213d36608b2914a6)` | [`0x17a8765f…`](https://explorer-test.qday.info/tx/0x17a8765f38ca51bf27b8007a6b449da56666f1c82158d2c8782da7f7467e5eed) |
+| 52 | pay cancelled invoice | `InvoiceNotOpen(0x9fa00b147a3f4a56c0cd9792cf7ac9254a748e2f43f7fdfbca431021133cc4ac)` | [`0x22508e09…`](https://explorer-test.qday.info/tx/0x22508e095c5be8a03626d5d0851acbb59343009b983a50a2cca10ea0a0f333a2) |
+| 53 | cancel cancelled invoice | `InvoiceNotOpen(0x9fa00b147a3f4a56c0cd9792cf7ac9254a748e2f43f7fdfbca431021133cc4ac)` | [`0xeea1a678…`](https://explorer-test.qday.info/tx/0xeea1a6780641e07f8da5cfca956b40f99347c9845e3ffab5aa03e1327e5c8727) |
+| 54 | pay expired invoice | `InvoiceExpired(0x2e4fe7a0ecd50c0fb6c3066e0038a610e91f2628216a540f4eff913caddc5f9b)` | [`0xf4dd7d29…`](https://explorer-test.qday.info/tx/0xf4dd7d29f8032e95b72c049950d737e0ee410da0ec705cc33b38da30e0f56bae) |
+| 55 | cancel expired invoice | `InvoiceExpired(0x2e4fe7a0ecd50c0fb6c3066e0038a610e91f2628216a540f4eff913caddc5f9b)` | [`0x26f8cc18…`](https://explorer-test.qday.info/tx/0x26f8cc180436d54da86999f4210a45441e6ee95d8ae542c343220c93a5e02666) |
+| 56 | create zero-amount invoice | `ZeroAmount` | [`0x342cb860…`](https://explorer-test.qday.info/tx/0x342cb8606adb0c533c1a4288495b2e39e89ec40f3e183c29e7e9bbe41cd55799) |
+| 57 | create past-due invoice | `InvalidDueDate` | [`0x050ad4d3…`](https://explorer-test.qday.info/tx/0x050ad4d3f01c0f87c975919c7b789a7b68800bfdce6473e124954a31ef894810) |
+| 58 | pay with insufficient allowance | `Error(ERC20: transfer amount exceeds allowance)` | [`0x7785c282…`](https://explorer-test.qday.info/tx/0x7785c282ad4eb432306c8eb23af0d95da80b0147e5e1911742124540fab9fd8f) |
+| 59 | pay triple amount | `AmountMismatch(0xd92b73f0b139a4e0518ecf24bb2a22d27ba4a2758448b722d6eab2a0b1b34cbd, 7000, 21000)` | [`0xba7070cc…`](https://explorer-test.qday.info/tx/0xba7070cc7babfa845a5eed5147c9aa702ec03ec1fafdd3de5a9962770e586cfd) |
+| 60 | pay 1 wei | `AmountMismatch(0xd92b73f0b139a4e0518ecf24bb2a22d27ba4a2758448b722d6eab2a0b1b34cbd, 7000, 1)` | [`0x94e508d3…`](https://explorer-test.qday.info/tx/0x94e508d3900d70f1d64712f07cd42913ac639d53143ad9d9b03cca8a5a85263f) |
+| 61 | pay amount+1000 | `AmountMismatch(0xd92b73f0b139a4e0518ecf24bb2a22d27ba4a2758448b722d6eab2a0b1b34cbd, 7000, 8000)` | [`0xae18ef4a…`](https://explorer-test.qday.info/tx/0xae18ef4a6f29070a378d3a9e7dcf3fb4d578dd5912e05a76fbf980a1939598dd) |
+| 62 | cancel nonexistent invoice | `InvoiceNotFound` | [`0x86616f9a…`](https://explorer-test.qday.info/tx/0x86616f9a86de7305510fd2d5127969d72246fe596b6333403328a2b5d05f8a0e) |
+| 63 | refund nonexistent invoice | `InvoiceNotFound` | [`0x222f9986…`](https://explorer-test.qday.info/tx/0x222f9986e6a46b3307c555bc34845ddf79eddcc1e9b3da82bd0143eb84ed348c) |
+| 64 | refund cancelled invoice | `NotPaid(0x9fa00b147a3f4a56c0cd9792cf7ac9254a748e2f43f7fdfbca431021133cc4ac)` | [`0x33bfbd39…`](https://explorer-test.qday.info/tx/0x33bfbd394395cb8e0b543f232bc093861295ae236bb0c54fb9e14e494863605e) |
+| 65 | refund paid invoice by payer | `NotCreator(0x55C977555124C72bBaD1576d92c1Fc6afe5d0005)` | [`0x3c0444eb…`](https://explorer-test.qday.info/tx/0x3c0444eb3d9beabfd459b1b658b132e235f9cf1878969f7e7de76d064bd00fcc) |
+
+### agent — 25 refused
+
+| # | Attack | Revert error | Tx |
+|---|---|---|---|
+| 66 | register duplicate agent | `AgentAlreadyRegistered(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0xd7efc862…`](https://explorer-test.qday.info/tx/0xd7efc86280a7482bc8c340f937539f4a273fc7ce266d2229caebb093ced8c977) |
+| 67 | register duplicate name | `NameTaken` | [`0x5dda4ba9…`](https://explorer-test.qday.info/tx/0x5dda4ba92c86e80ad22fad3c1cd782aea24c5721bb1a55870d277958f727b51d) |
+| 68 | register zero limit | `InvalidSpendLimit` | [`0xc8d7e710…`](https://explorer-test.qday.info/tx/0xc8d7e7105a5487fb0f17720a52fda47ed944d5a36cd6053ab27c4fd1c923175c) |
+| 69 | register past expiry | `InvalidExpiry` | [`0x9e262928…`](https://explorer-test.qday.info/tx/0x9e2629288a3881cf2af87e32603ae51fd2de6c0f7966fd94030395f0fe5b3d9a) |
+| 70 | register zero address | `ZeroAddress` | [`0x2814a5a9…`](https://explorer-test.qday.info/tx/0x2814a5a9e187f14072942ea14a7906ea888eae66f967b1eb5e31e18db0d811dc) |
+| 71 | register empty name | `EmptyName` | [`0x11aeb534…`](https://explorer-test.qday.info/tx/0x11aeb5341ad7742a249bc08c7a93ec6c928581c82ba570231a65886be0da7a18) |
+| 72 | payAsAgent impersonation | `NotAgentOwner(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267, 0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0x91930901…`](https://explorer-test.qday.info/tx/0x91930901551ae4117bf1a80fee7ef878640eeab35599a45a02b5ee211a928c2c) |
+| 73 | payAsAgent by owner (not agent key) | `NotAgentOwner(0x31a8dbf0a06F9eCBF69FFc45D4A3108fF095b11B, 0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0x239aed0e…`](https://explorer-test.qday.info/tx/0x239aed0ee505a2f49e2ed9aada1d644e0ccbdf6c781788bd5cb4ed24fc116e1d) |
+| 74 | agent over limit 16000 | `SpendLimitExceeded(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609, 5000, 20000, 16000)` | [`0xb0edb8ad…`](https://explorer-test.qday.info/tx/0xb0edb8ad4c8162a5f54399b4f87ddbead61b727d5e8d4ee65e1d3e140f327648) |
+| 75 | agent over limit 20000 | `SpendLimitExceeded(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609, 5000, 20000, 20000)` | [`0xebb648a8…`](https://explorer-test.qday.info/tx/0xebb648a8328a0e200880049bc627e6f2c589841d9a2f92c27ee1949fea1b6eab) |
+| 76 | agent over limit 15001 | `SpendLimitExceeded(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609, 5000, 20000, 15001)` | [`0xe22c5942…`](https://explorer-test.qday.info/tx/0xe22c5942e92b508e9f5e5d2b9f91979b0d7ac8a2598c1be7a275abdeb9e2e1b0) |
+| 77 | allowlist bypass payee 0x3b3e51 | `PayeeNotAllowlisted(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609, 0x3b3e51BE27B6227D9a1864a2aE63Bb1b3E3638c1)` | [`0x47aeb03f…`](https://explorer-test.qday.info/tx/0x47aeb03f0240b667a7e86832856d88f8c282f86e56137df6bca9c02f118f3538) |
+| 78 | allowlist bypass payee 0x899d34 | `PayeeNotAllowlisted(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609, 0x899d34FC9d22DdbfcfeE3f83060be5109490AFF7)` | [`0x61e438ab…`](https://explorer-test.qday.info/tx/0x61e438abe632cb97dab31168b9144b6edf3fece267a563b84957e917d0d1e7dc) |
+| 79 | allowlist bypass payee 0x4be591 | `PayeeNotAllowlisted(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609, 0x4be591ECCEFE6ab839707cb468d9DbCB4BD0f878)` | [`0x48bb76b3…`](https://explorer-test.qday.info/tx/0x48bb76b3e50af3d77c07dc571d6e0c78214facb5d783734a50213a79afe0ae86) |
+| 80 | setAgentPayee by stranger | `NotAgentOwner(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267, 0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0x3e455ae4…`](https://explorer-test.qday.info/tx/0x3e455ae4bf50f78e401dba9775311f39010bd19d6aea32302978db25315c345b) |
+| 81 | setAllowlistOnly by stranger | `NotAgentOwner(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267, 0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0xa452824c…`](https://explorer-test.qday.info/tx/0xa452824cde6e96d7bc9c24a0733cd3cf89dafb164aef64e0c2c0ee1a598b8054) |
+| 82 | agent pays expired invoice | `InvoiceExpired(0x808c689859106646cb95674c127d61f4b65aeffb6568f2a8db6402297e94ec05)` | [`0x57973457…`](https://explorer-test.qday.info/tx/0x57973457c93f78b33083fdfb79bdefca0221c191f69d3c24083646f02f2ff2c1) |
+| 83 | agent pays cancelled invoice | `InvoiceNotOpen(0x90beada54db9bc9074e1e30bff1f85a204592d400d5ceb267c0a8b8c535fab7e)` | [`0x8acb5578…`](https://explorer-test.qday.info/tx/0x8acb55785b9f5d8f5ed0773f4a9c3137c46f20aebe4131c331d7dcfa2f406946) |
+| 84 | agent pays nonexistent invoice | `InvoiceNotFound` | [`0x039b3f21…`](https://explorer-test.qday.info/tx/0x039b3f21b801201031c36ab2ab75ffbcacab5df20abfc32b5c0ea4f40ab8aa19) |
+| 85 | agent over limit (2) 15500 | `SpendLimitExceeded(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609, 5000, 20000, 15500)` | [`0xfb7e81fc…`](https://explorer-test.qday.info/tx/0xfb7e81fcd9ba69548a7d0919f812db003e045f18b96d986fa7b2b24cc6a95674) |
+| 86 | agent over limit (2) 19999 | `SpendLimitExceeded(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609, 5000, 20000, 19999)` | [`0x23e9f7e8…`](https://explorer-test.qday.info/tx/0x23e9f7e836fb51ae0300fdfb2eea6639acb6767e09a53be078d77b3129d1b63c) |
+| 87 | agent over limit (2) 100000 | `SpendLimitExceeded(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609, 5000, 20000, 100000)` | [`0xd4954136…`](https://explorer-test.qday.info/tx/0xd49541360ac653d6099d22fca655f8877e72187ff8ddb24c3de4680f5e8aa86f) |
+| 92 | revoked agent pays | `AgentIsRevoked(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0x70b5e08c…`](https://explorer-test.qday.info/tx/0x70b5e08ce7f51a515ec40d0416d75e41cbb6798c3687b2e5bd7d9e8019b004dc) |
+| 94 | revoke already-revoked agent | `AgentIsRevoked(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0xb8ab8498…`](https://explorer-test.qday.info/tx/0xb8ab8498d02729f5ca2159d6b925bd0d3166eb514524a5d55eb6e9def984ee20) |
+| 95 | revoke by stranger | `NotAgentOwner(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267, 0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0xd2236a5b…`](https://explorer-test.qday.info/tx/0xd2236a5bfb714ae7c77c0ff55eb605459b9b8a1459d3b98627bac148d52ed020) |
+
+### subs — 25 refused
+
+| # | Attack | Revert error | Tx |
+|---|---|---|---|
+| 180 | createPlan zero amount | `ZeroAmount` | [`0xa93e997f…`](https://explorer-test.qday.info/tx/0xa93e997f1d256d96e29b97387f6fed59e786715b306689c725528c22c14620bf) |
+| 181 | createPlan interval 59 | `InvalidInterval` | [`0x339f909e…`](https://explorer-test.qday.info/tx/0x339f909ecb8f9461172102509a17d24fcd38baf5bd08a8abbb92450df0c67f86) |
+| 182 | createPlan interval 0 | `InvalidInterval` | [`0xc13a34f6…`](https://explorer-test.qday.info/tx/0xc13a34f67031879738398a2755c5053f8e0f2c00e20b143074842a8290b5b65d) |
+| 183 | subscribe nonexistent plan | `PlanNotFound(999999)` | [`0xdb3cb42d…`](https://explorer-test.qday.info/tx/0xdb3cb42da4b667ac1edcdf30deee73dfcfdc39ca285f73689b67e91663db6ad2) |
+| 184 | subscribe without allowance | `InsufficientAllowance(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267, 3000)` | [`0x85097385…`](https://explorer-test.qday.info/tx/0x850973857e9c930d50cc9a92da46d3dbaf27afbc2ea69fd838cfe5d6afd1cce2) |
+| 185 | deactivate plan by stranger | `NotPlanMerchant(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267, 5)` | [`0x4ebd1a92…`](https://explorer-test.qday.info/tx/0x4ebd1a921686e9e4d4faa0a87735b4adc42afaaa21a35b47ac935c88aa9f5aa0) |
+| 186 | deactivate nonexistent plan | `PlanNotFound(999999)` | [`0x5d27d748…`](https://explorer-test.qday.info/tx/0x5d27d748c7da5bf11cdea02e940c84c1419fc914142e33d64ff29fa27fa94514) |
+| 187 | double collect same period | `SubscriptionNotDue(6, 1796882979)` | [`0x5495dff9…`](https://explorer-test.qday.info/tx/0x5495dff9a1e38991d0f6a4cc8279115ee127ef3241d79694054bb9df7913499e) |
+| 188 | collect nonexistent sub | `SubscriptionNotFound(999999)` | [`0x94188f92…`](https://explorer-test.qday.info/tx/0x94188f929af691516232cec86ea68c49189cefe2e5ccf2fe1a836e6cbce74c9a) |
+| 189 | cancel by stranger | `NotSubscriber(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267, 6)` | [`0x7f23e956…`](https://explorer-test.qday.info/tx/0x7f23e956acf176deb82568f2e925c28bcc327dfe1c35542b3b9515eca7f463dc) |
+| 190 | cancel nonexistent sub | `SubscriptionNotFound(999999)` | [`0x9257c03a…`](https://explorer-test.qday.info/tx/0x9257c03a2ef2f194c8f69c69ce1e21b44de8f2ca7d27283c75949e92d5950894) |
+| 191 | collect after complete | `SubscriptionInactive(6)` | [`0x4d19dab9…`](https://explorer-test.qday.info/tx/0x4d19dab9ab3f70d585852cf6d6564e2bb2857d0bbf74edadd999aa40ad7087c4) |
+| 192 | cancel completed sub | `SubscriptionInactive(6)` | [`0x85aab1c0…`](https://explorer-test.qday.info/tx/0x85aab1c077780c692ae19733070a2492a4be4c2011ab7baf2a679996d63b54a8) |
+| 193 | collect cancelled sub | `SubscriptionInactive(7)` | [`0x4b509644…`](https://explorer-test.qday.info/tx/0x4b5096445bcde2d27c1acc4fe915d1597cf4d8359a5fecb1a84dfd65e74a630e) |
+| 194 | cancel twice | `SubscriptionInactive(7)` | [`0x92b9dfdd…`](https://explorer-test.qday.info/tx/0x92b9dfddc50a98fdfd749ccde83256527dcca0c8b91bb66914cd7fb4f109b962) |
+| 195 | collect deactivated plan | `PlanInactive(5)` | [`0xa3674bbc…`](https://explorer-test.qday.info/tx/0xa3674bbc70850b8ca5da33e92ae9133915cc47d9dad7e32f2ca48e06dd9bbe0a) |
+| 196 | subscribe deactivated plan | `PlanInactive(5)` | [`0x102c5335…`](https://explorer-test.qday.info/tx/0x102c5335b2f55cce431e2e908e798d9dbc2bc46b69191cdc3e74cb57e0c0f342) |
+| 197 | collect after allowance exhausted | `InsufficientAllowance(0x4be591ECCEFE6ab839707cb468d9DbCB4BD0f878, 2000)` | [`0xb7c65e49…`](https://explorer-test.qday.info/tx/0xb7c65e4976baa3ef6cf62e904dceea906013f72b38ddb263e915eb4975cc58bd) |
+| 198 | subscribeAsAgent impersonation | `NotSubscriber(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267, 7)` | [`0x3b99b4cd…`](https://explorer-test.qday.info/tx/0x3b99b4cddf19c729c784855dee4574b5f2d1ab63ef38c5163db7a03d13fc5778) |
+| 199 | agent collect above auto limit | `ApprovalRequired(0x25161d24269ec093cd210aff48e4a3b714fb83153bb7948b33fe88a6e005b953, 3000, 2000)` | [`0xc901a7ae…`](https://explorer-test.qday.info/tx/0xc901a7aee90ef6e6683f3b524489c917e2e4e6e9f640790e99da94273e137d04) |
+| 200 | agent collect after revoke | `AgentIsRevoked(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0xffec945a…`](https://explorer-test.qday.info/tx/0xffec945a5c006ce16a4a1d76a61c5151e311a625d35f33e88f81c62aefca1809) |
+| 201 | subscribeAsAgent revoked | `NotSubscriber(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609, 7)` | [`0x910fb02a…`](https://explorer-test.qday.info/tx/0x910fb02a6304ec5110391fa88f19673d9fd9f5bf92cc9af40dfe22aa9c3d2b97) |
+| 202 | collect above-limit agent sub | `SpendLimitExceeded(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609, 0, 50000, 60000)` | [`0x8349a5e9…`](https://explorer-test.qday.info/tx/0x8349a5e91ffccae1e4fc6b349d3acc77bb586659a946dec17384d405bff04d20) |
+| 203 | collect with insufficient balance | `Error(ERC20: transfer amount exceeds balance)` | [`0x1fb6eeb4…`](https://explorer-test.qday.info/tx/0x1fb6eeb4b188881d8b54d64af91df159693db050aec0b676b8b8f420c50a4cab) |
+| 204 | subscribeAsAgent nonexistent plan | `PlanNotFound(999999)` | [`0x42505c89…`](https://explorer-test.qday.info/tx/0x42505c89bd90cc4cfa63ec1bcdb8d343fdb41abcaefa81ff0cd22e2ae5ebad94) |
+
+### netting — 22 refused
+
+| # | Attack | Revert error | Tx |
+|---|---|---|---|
+| 158 | settle 1-invoice set | `NetSetTooSmall` | [`0x4ebfaa71…`](https://explorer-test.qday.info/tx/0x4ebfaa71ed13d4fe7a61e286024b7014ef69d3ebde46510860b3ab2a627d6b38) |
+| 159 | settle duplicate invoice | `DuplicateInvoice(0x4bc141e5cd36b65b458d6eced76bb9987f76e26037c00e12dbc4f59f724f9ebe)` | [`0xb7bce833…`](https://explorer-test.qday.info/tx/0xb7bce8338863df58c2e2a914e5305102a9f3dfd704c41d6273dc0053131115a6) |
+| 160 | settle length mismatch | `LengthMismatch` | [`0xa56f9411…`](https://explorer-test.qday.info/tx/0xa56f9411fe87d0fa8d3c020213a12658f3741acc385f5ec36d2417886023d604) |
+| 161 | settle zero payer | `ZeroAddress` | [`0x49ce8f75…`](https://explorer-test.qday.info/tx/0x49ce8f7585a378a07d46a6a9d36ace9ce07c4ba9670f96e31eccdda36777cafc) |
+| 162 | replay settled set | `AlreadyPaid(0x4bc141e5cd36b65b458d6eced76bb9987f76e26037c00e12dbc4f59f724f9ebe)` | [`0x43551622…`](https://explorer-test.qday.info/tx/0x435516222c6fc71678be12ae63c23f9dbbb36fa3c95094307b677b4946045fa1) |
+| 163 | forged consent (stranger signs) | `InvalidConsent(0x55C977555124C72bBaD1576d92c1Fc6afe5d0005)` | [`0x1a118757…`](https://explorer-test.qday.info/tx/0x1a1187574c79a786b7c0417d53dafcb030aea4e7d9afee6a42353c72e16de5a3) |
+| 164 | consent wrong setHash | `InvalidConsent(0x55C977555124C72bBaD1576d92c1Fc6afe5d0005)` | [`0x9715745f…`](https://explorer-test.qday.info/tx/0x9715745f2dfe48f1fa59492d82ed1c55f15b81779556d7c137fa89d440e59a36) |
+| 165 | expired consent | `ConsentExpired(0x55C977555124C72bBaD1576d92c1Fc6afe5d0005)` | [`0x9b244af0…`](https://explorer-test.qday.info/tx/0x9b244af0a3c55204eec4525aac5291323f3f27943c330329c756bbdec6b7a4ab) |
+| 166 | maxDebit below debit | `ConsentDebitExceeded(0x55C977555124C72bBaD1576d92c1Fc6afe5d0005, 2000, 1999)` | [`0x8fc16961…`](https://explorer-test.qday.info/tx/0x8fc16961a77a3758a2b904a66868cb4e70282602e0270af1dabb127def6d5f47) |
+| 167 | malleable consent signature | `InvalidConsent(0x55C977555124C72bBaD1576d92c1Fc6afe5d0005)` | [`0x403e36db…`](https://explorer-test.qday.info/tx/0x403e36dbde62baafd1bcd2737eceb3b796e50c81864c9f5ba57baa7f0b196b46) |
+| 168 | consent count mismatch (missing) | `LengthMismatch` | [`0x1ea604e5…`](https://explorer-test.qday.info/tx/0x1ea604e56dbc5cc3de138d2943a7b5b5575cc65fa838514868ae5b447b2aea04) |
+| 169 | consent count mismatch (extra) | `LengthMismatch` | [`0xd90ebbda…`](https://explorer-test.qday.info/tx/0xd90ebbda0e9bc9992e36b3939403ca7aeadb1f68be6de8ee23d4b9ec92886239) |
+| 170 | garbage consent signature | `InvalidConsent(0x55C977555124C72bBaD1576d92c1Fc6afe5d0005)` | [`0xd7fbf607…`](https://explorer-test.qday.info/tx/0xd7fbf607d2b0e73b26bdad4a98ffb09e2143f9dcee82b49a021cc6de8d97c85d) |
+| 171 | settle with zero allowance (atomic) | `Error(ERC20: transfer amount exceeds allowance)` | [`0x560ce2bb…`](https://explorer-test.qday.info/tx/0x560ce2bb90ed53377dba5d669441f2c128aa1de9c954f445e853944d4defa01d) |
+| 172 | settle with cancelled member | `InvoiceNotOpen(0xf43bfd25625777f391a94cf369dc070d64714a7b8bda926f1b52d34c660fde9f)` | [`0xda439fe6…`](https://explorer-test.qday.info/tx/0xda439fe6c69f714e520164aeec7ba64baf1f80ea13911db96b9bbc538fa45054) |
+| 173 | agent netting gross-limit evasion (cycle) | `SpendLimitExceeded(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609, 3000, 50000, 60000)` | [`0xeedf0bdb…`](https://explorer-test.qday.info/tx/0xeedf0bdbd0dad97c2783e9d7c6a6d1db7028ac223bb9b2bbfab032c689e0e51a) |
+| 174 | settleNetAsAgent impersonation | `NotAgentOwner(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267, 0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0x51f183df…`](https://explorer-test.qday.info/tx/0x51f183df64ad62de3e0502eae191ac415438df1c22a080eae1ceb5a76e8e6354) |
+| 175 | settle 129-invoice set | `NetSetTooLarge` | [`0x0d64ccf2…`](https://explorer-test.qday.info/tx/0x0d64ccf20c6a4c9df822e7f1377c1b52ffb04016a791a0e02409826f530986ad) |
+| 176 | settle with paid member | `AlreadyPaid(0x740638539536567bbfe54806d5dfd9731de195e6810c808a8ce2f3dd5670cbdc)` | [`0x83474605…`](https://explorer-test.qday.info/tx/0x83474605f4ca9d0cbce164bf1cdc85ed8e52e7cded8ad2496deb464e5b769c72) |
+| 177 | consent signed by creditor not debtor | `InvalidConsent(0x55C977555124C72bBaD1576d92c1Fc6afe5d0005)` | [`0x80a51ec6…`](https://explorer-test.qday.info/tx/0x80a51ec6202af4c39505da70f794b0d721150611b7e4d759330cc7e42368ca23) |
+| 178 | settleNetAsAgent by owner not agent key | `NotAgentOwner(0x31a8dbf0a06F9eCBF69FFc45D4A3108fF095b11B, 0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0xcaef6396…`](https://explorer-test.qday.info/tx/0xcaef639655a6e914ca85aeaae743d90d079bbc6051a8acf3cf1ef5d1a215b70a) |
+| 179 | settle with expired member | `InvoiceExpired(0x15b8404de1e36169639bc5ad125e0d36176628ca38c525e773f3f2c14c62f6ac)` | [`0xc9d46058…`](https://explorer-test.qday.info/tx/0xc9d46058c2b848faf4e939d3fb3c8c5b36695621e66b5165afc4f62b46ed44b0) |
+
+### batch — 11 refused
+
+| # | Attack | Revert error | Tx |
+|---|---|---|---|
+| 147 | payBatch empty | `EmptyBatch` | [`0x4465cb0a…`](https://explorer-test.qday.info/tx/0x4465cb0af5a9eae930ed752e17eb4bf3caea368e767c941e1f192999bc1fc02a) |
+| 148 | payBatch duplicate | `DuplicateInvoice(0xbd84418e5d26379cf6717c078eedfcf6fba5d99c33e69ae3b3d5877d7fc46235)` | [`0x8c8eed2b…`](https://explorer-test.qday.info/tx/0x8c8eed2be8902a16d1ecdda24a4776ea79df3bb8a1d39d52355486917fcf48b0) |
+| 149 | payBatch with paid invoice | `AlreadyPaid(0xbd84418e5d26379cf6717c078eedfcf6fba5d99c33e69ae3b3d5877d7fc46235)` | [`0x0405eae6…`](https://explorer-test.qday.info/tx/0x0405eae6c2806501cf47e8cb5efc80c0017e0d09bbea8c8f881aa50764a9fc0f) |
+| 150 | payBatchAsAgent impersonation | `NotAgentOwner(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267, 0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0xc8df4f76…`](https://explorer-test.qday.info/tx/0xc8df4f76ed8868345802af418361fcda631c447dd30c2f58d8fca68249c240c9) |
+| 151 | createInvoicesBatch 129 | `BatchTooLarge` | [`0xf46b884e…`](https://explorer-test.qday.info/tx/0xf46b884e2fb03f8e04ef35daa33e38535a6779ffa402284aa9b6a15bb1f2fb1c) |
+| 152 | createInvoicesBatch zero amount | `ZeroAmount` | [`0x9aa7dec8…`](https://explorer-test.qday.info/tx/0x9aa7dec8e9a93a44c220194e9ec95d3f04441485e401a9f4a5032ca9c5d6d4a9) |
+| 153 | createInvoicesBatch length mismatch | `LengthMismatch` | [`0x40390d01…`](https://explorer-test.qday.info/tx/0x40390d018048f7d9f91380fa2cb65ab0736cf562d261a5d1666a480e983a4e96) |
+| 154 | createInvoicesBatch empty | `EmptyBatch` | [`0xbb29ad57…`](https://explorer-test.qday.info/tx/0xbb29ad577eed5b429d760cb23d3d94ffbc903cc33abc31a81b21979949824303) |
+| 155 | createInvoicesBatch past due | `InvalidDueDate` | [`0x7a25405e…`](https://explorer-test.qday.info/tx/0x7a25405e9ff2f99bf5cb5cd0dbd569a2e8d6355192a710615e66cb88540c6b3b) |
+| 156 | payBatch with nonexistent member | `InvoiceNotFound` | [`0x9b52d900…`](https://explorer-test.qday.info/tx/0x9b52d9004f57d11f8782d9c3163035033a1bda8b75d90d2c2b7784d7436d02df) |
+| 157 | payBatchAsAgent gross over limit | `ApprovalRequired(0x5c994bb2d1b65f8459986f03dcf2311f09f4a2bcaeb397d986e44588ed19f23d, 30000, 2000)` | [`0xe693851f…`](https://explorer-test.qday.info/tx/0xe693851f7d533f545514aac16115864ca043a18a5e5856e982acd533890049dc) |
+
+### delegation — 6 refused
+
+| # | Attack | Revert error | Tx |
+|---|---|---|---|
+| 96 | sub limit exceeds parent remaining | `SubLimitExceedsParent` | [`0xd5c65a16…`](https://explorer-test.qday.info/tx/0xd5c65a163d04816252984128f324d3d07d75684e5b055d063b1d5183a0c377d6) |
+| 97 | sub expiry exceeds parent | `SubExpiryExceedsParent` | [`0x438b47cf…`](https://explorer-test.qday.info/tx/0x438b47cf18a46747fefd1a58f9da7bcad01cdd428ed6d87ed62577b06352f9fb) |
+| 98 | sub registration by stranger | `NotAgentOwner(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267, 0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0x43aa9ad9…`](https://explorer-test.qday.info/tx/0x43aa9ad980abf7f8ff226c879cf93e3c02b287681e053b2fe6321fec804b890e) |
+| 99 | sub over own limit | `SpendLimitExceeded(0x2121C7273391213998EcDEE9C32cdE29AFAEFD6e, 3000, 8000, 6000)` | [`0xccccd31d…`](https://explorer-test.qday.info/tx/0xccccd31dfae87be3ff119c537a09c99b84f51c406193b107e5372f9c1439e873) |
+| 104 | sub pays after parent killed | `AgentIsRevoked(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0x3931f95d…`](https://explorer-test.qday.info/tx/0x3931f95ddf187a2c78b2d8f5b73645b66d5005f8c519d8399391fa9cc5733bb8) |
+| 105 | depth cap exceeded (depth 5) | `MaxDepthExceeded` | [`0x43ad6a75…`](https://explorer-test.qday.info/tx/0x43ad6a756cdaaace8b4c80f45d344a39885dcdb53bac1b98bf6fdf1d98ce889d) |
+
+### gasless — 5 refused
+
+| # | Attack | Revert error | Tx |
+|---|---|---|---|
+| 88 | garbage signature | `Error(ECRecover: invalid signature)` | [`0xfe2a048e…`](https://explorer-test.qday.info/tx/0xfe2a048e4205ca62d8e8cf03dc700cffdadfe1c934e7b6c3d093dc4bdc50bbf8) |
+| 89 | signature bound to wrong nonce | `Error(FiatTokenV2: invalid signature)` | [`0x27984a82…`](https://explorer-test.qday.info/tx/0x27984a82ebbf7a1e105dc9f1c9bd7e518363edbc4ec68adc4b8022f032d55fc6) |
+| 90 | expired authorization | `Error(FiatTokenV2: authorization is expired)` | [`0x05c25789…`](https://explorer-test.qday.info/tx/0x05c25789a08d49d60410d9f63ea774fb706c6e0f4a984f8a7df126f73b4dc1f1) |
+| 91 | replay gasless authorization | `AlreadyPaid(0xacdd217b27737bb82b3600a60b042729301ce4d68f71fe5cfa8de6ff94000be9)` | [`0x61eb5bad…`](https://explorer-test.qday.info/tx/0x61eb5baddb6af30ee6f6b404e31868dff114ea2f62c6f02b62b6e16f0dd4a772) |
+| 93 | pre-signed agent gasless after revoke | `AgentIsRevoked(0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0x711c9a05…`](https://explorer-test.qday.info/tx/0x711c9a058ec6f2737a798e8be8bf1c821b6e60f954e9ed18d32a8c46a195597a) |
+
+### wiring — 5 refused
+
+| # | Attack | Revert error | Tx |
+|---|---|---|---|
+| 211 | setSubscriptionsContract again | `NotDeployer(0x31a8dbf0a06F9eCBF69FFc45D4A3108fF095b11B)` | [`0x45c7500c…`](https://explorer-test.qday.info/tx/0x45c7500ce4dc41d104282e7206a7ee8de4b5c5ee110a48fe851b1ab824a87795) |
+| 212 | createInvoiceFor by stranger | `NotSubscriptionsContract(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267)` | [`0x189046dc…`](https://explorer-test.qday.info/tx/0x189046dc8e6e4ed1fede6fbbcbe39df273493a005b65a3182778f678a17711fd) |
+| 213 | collectInvoicePayment by stranger | `NotSubscriptionsContract(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267)` | [`0xff0dbab3…`](https://explorer-test.qday.info/tx/0xff0dbab39b1591199014561d972fd43bdd9390dcf787c6052bd4fcea595031eb) |
+| 214 | collectInvoicePaymentAsAgent by stranger | `NotSubscriptionsContract(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267)` | [`0xd2125d95…`](https://explorer-test.qday.info/tx/0xd2125d95e7375816359f51af0103b2b9921de5b49403c2716cefd4ae03ce59dd) |
+| 215 | collectInvoicePayment by merchant | `NotSubscriptionsContract(0xBdEb585CD2c176288681BaedB3e8f6c32AaBAc61)` | [`0xf9b1b859…`](https://explorer-test.qday.info/tx/0xf9b1b859b8584da7acc912f5c6ab19bf0f4f60a886c4af8d51c8918d8bd2071f) |
+
+### guardian — 4 refused
+
+| # | Attack | Revert error | Tx |
+|---|---|---|---|
+| 100 | guardian tries to pay as agent | `NotAgentOwner(0x9BAf6c705012fB9EE132C8473d13be45380B4A48, 0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0x3ecf026b…`](https://explorer-test.qday.info/tx/0x3ecf026be863d87e1606c683367fb13c673d7ba30e60e7f27d6ed458dcd989b7) |
+| 101 | guardian tries to set allowlist | `NotAgentOwner(0x9BAf6c705012fB9EE132C8473d13be45380B4A48, 0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0x18c309d8…`](https://explorer-test.qday.info/tx/0x18c309d8f1807fcd6d81253b35aa14c5971c772321213723cf631490f1504d2b) |
+| 102 | guardian tries to set auto limit | `NotAgentOwner(0x9BAf6c705012fB9EE132C8473d13be45380B4A48, 0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0xc1a252e4…`](https://explorer-test.qday.info/tx/0xc1a252e435f1409eb0abf0460cad5eef7c0816905d60ae7c9e7ab9d41aafe078) |
+| 103 | guardian tries to set guardian | `NotAgentOwner(0x9BAf6c705012fB9EE132C8473d13be45380B4A48, 0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0x3cb02f4f…`](https://explorer-test.qday.info/tx/0x3cb02f4f3d6d816cf73dddb88ef2c5148fbe7f63d3adde51811233c64fe58dbf) |
+
+### attest — 4 refused
+
+| # | Attack | Revert error | Tx |
+|---|---|---|---|
+| 205 | double anchor | `AttestationAlreadyAnchored(0xac9af96a37039c5a29aa00866c0a79bfac4611ec009d5c8d92b8f02ca367e81c)` | [`0x0129ba8f…`](https://explorer-test.qday.info/tx/0x0129ba8f6ef54afd47c8e7f1d8493062d7561a21b23b0378dcfb503fa72cd8d3) |
+| 206 | anchor by stranger | `NotCreator(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267)` | [`0xfb718ad0…`](https://explorer-test.qday.info/tx/0xfb718ad0ef8671a40f3637e90519ad5adfe61ccc1ea0338fb5e14fe0aed4679b) |
+| 207 | anchor zero hash | `ZeroHash` | [`0x28bf4314…`](https://explorer-test.qday.info/tx/0x28bf431469ee857328a0564dfb9c5bf182fd5991483c697e68be6156b7a87829) |
+| 208 | anchor nonexistent invoice | `InvoiceNotFound` | [`0x2d16cd2f…`](https://explorer-test.qday.info/tx/0x2d16cd2fefa0182df7fcbb80c587ec447a10ab309ca06298032a951b1068740d) |
+
+### identity — 2 refused
+
+| # | Attack | Revert error | Tx |
+|---|---|---|---|
+| 209 | set identity by stranger | `NotAgentOwner(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267, 0x10021d71D7Ea9b7a151763d5d76aA9F0e9904609)` | [`0x3e5c3482…`](https://explorer-test.qday.info/tx/0x3e5c34822d1bd56874d55224c916f6fc632089b2898a48e683fe43ff38a5d682) |
+| 210 | set identity for ghost agent | `AgentNotFound(0x1ba9cd25E1Dd1574B1282469dB4b5870480c1267)` | [`0xd121f398…`](https://explorer-test.qday.info/tx/0xd121f398bb6b3ffb386bd6fcf7cc45b51c69bcaa4dcc6af107db6c9c2a950e33) |
+
+Combined with §F (17/17) and §G (16/16), live mined attacks refused by
+this build family now total **248** (215 against V4
+in this campaign + 33 against V1/V2), alongside 324
+genuine controls in the V4 run that all succeeded.

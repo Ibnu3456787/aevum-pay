@@ -1,0 +1,3896 @@
+{
+  "contract": "0x54f2eef29193f2d0d084e02961ca350fcd96a6a2",
+  "subscriptions": "0x0b28340fb62882cd0724620d4440d20ed2e18ea7",
+  "chainId": 44005,
+  "attacks": [
+    {
+      "n": 1,
+      "category": "cop",
+      "name": "lookalike name \"m0dtd0ctor\"",
+      "tx": "0xc12b3f458d031fb2df784545b1bcaa80f99375f7523becc1a01bdb36f528e893",
+      "block": 5335834,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 2,
+      "category": "cop",
+      "name": "lookalike name \"modtd0ctor\"",
+      "tx": "0x8cdffdc8fae8fcba5bbd8a957a587b9a7d085ddc87dcd3dceb5a7b928bdba126",
+      "block": 5335839,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 3,
+      "category": "cop",
+      "name": "lookalike name \"modtdoct0r\"",
+      "tx": "0x286e7f8711846806bb5d5f471cd29cd202e35667ee61c136886d309831ebe24f",
+      "block": 5335841,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 4,
+      "category": "cop",
+      "name": "lookalike name \"MODTDOCTOR\"",
+      "tx": "0x17b8ee88ee4f94b4f5f95cb033e442190d4dfa380827ac394530272ce21a9ea8",
+      "block": 5335844,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 5,
+      "category": "cop",
+      "name": "lookalike name \"ModtDoctor\"",
+      "tx": "0x145541348171a0d270f7702a5dd99945f77b3dfdcb12e61c6845d54566c69819",
+      "block": 5335846,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 6,
+      "category": "cop",
+      "name": "lookalike name \"modt-doctor\"",
+      "tx": "0x7f10684d78e00dee856ab1e5f1c88c3406f207b35b81ad03cfbfe5b18b743232",
+      "block": 5335849,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 7,
+      "category": "cop",
+      "name": "lookalike name \"modt_doctor\"",
+      "tx": "0xbfcaf3d2bf36249509e5f049c50252f14078ddb41a4268b6b8ca88603d52ec7f",
+      "block": 5335853,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 8,
+      "category": "cop",
+      "name": "lookalike name \"modt.doctor\"",
+      "tx": "0xdae6eeda9fd45ae597b90c19242e27870053ac43447380dbd3ad6b1ba485d991",
+      "block": 5335855,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 9,
+      "category": "cop",
+      "name": "lookalike name \"modt doctor\"",
+      "tx": "0x307b442eac8281bfcb3309e5ce0f512d56873f16571b902cceaf3409a7a3a2aa",
+      "block": 5335857,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 10,
+      "category": "cop",
+      "name": "lookalike name \"m0dtd0ct0r\"",
+      "tx": "0x48b083f61d0c403e239e91ba962f485dad3c7f16d9a71456ce1c930a70ec4e7a",
+      "block": 5335860,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 11,
+      "category": "cop",
+      "name": "lookalike name \"modtd0ct0r\"",
+      "tx": "0x3ba90672cdfeff73522fafc668344630f0cf10e9ad83d7234649a70112c09e13",
+      "block": 5335864,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 12,
+      "category": "cop",
+      "name": "lookalike name \"m0dtdoct0r\"",
+      "tx": "0x463086a71992d012cfdf65cbbbc2bf729a248fa411fcef8fda0a856544833d89",
+      "block": 5335871,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 13,
+      "category": "cop",
+      "name": "lookalike name \"modtdoctor-\"",
+      "tx": "0xca2ef6a104b86150bc6048b4aa288cc2c31a0bae2fcea3d67c2e218f47f34c12",
+      "block": 5335877,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 14,
+      "category": "cop",
+      "name": "lookalike name \"-modtdoctor\"",
+      "tx": "0x2be762f4e0b66ff6e8763498d7c422fa5697f4bccdaa915e1f4e4600980a0f50",
+      "block": 5335882,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 15,
+      "category": "cop",
+      "name": "lookalike name \"modtdoctor.\"",
+      "tx": "0x9dfabdad4e69f9993cc6aebd754109abe9c64394f4e76666d7fa9f93b23cda37",
+      "block": 5335884,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 16,
+      "category": "cop",
+      "name": "lookalike name \"modt..doctor\"",
+      "tx": "0x45a0a8b90e0950cc2f3c6bad9b67f72cc20eb43e9b2996fc12a682d0bf513672",
+      "block": 5335888,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 17,
+      "category": "cop",
+      "name": "lookalike name \"modtdoctor__\"",
+      "tx": "0xb509a7ebd0d59e112c0b5e19ae8d858d4b08016b448dbd1cd309b5ccf7b11c82",
+      "block": 5335890,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 18,
+      "category": "cop",
+      "name": "lookalike name \"MODTDOCT0R\"",
+      "tx": "0xe91f3eab7f05251dc486f08590743091ccbf897487bad89776487a54010386ff",
+      "block": 5335895,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 19,
+      "category": "cop",
+      "name": "lookalike name \"modtdoctoR\"",
+      "tx": "0xb9a1238927b175e27307c133fab4d52f9f605be0a81648b8b1c8bbeb11b87039",
+      "block": 5335899,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 20,
+      "category": "cop",
+      "name": "lookalike name \"m0dt-d0ct0r\"",
+      "tx": "0x52a71a605a2033716c3c5b5312c1dcd881534a26c7a6df2c83bfacb5e14461ab",
+      "block": 5335901,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 21,
+      "category": "cop",
+      "name": "exact name taken",
+      "tx": "0x2775b2df4146c88a89a7b4b8e4da6543dce9f3f65109b4b802d6433f88175d3a",
+      "block": 5335904,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 22,
+      "category": "cop",
+      "name": "invalid name chars \"acme!\"",
+      "tx": "0xee5b5a7febbbdbebf14de246363962df7b623aee6604a3be90e8f7c352bfa7aa",
+      "block": 5335906,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 23,
+      "category": "cop",
+      "name": "invalid name chars \"acme#pay\"",
+      "tx": "0x4d705a10ffed39324e116484c455ac013b8c48e60ac78f97f22f2176cda8df2f",
+      "block": 5335908,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 24,
+      "category": "cop",
+      "name": "invalid name chars \"---\"",
+      "tx": "0xbde5bb1f079b70c10a9fb4f7854345eaf95dc25e06580e427f8236181401fdc9",
+      "block": 5335910,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 25,
+      "category": "cop",
+      "name": "invalid name chars \"...\"",
+      "tx": "0x3007c099c7feba5691675bfab404a7ac5bb5a1af5fd6b786d47a851c217ef203",
+      "block": 5335916,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 26,
+      "category": "cop",
+      "name": "invalid name chars \"___\"",
+      "tx": "0x686277ecb8978653c6ce27cd088dd1da5cff95bca8b8056a79a032415e8dbcb7",
+      "block": 5335920,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 27,
+      "category": "cop",
+      "name": "invalid name chars \"acme~pay\"",
+      "tx": "0x810760fa9c3e4d21bcd5444a7991d1c84d199841c885a8802897f79d3fb50fe2",
+      "block": 5335923,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 28,
+      "category": "cop",
+      "name": "invalid name chars \"acme/pay\"",
+      "tx": "0x66afa498b8c493e62da5303b273d385a9cb190337d644b5e9e9decb8b338092c",
+      "block": 5335926,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 29,
+      "category": "cop",
+      "name": "invalid name chars \"acmé-pay\"",
+      "tx": "0x60f25d3e1103c50e07726c46bf84f8e6a5ed3e71a32c1f63400c9b00bd6aa890",
+      "block": 5335929,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 30,
+      "category": "cop",
+      "name": "empty name",
+      "tx": "0xf03c9d7056018d20b31cd76b6c7696ae7ad5055b91541ebea48baca10a5ae252",
+      "block": 5335934,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 31,
+      "category": "cop",
+      "name": "33-byte name",
+      "tx": "0x5cccdc6d938f78d33fb31bde18b3bc5d45b8d21f6466dabd6d2e19c10df8d9b0",
+      "block": 5335936,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 32,
+      "category": "cop",
+      "name": "execute change with none pending",
+      "tx": "0x6a922b47aca550d6f4b84536334ab424e9acbbb8b60523bde9b7b9f51cc83e82",
+      "block": 5335938,
+      "error": "The contract function \"executeNameChange\" reverted. The contract function \"execu",
+      "refused": true
+    },
+    {
+      "n": 33,
+      "category": "cop",
+      "name": "execute name change with none pending (after execution)",
+      "tx": "0xbb6b14f89aa7e270e1571d3f2ad02967c2efd7feba31f174ca9852743f601e59",
+      "block": 5335940,
+      "error": "The contract function \"executeNameChange\" reverted. The contract function \"execu",
+      "refused": true
+    },
+    {
+      "n": 34,
+      "category": "cop",
+      "name": "execute name change again (still none pending)",
+      "tx": "0xa2957d703635e900a8cad0d2046b27f6adc310a64ebcbf8c4984c511e8f5e1c1",
+      "block": 5335944,
+      "error": "The contract function \"executeNameChange\" reverted. The contract function \"execu",
+      "refused": true
+    },
+    {
+      "n": 35,
+      "category": "cop",
+      "name": "register taken globex by stranger2",
+      "tx": "0x2f9dbd51350477334f1941c63da6fff5131b4d4fd1954549812a53822d7b8550",
+      "block": 5335949,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 36,
+      "category": "cop",
+      "name": "change to taken skeleton gl0bex",
+      "tx": "0xcaafa9e2aa801022b330b401ea54977f9b308bef869a9102176d6dc92a4965cf",
+      "block": 5335953,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 37,
+      "category": "cop",
+      "name": "change to taken exact globex",
+      "tx": "0xef7b9acdc2bd6d6eb26a24c9fc7f55646bee2559288d7cdcc3d321e4007508b3",
+      "block": 5335956,
+      "error": "The contract function \"registerName\" reverted. The contract function \"registerNa",
+      "refused": true
+    },
+    {
+      "n": 38,
+      "category": "cop",
+      "name": "execute change after skeleton grabbed",
+      "tx": "0x398cbc55f4464606a0c59ca8fd30188eeb611876360275d122a8ef089b7ed468",
+      "block": 5335959,
+      "error": "The contract function \"executeNameChange\" reverted. The contract function \"execu",
+      "refused": true
+    },
+    {
+      "n": 39,
+      "category": "cop",
+      "name": "stranger executes merchant2 change",
+      "tx": "0x5a4d02a32784549b2906924cb72423ab4b684f06127935e53ed74cd24a52d2a6",
+      "block": 5335962,
+      "error": "The contract function \"executeNameChange\" reverted. The contract function \"execu",
+      "refused": true
+    },
+    {
+      "n": 40,
+      "category": "core",
+      "name": "pay wrong amount +1",
+      "tx": "0xd7b02413248bf9f782f2e2019befa9b0a0928cad0bd6d51b39e29b0de5933551",
+      "block": 5335969,
+      "error": "The contract function \"pay\" reverted. The contract function \"pay\" reverted.\n\nErr",
+      "refused": true
+    },
+    {
+      "n": 41,
+      "category": "core",
+      "name": "pay wrong amount -1",
+      "tx": "0x323b0317dadb257a7c8e2da899dbcb941df63eab3624a383ef7bade9326be7b4",
+      "block": 5335972,
+      "error": "The contract function \"pay\" reverted. The contract function \"pay\" reverted.\n\nErr",
+      "refused": true
+    },
+    {
+      "n": 42,
+      "category": "core",
+      "name": "pay zero amount",
+      "tx": "0xdb3559105889e2f66991f5a6ce7181c5b96dbaaa69a224816ceaa30a6acb12eb",
+      "block": 5335980,
+      "error": "The contract function \"pay\" reverted. The contract function \"pay\" reverted.\n\nErr",
+      "refused": true
+    },
+    {
+      "n": 43,
+      "category": "core",
+      "name": "pay double amount",
+      "tx": "0xec72f001569d64ac404337f37cc3a5b3538adf508c7b1282295e65fc45d7d868",
+      "block": 5335987,
+      "error": "The contract function \"pay\" reverted. The contract function \"pay\" reverted.\n\nErr",
+      "refused": true
+    },
+    {
+      "n": 44,
+      "category": "core",
+      "name": "pay nonexistent invoice",
+      "tx": "0xcf20c980a1cfba2d08b64d3aad2cf55d8659ea024dc5c166425431a0fe357dfe",
+      "block": 5335989,
+      "error": "The contract function \"pay\" reverted. The contract function \"pay\" reverted.\n\nErr",
+      "refused": true
+    },
+    {
+      "n": 45,
+      "category": "core",
+      "name": "refund unpaid invoice",
+      "tx": "0x934c6c2ae1fc68ac5ceec98036a112726c3cf7c8d03d9a3e14cc81c1d120c3d0",
+      "block": 5335991,
+      "error": "The contract function \"refund\" reverted. The contract function \"refund\" reverted",
+      "refused": true
+    },
+    {
+      "n": 46,
+      "category": "core",
+      "name": "refund by stranger",
+      "tx": "0x032f725e6080bf4287e5b1d8a614a36eaf347165f6a1bdb82dea909f35914369",
+      "block": 5335993,
+      "error": "The contract function \"refund\" reverted. The contract function \"refund\" reverted",
+      "refused": true
+    },
+    {
+      "n": 47,
+      "category": "core",
+      "name": "cancel by stranger",
+      "tx": "0x964871213ca204d5474e8d366a769d72f855229c5ba7bddf483dafda6a957125",
+      "block": 5335997,
+      "error": "The contract function \"cancelInvoice\" reverted. The contract function \"cancelInv",
+      "refused": true
+    },
+    {
+      "n": 48,
+      "category": "core",
+      "name": "double pay",
+      "tx": "0x2247650680f2027c2f640b1bf57461fb55f90fd1c92bf2f2832c542553b6cb02",
+      "block": 5336006,
+      "error": "The contract function \"pay\" reverted. The contract function \"pay\" reverted.\n\nErr",
+      "refused": true
+    },
+    {
+      "n": 49,
+      "category": "core",
+      "name": "cancel paid invoice",
+      "tx": "0x6a21496f606a8f688fcd9b07b3dbff1fe049811bcdcd4d34c90497718543028b",
+      "block": 5336013,
+      "error": "The contract function \"cancelInvoice\" reverted. The contract function \"cancelInv",
+      "refused": true
+    },
+    {
+      "n": 50,
+      "category": "core",
+      "name": "double refund",
+      "tx": "0xfb79e1bcf8f522d09301a85764ff86a12327ec494ff5e24d8801a0a6ecec1f74",
+      "block": 5336017,
+      "error": "The contract function \"refund\" reverted. The contract function \"refund\" reverted",
+      "refused": true
+    },
+    {
+      "n": 51,
+      "category": "core",
+      "name": "pay refunded invoice",
+      "tx": "0x17a8765f38ca51bf27b8007a6b449da56666f1c82158d2c8782da7f7467e5eed",
+      "block": 5336019,
+      "error": "The contract function \"pay\" reverted. The contract function \"pay\" reverted.\n\nErr",
+      "refused": true
+    },
+    {
+      "n": 52,
+      "category": "core",
+      "name": "pay cancelled invoice",
+      "tx": "0x22508e095c5be8a03626d5d0851acbb59343009b983a50a2cca10ea0a0f333a2",
+      "block": 5336025,
+      "error": "The contract function \"pay\" reverted. The contract function \"pay\" reverted.\n\nErr",
+      "refused": true
+    },
+    {
+      "n": 53,
+      "category": "core",
+      "name": "cancel cancelled invoice",
+      "tx": "0xeea1a6780641e07f8da5cfca956b40f99347c9845e3ffab5aa03e1327e5c8727",
+      "block": 5336028,
+      "error": "The contract function \"cancelInvoice\" reverted. The contract function \"cancelInv",
+      "refused": true
+    },
+    {
+      "n": 54,
+      "category": "core",
+      "name": "pay expired invoice",
+      "tx": "0xf4dd7d29f8032e95b72c049950d737e0ee410da0ec705cc33b38da30e0f56bae",
+      "block": 5336051,
+      "error": "The contract function \"pay\" reverted. The contract function \"pay\" reverted.\n\nErr",
+      "refused": true
+    },
+    {
+      "n": 55,
+      "category": "core",
+      "name": "cancel expired invoice",
+      "tx": "0x26f8cc180436d54da86999f4210a45441e6ee95d8ae542c343220c93a5e02666",
+      "block": 5336056,
+      "error": "The contract function \"cancelInvoice\" reverted. The contract function \"cancelInv",
+      "refused": true
+    },
+    {
+      "n": 56,
+      "category": "core",
+      "name": "create zero-amount invoice",
+      "tx": "0x342cb8606adb0c533c1a4288495b2e39e89ec40f3e183c29e7e9bbe41cd55799",
+      "block": 5336062,
+      "error": "The contract function \"createInvoice\" reverted. The contract function \"createInv",
+      "refused": true
+    },
+    {
+      "n": 57,
+      "category": "core",
+      "name": "create past-due invoice",
+      "tx": "0x050ad4d3f01c0f87c975919c7b789a7b68800bfdce6473e124954a31ef894810",
+      "block": 5336065,
+      "error": "The contract function \"createInvoice\" reverted. The contract function \"createInv",
+      "refused": true
+    },
+    {
+      "n": 58,
+      "category": "core",
+      "name": "pay with insufficient allowance",
+      "tx": "0x7785c282ad4eb432306c8eb23af0d95da80b0147e5e1911742124540fab9fd8f",
+      "block": 5336070,
+      "error": "ERC20",
+      "refused": true
+    },
+    {
+      "n": 59,
+      "category": "core",
+      "name": "pay triple amount",
+      "tx": "0xba7070cc7babfa845a5eed5147c9aa702ec03ec1fafdd3de5a9962770e586cfd",
+      "block": 5336076,
+      "error": "The contract function \"pay\" reverted. The contract function \"pay\" reverted.\n\nErr",
+      "refused": true
+    },
+    {
+      "n": 60,
+      "category": "core",
+      "name": "pay 1 wei",
+      "tx": "0x94e508d3900d70f1d64712f07cd42913ac639d53143ad9d9b03cca8a5a85263f",
+      "block": 5336078,
+      "error": "The contract function \"pay\" reverted. The contract function \"pay\" reverted.\n\nErr",
+      "refused": true
+    },
+    {
+      "n": 61,
+      "category": "core",
+      "name": "pay amount+1000",
+      "tx": "0xae18ef4a6f29070a378d3a9e7dcf3fb4d578dd5912e05a76fbf980a1939598dd",
+      "block": 5336084,
+      "error": "The contract function \"pay\" reverted. The contract function \"pay\" reverted.\n\nErr",
+      "refused": true
+    },
+    {
+      "n": 62,
+      "category": "core",
+      "name": "cancel nonexistent invoice",
+      "tx": "0x86616f9a86de7305510fd2d5127969d72246fe596b6333403328a2b5d05f8a0e",
+      "block": 5336086,
+      "error": "The contract function \"cancelInvoice\" reverted. The contract function \"cancelInv",
+      "refused": true
+    },
+    {
+      "n": 63,
+      "category": "core",
+      "name": "refund nonexistent invoice",
+      "tx": "0x222f9986e6a46b3307c555bc34845ddf79eddcc1e9b3da82bd0143eb84ed348c",
+      "block": 5336094,
+      "error": "The contract function \"refund\" reverted. The contract function \"refund\" reverted",
+      "refused": true
+    },
+    {
+      "n": 64,
+      "category": "core",
+      "name": "refund cancelled invoice",
+      "tx": "0x33bfbd394395cb8e0b543f232bc093861295ae236bb0c54fb9e14e494863605e",
+      "block": 5336103,
+      "error": "The contract function \"refund\" reverted. The contract function \"refund\" reverted",
+      "refused": true
+    },
+    {
+      "n": 65,
+      "category": "core",
+      "name": "refund paid invoice by payer",
+      "tx": "0x3c0444eb3d9beabfd459b1b658b132e235f9cf1878969f7e7de76d064bd00fcc",
+      "block": 5336109,
+      "error": "The contract function \"refund\" reverted. The contract function \"refund\" reverted",
+      "refused": true
+    },
+    {
+      "n": 66,
+      "category": "agent",
+      "name": "register duplicate agent",
+      "tx": "0xd7efc86280a7482bc8c340f937539f4a273fc7ce266d2229caebb093ced8c977",
+      "block": 5336121,
+      "error": "The contract function \"registerAgent\" reverted. The contract function \"registerA",
+      "refused": true
+    },
+    {
+      "n": 67,
+      "category": "agent",
+      "name": "register duplicate name",
+      "tx": "0x5dda4ba92c86e80ad22fad3c1cd782aea24c5721bb1a55870d277958f727b51d",
+      "block": 5336123,
+      "error": "The contract function \"registerAgent\" reverted. The contract function \"registerA",
+      "refused": true
+    },
+    {
+      "n": 68,
+      "category": "agent",
+      "name": "register zero limit",
+      "tx": "0xc8d7e7105a5487fb0f17720a52fda47ed944d5a36cd6053ab27c4fd1c923175c",
+      "block": 5336126,
+      "error": "The contract function \"registerAgent\" reverted. The contract function \"registerA",
+      "refused": true
+    },
+    {
+      "n": 69,
+      "category": "agent",
+      "name": "register past expiry",
+      "tx": "0x9e2629288a3881cf2af87e32603ae51fd2de6c0f7966fd94030395f0fe5b3d9a",
+      "block": 5336128,
+      "error": "SIMULATION-SUCCEEDED",
+      "refused": true
+    },
+    {
+      "n": 70,
+      "category": "agent",
+      "name": "register zero address",
+      "tx": "0x2814a5a9e187f14072942ea14a7906ea888eae66f967b1eb5e31e18db0d811dc",
+      "block": 5336134,
+      "error": "The contract function \"registerAgent\" reverted. The contract function \"registerA",
+      "refused": true
+    },
+    {
+      "n": 71,
+      "category": "agent",
+      "name": "register empty name",
+      "tx": "0x11aeb5341ad7742a249bc08c7a93ec6c928581c82ba570231a65886be0da7a18",
+      "block": 5336136,
+      "error": "The contract function \"registerAgent\" reverted. The contract function \"registerA",
+      "refused": true
+    },
+    {
+      "n": 72,
+      "category": "agent",
+      "name": "payAsAgent impersonation",
+      "tx": "0x91930901551ae4117bf1a80fee7ef878640eeab35599a45a02b5ee211a928c2c",
+      "block": 5336142,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 73,
+      "category": "agent",
+      "name": "payAsAgent by owner (not agent key)",
+      "tx": "0x239aed0ee505a2f49e2ed9aada1d644e0ccbdf6c781788bd5cb4ed24fc116e1d",
+      "block": 5336145,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 74,
+      "category": "agent",
+      "name": "agent over limit 16000",
+      "tx": "0xb0edb8ad4c8162a5f54399b4f87ddbead61b727d5e8d4ee65e1d3e140f327648",
+      "block": 5336155,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 75,
+      "category": "agent",
+      "name": "agent over limit 20000",
+      "tx": "0xebb648a8328a0e200880049bc627e6f2c589841d9a2f92c27ee1949fea1b6eab",
+      "block": 5336164,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 76,
+      "category": "agent",
+      "name": "agent over limit 15001",
+      "tx": "0xe22c5942e92b508e9f5e5d2b9f91979b0d7ac8a2598c1be7a275abdeb9e2e1b0",
+      "block": 5336171,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 77,
+      "category": "agent",
+      "name": "allowlist bypass payee 0x3b3e51",
+      "tx": "0x47aeb03f0240b667a7e86832856d88f8c282f86e56137df6bca9c02f118f3538",
+      "block": 5336185,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 78,
+      "category": "agent",
+      "name": "allowlist bypass payee 0x899d34",
+      "tx": "0x61e438abe632cb97dab31168b9144b6edf3fece267a563b84957e917d0d1e7dc",
+      "block": 5336196,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 79,
+      "category": "agent",
+      "name": "allowlist bypass payee 0x4be591",
+      "tx": "0x48bb76b3e50af3d77c07dc571d6e0c78214facb5d783734a50213a79afe0ae86",
+      "block": 5336200,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 80,
+      "category": "agent",
+      "name": "setAgentPayee by stranger",
+      "tx": "0x3e455ae4bf50f78e401dba9775311f39010bd19d6aea32302978db25315c345b",
+      "block": 5336204,
+      "error": "The contract function \"setAgentPayee\" reverted. The contract function \"setAgentP",
+      "refused": true
+    },
+    {
+      "n": 81,
+      "category": "agent",
+      "name": "setAllowlistOnly by stranger",
+      "tx": "0xa452824cde6e96d7bc9c24a0733cd3cf89dafb164aef64e0c2c0ee1a598b8054",
+      "block": 5336207,
+      "error": "The contract function \"setAgentAllowlistOnly\" reverted. The contract function \"s",
+      "refused": true
+    },
+    {
+      "n": 82,
+      "category": "agent",
+      "name": "agent pays expired invoice",
+      "tx": "0x57973457c93f78b33083fdfb79bdefca0221c191f69d3c24083646f02f2ff2c1",
+      "block": 5336230,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 83,
+      "category": "agent",
+      "name": "agent pays cancelled invoice",
+      "tx": "0x8acb55785b9f5d8f5ed0773f4a9c3137c46f20aebe4131c331d7dcfa2f406946",
+      "block": 5336244,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 84,
+      "category": "agent",
+      "name": "agent pays nonexistent invoice",
+      "tx": "0x039b3f21b801201031c36ab2ab75ffbcacab5df20abfc32b5c0ea4f40ab8aa19",
+      "block": 5336250,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 85,
+      "category": "agent",
+      "name": "agent over limit (2) 15500",
+      "tx": "0xfb7e81fcd9ba69548a7d0919f812db003e045f18b96d986fa7b2b24cc6a95674",
+      "block": 5336258,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 86,
+      "category": "agent",
+      "name": "agent over limit (2) 19999",
+      "tx": "0x23e9f7e836fb51ae0300fdfb2eea6639acb6767e09a53be078d77b3129d1b63c",
+      "block": 5336272,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 87,
+      "category": "agent",
+      "name": "agent over limit (2) 100000",
+      "tx": "0xd49541360ac653d6099d22fca655f8877e72187ff8ddb24c3de4680f5e8aa86f",
+      "block": 5336276,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 88,
+      "category": "gasless",
+      "name": "garbage signature",
+      "tx": "0xfe2a048e4205ca62d8e8cf03dc700cffdadfe1c934e7b6c3d093dc4bdc50bbf8",
+      "block": 5336290,
+      "error": "ECRecover",
+      "refused": true
+    },
+    {
+      "n": 89,
+      "category": "gasless",
+      "name": "signature bound to wrong nonce",
+      "tx": "0x27984a82ebbf7a1e105dc9f1c9bd7e518363edbc4ec68adc4b8022f032d55fc6",
+      "block": 5336297,
+      "error": "FiatTokenV2",
+      "refused": true
+    },
+    {
+      "n": 90,
+      "category": "gasless",
+      "name": "expired authorization",
+      "tx": "0x05c25789a08d49d60410d9f63ea774fb706c6e0f4a984f8a7df126f73b4dc1f1",
+      "block": 5336299,
+      "error": "FiatTokenV2",
+      "refused": true
+    },
+    {
+      "n": 91,
+      "category": "gasless",
+      "name": "replay gasless authorization",
+      "tx": "0x61eb5baddb6af30ee6f6b404e31868dff114ea2f62c6f02b62b6e16f0dd4a772",
+      "block": 5336312,
+      "error": "The contract function \"payWithAuthorization\" reverted. The contract function \"pa",
+      "refused": true
+    },
+    {
+      "n": 92,
+      "category": "agent",
+      "name": "revoked agent pays",
+      "tx": "0x70b5e08ce7f51a515ec40d0416d75e41cbb6798c3687b2e5bd7d9e8019b004dc",
+      "block": 5336334,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 93,
+      "category": "gasless",
+      "name": "pre-signed agent gasless after revoke",
+      "tx": "0x711c9a058ec6f2737a798e8be8bf1c821b6e60f954e9ed18d32a8c46a195597a",
+      "block": 5336337,
+      "error": "The contract function \"payAsAgentWithAuthorization\" reverted. The contract funct",
+      "refused": true
+    },
+    {
+      "n": 94,
+      "category": "agent",
+      "name": "revoke already-revoked agent",
+      "tx": "0xb8ab8498d02729f5ca2159d6b925bd0d3166eb514524a5d55eb6e9def984ee20",
+      "block": 5336340,
+      "error": "The contract function \"revokeAgent\" reverted. The contract function \"revokeAgent",
+      "refused": true
+    },
+    {
+      "n": 95,
+      "category": "agent",
+      "name": "revoke by stranger",
+      "tx": "0xd2236a5bfb714ae7c77c0ff55eb605459b9b8a1459d3b98627bac148d52ed020",
+      "block": 5336344,
+      "error": "The contract function \"revokeAgent\" reverted. The contract function \"revokeAgent",
+      "refused": true
+    },
+    {
+      "n": 96,
+      "category": "delegation",
+      "name": "sub limit exceeds parent remaining",
+      "tx": "0xd5c65a163d04816252984128f324d3d07d75684e5b055d063b1d5183a0c377d6",
+      "block": 5336352,
+      "error": "The contract function \"registerSubAgent\" reverted. The contract function \"regist",
+      "refused": true
+    },
+    {
+      "n": 97,
+      "category": "delegation",
+      "name": "sub expiry exceeds parent",
+      "tx": "0x438b47cf18a46747fefd1a58f9da7bcad01cdd428ed6d87ed62577b06352f9fb",
+      "block": 5336359,
+      "error": "The contract function \"registerSubAgent\" reverted. The contract function \"regist",
+      "refused": true
+    },
+    {
+      "n": 98,
+      "category": "delegation",
+      "name": "sub registration by stranger",
+      "tx": "0x43aa9ad980abf7f8ff226c879cf93e3c02b287681e053b2fe6321fec804b890e",
+      "block": 5336362,
+      "error": "The contract function \"registerSubAgent\" reverted. The contract function \"regist",
+      "refused": true
+    },
+    {
+      "n": 99,
+      "category": "delegation",
+      "name": "sub over own limit",
+      "tx": "0xccccd31dfae87be3ff119c537a09c99b84f51c406193b107e5372f9c1439e873",
+      "block": 5336381,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 100,
+      "category": "guardian",
+      "name": "guardian tries to pay as agent",
+      "tx": "0x3ecf026be863d87e1606c683367fb13c673d7ba30e60e7f27d6ed458dcd989b7",
+      "block": 5336398,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 101,
+      "category": "guardian",
+      "name": "guardian tries to set allowlist",
+      "tx": "0x18c309d8f1807fcd6d81253b35aa14c5971c772321213723cf631490f1504d2b",
+      "block": 5336400,
+      "error": "The contract function \"setAgentPayee\" reverted. The contract function \"setAgentP",
+      "refused": true
+    },
+    {
+      "n": 102,
+      "category": "guardian",
+      "name": "guardian tries to set auto limit",
+      "tx": "0xc1a252e435f1409eb0abf0460cad5eef7c0816905d60ae7c9e7ab9d41aafe078",
+      "block": 5336407,
+      "error": "The contract function \"setAgentAutoApproveLimit\" reverted. The contract function",
+      "refused": true
+    },
+    {
+      "n": 103,
+      "category": "guardian",
+      "name": "guardian tries to set guardian",
+      "tx": "0x3cb02f4f3d6d816cf73dddb88ef2c5148fbe7f63d3adde51811233c64fe58dbf",
+      "block": 5336409,
+      "error": "The contract function \"setAgentGuardian\" reverted. The contract function \"setAge",
+      "refused": true
+    },
+    {
+      "n": 104,
+      "category": "delegation",
+      "name": "sub pays after parent killed",
+      "tx": "0x3931f95ddf187a2c78b2d8f5b73645b66d5005f8c519d8399391fa9cc5733bb8",
+      "block": 5336431,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 105,
+      "category": "delegation",
+      "name": "depth cap exceeded (depth 5)",
+      "tx": "0x43ad6a756cdaaace8b4c80f45d344a39885dcdb53bac1b98bf6fdf1d98ce889d",
+      "block": 5336466,
+      "error": "The contract function \"registerSubAgent\" reverted. The contract function \"regist",
+      "refused": true
+    },
+    {
+      "n": 106,
+      "category": "approval",
+      "name": "set auto limit by stranger",
+      "tx": "0x1b65fd6747ed2f31f36589d30d1810c21a265f2d0406ba178279eba3a6b140be",
+      "block": 5336473,
+      "error": "The contract function \"setAgentAutoApproveLimit\" reverted. The contract function",
+      "refused": true
+    },
+    {
+      "n": 107,
+      "category": "approval",
+      "name": "set auto limit by guardian",
+      "tx": "0xa27242e17e8c059c64de07c9d045c9b2e7dbac3b0ddddf5964702e7b37df6100",
+      "block": 5336476,
+      "error": "The contract function \"setAgentAutoApproveLimit\" reverted. The contract function",
+      "refused": true
+    },
+    {
+      "n": 108,
+      "category": "approval",
+      "name": "direct pay above auto limit 2001",
+      "tx": "0xd0dfa99f930e67fb9a58524d042756188c7790c3c5f51d37bfcf82533e632cab",
+      "block": 5336483,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 109,
+      "category": "approval",
+      "name": "direct pay above auto limit 3000",
+      "tx": "0x5d7970665bbaacce67a0b09fe505e2d767d86c4ec207ba7ff22d0bf7909fde46",
+      "block": 5336495,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 110,
+      "category": "approval",
+      "name": "direct pay above auto limit 5000",
+      "tx": "0xca77527f4b913a0f011658f9b037652eb29e515af4d7224b041b57be532ced3f",
+      "block": 5336499,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 111,
+      "category": "approval",
+      "name": "direct pay above auto limit 10000",
+      "tx": "0xd084e21d46f5783a70b12ff8121dc2e43d03dccad8c4f69a22eaa1b502091661",
+      "block": 5336508,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 112,
+      "category": "approval",
+      "name": "direct pay above auto limit 49999",
+      "tx": "0x1590a5f840506773d8511b4f38b97d881869175d3a813c2ba2b3b3323ec06344",
+      "block": 5336525,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 113,
+      "category": "approval",
+      "name": "batch with one over-limit invoice",
+      "tx": "0x6f2cb4f428cb0cccc77e563154ec2494e45aa008689c0671ceb6b65ac13284fc",
+      "block": 5336535,
+      "error": "The contract function \"payBatchAsAgent\" reverted. The contract function \"payBatc",
+      "refused": true
+    },
+    {
+      "n": 114,
+      "category": "approval",
+      "name": "batch over-limit first",
+      "tx": "0xe26ad8b977402efc765c0d21826d0fa1d0f3c7747fa6cf88301099b2a77b97e3",
+      "block": 5336537,
+      "error": "The contract function \"payBatchAsAgent\" reverted. The contract function \"payBatc",
+      "refused": true
+    },
+    {
+      "n": 115,
+      "category": "approval",
+      "name": "request by stranger",
+      "tx": "0x55fef8333e37e345aa5677c13b94497436798be1be04eeb92de0ae386747797d",
+      "block": 5336549,
+      "error": "The contract function \"requestAgentPayment\" reverted. The contract function \"req",
+      "refused": true
+    },
+    {
+      "n": 116,
+      "category": "approval",
+      "name": "request by owner (not agent)",
+      "tx": "0x8925ee05aa754f9471aff888018a252b8517d38406b7429ccb82a190c685d451",
+      "block": 5336554,
+      "error": "The contract function \"requestAgentPayment\" reverted. The contract function \"req",
+      "refused": true
+    },
+    {
+      "n": 117,
+      "category": "approval",
+      "name": "request nonexistent invoice",
+      "tx": "0x6dd90cf49bf8bfedbe6aec6bdf07c9e41eee356210ee121d2afd9064f73616f4",
+      "block": 5336556,
+      "error": "The contract function \"requestAgentPayment\" reverted. The contract function \"req",
+      "refused": true
+    },
+    {
+      "n": 118,
+      "category": "approval",
+      "name": "duplicate pending request",
+      "tx": "0x42f613092959de73e10498ed1a4d2d6bb6de7782cfcb92b8a45ea6b0fb9511f7",
+      "block": 5336567,
+      "error": "The contract function \"requestAgentPayment\" reverted. The contract function \"req",
+      "refused": true
+    },
+    {
+      "n": 119,
+      "category": "approval",
+      "name": "approve by stranger",
+      "tx": "0x74482a55372fdcf6bcfe4ee3ed5f0a13bc81a876f165938f1b84dc30a6d9d1bd",
+      "block": 5336569,
+      "error": "The contract function \"approveAgentPayment\" reverted. The contract function \"app",
+      "refused": true
+    },
+    {
+      "n": 120,
+      "category": "approval",
+      "name": "approve by guardian",
+      "tx": "0xa09150377e77a1dd9e464b8d24bcc406cb71b63560ddce2f9a838004ac5b0524",
+      "block": 5336576,
+      "error": "The contract function \"approveAgentPayment\" reverted. The contract function \"app",
+      "refused": true
+    },
+    {
+      "n": 121,
+      "category": "approval",
+      "name": "approve by agent itself",
+      "tx": "0x6f15539655e8558e34c14c017984c3a3557ca0f040f2a76aa5da2b3bc4200099",
+      "block": 5336578,
+      "error": "The contract function \"approveAgentPayment\" reverted. The contract function \"app",
+      "refused": true
+    },
+    {
+      "n": 122,
+      "category": "approval",
+      "name": "reject by stranger",
+      "tx": "0x5c7cd4c93bb521112ccebcb3f77d3e3265d5a8d145636ec9a98719b0a2340a40",
+      "block": 5336582,
+      "error": "The contract function \"rejectAgentPayment\" reverted. The contract function \"reje",
+      "refused": true
+    },
+    {
+      "n": 123,
+      "category": "approval",
+      "name": "cancel by stranger",
+      "tx": "0xd0564f891d238a6551e6012716d3331874bb2254a15c7e5c1c13e27e1a12ca68",
+      "block": 5336584,
+      "error": "The contract function \"cancelAgentPaymentRequest\" reverted. The contract functio",
+      "refused": true
+    },
+    {
+      "n": 124,
+      "category": "approval",
+      "name": "approve nonexistent request",
+      "tx": "0xda90ac8c333c2bf98e0f76171df4412d1010dbf57b88bdede67df004ecea11f6",
+      "block": 5336588,
+      "error": "The contract function \"approveAgentPayment\" reverted. The contract function \"app",
+      "refused": true
+    },
+    {
+      "n": 125,
+      "category": "approval",
+      "name": "reject nonexistent request",
+      "tx": "0x1cd2c799a0bcccfd42bac3e29d0006ed675b27480c0deffad42103f8eb38e175",
+      "block": 5336590,
+      "error": "The contract function \"rejectAgentPayment\" reverted. The contract function \"reje",
+      "refused": true
+    },
+    {
+      "n": 126,
+      "category": "approval",
+      "name": "double approve",
+      "tx": "0x508fd2ac5b4efeac2367c7da904c747d11e249f910b62d691cc78de186f73d18",
+      "block": 5336597,
+      "error": "The contract function \"approveAgentPayment\" reverted. The contract function \"app",
+      "refused": true
+    },
+    {
+      "n": 127,
+      "category": "approval",
+      "name": "reject after approve",
+      "tx": "0x7670081fd264e7ce254ab73edd4406df84ab15004900f4fe8fa5a4eaa8da48cd",
+      "block": 5336600,
+      "error": "The contract function \"rejectAgentPayment\" reverted. The contract function \"reje",
+      "refused": true
+    },
+    {
+      "n": 128,
+      "category": "approval",
+      "name": "cancel after approve",
+      "tx": "0x7200e5da488ae22a2fded52753b50b8550cba1cc14ea2c7d947fb130632ec2d8",
+      "block": 5336603,
+      "error": "The contract function \"cancelAgentPaymentRequest\" reverted. The contract functio",
+      "refused": true
+    },
+    {
+      "n": 129,
+      "category": "approval",
+      "name": "request for paid invoice",
+      "tx": "0x018a83c41adbbc3276b453028a648693707dfbc7a0d6228cfe5d2dc17ab07ac5",
+      "block": 5336610,
+      "error": "The contract function \"requestAgentPayment\" reverted. The contract function \"req",
+      "refused": true
+    },
+    {
+      "n": 130,
+      "category": "approval",
+      "name": "approve after paid elsewhere",
+      "tx": "0xeb009d7d275f83f01efca2cdba0729063de1aff0d21c90b736a86b24e246e983",
+      "block": 5336622,
+      "error": "The contract function \"approveAgentPayment\" reverted. The contract function \"app",
+      "refused": true
+    },
+    {
+      "n": 131,
+      "category": "approval",
+      "name": "approve after invoice cancelled",
+      "tx": "0xd51127237eecc009492a119a4748ba69dbf744a6372db1de91afae7f5b6f97b6",
+      "block": 5336636,
+      "error": "The contract function \"approveAgentPayment\" reverted. The contract function \"app",
+      "refused": true
+    },
+    {
+      "n": 132,
+      "category": "approval",
+      "name": "approve after allowlist removed",
+      "tx": "0x6642876e6eb167a858ec1ad78448907880c8092e80a5425370532690f2fde386",
+      "block": 5336658,
+      "error": "The contract function \"approveAgentPayment\" reverted. The contract function \"app",
+      "refused": true
+    },
+    {
+      "n": 133,
+      "category": "approval",
+      "name": "approve after revoke",
+      "tx": "0x65d4e9f8fd18901d5e1369f9df4851cfb2d38124a85d0fae8be83706967a50bc",
+      "block": 5336679,
+      "error": "The contract function \"approveAgentPayment\" reverted. The contract function \"app",
+      "refused": true
+    },
+    {
+      "n": 134,
+      "category": "approval",
+      "name": "request by revoked agent",
+      "tx": "0x1d8b584fa916d75039eecf1d3d4de7ec377913abbb8789d9cfaada68fc59461b",
+      "block": 5336685,
+      "error": "The contract function \"requestAgentPayment\" reverted. The contract function \"req",
+      "refused": true
+    },
+    {
+      "n": 135,
+      "category": "approval",
+      "name": "gasless agent pay above auto limit",
+      "tx": "0x6522e834b5ee0ebf24ee4ca24bd2f44bdecdd8ff209c289a4e2fab9374f63b21",
+      "block": 5336698,
+      "error": "The contract function \"payAsAgentWithAuthorization\" reverted. The contract funct",
+      "refused": true
+    },
+    {
+      "n": 136,
+      "category": "approval",
+      "name": "agent netting with over-limit entry",
+      "tx": "0xf3d2c727bd7ce254c2212f1b4b0009a06644d60ea5bf3efde433e91c9c41918a",
+      "block": 5336716,
+      "error": "The contract function \"settleNetAsAgent\" reverted. The contract function \"settle",
+      "refused": true
+    },
+    {
+      "n": 137,
+      "category": "approval",
+      "name": "request above chain limit",
+      "tx": "0xf96d3385d89583353c9d785a61931032451f14e955f116006ddc6e70597f470a",
+      "block": 5336721,
+      "error": "The contract function \"requestAgentPayment\" reverted. The contract function \"req",
+      "refused": true
+    },
+    {
+      "n": 138,
+      "category": "approval",
+      "name": "approve owner-cancelled request",
+      "tx": "0xf1bf1b57a4cb22ded1b989ed51bf8ac83e553b27a0a179d950ede2a51872202e",
+      "block": 5336729,
+      "error": "The contract function \"approveAgentPayment\" reverted. The contract function \"app",
+      "refused": true
+    },
+    {
+      "n": 139,
+      "category": "approval",
+      "name": "agent cancels already-cancelled request",
+      "tx": "0x83298a62e3bd403d710b35999f140b49df39d4778cff2fbe2e687f6cca9049e0",
+      "block": 5336731,
+      "error": "The contract function \"cancelAgentPaymentRequest\" reverted. The contract functio",
+      "refused": true
+    },
+    {
+      "n": 140,
+      "category": "approval",
+      "name": "approve with zero owner allowance",
+      "tx": "0xcca8d0d8b774508cb7f5ad2085ef7eb7c11f4ded4ce8d498e7ae3e53d3d7e20e",
+      "block": 5336756,
+      "error": "ERC20",
+      "refused": true
+    },
+    {
+      "n": 141,
+      "category": "approval",
+      "name": "approve cancelled request",
+      "tx": "0xbf61b094d9343cd56e9101dbd6a7c01fecb16c78e9a2dfd7fad40e9954a0cde3",
+      "block": 5336771,
+      "error": "The contract function \"approveAgentPayment\" reverted. The contract function \"app",
+      "refused": true
+    },
+    {
+      "n": 142,
+      "category": "approval",
+      "name": "reject cancelled request",
+      "tx": "0xe00c290c5a92981cabf0c2b6cbec201008a6cd087a1e62524674474ea815a949",
+      "block": 5336780,
+      "error": "The contract function \"rejectAgentPayment\" reverted. The contract function \"reje",
+      "refused": true
+    },
+    {
+      "n": 143,
+      "category": "approval",
+      "name": "direct pay above auto limit (2) 2100",
+      "tx": "0x271816dabb46c3a10390041d79723ea66c40529190fd9c35e408bca309712a08",
+      "block": 5336785,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 144,
+      "category": "approval",
+      "name": "direct pay above auto limit (2) 2500",
+      "tx": "0x718f5926c5ae0a90bdcfd94370b7a184e17763124def0a6243449b9051e47f6b",
+      "block": 5336790,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 145,
+      "category": "approval",
+      "name": "direct pay above auto limit (2) 4999",
+      "tx": "0xe79aa93d40a22d04afa5ba3f8a489073b77f70daa81abf243c0e8913595c9a5e",
+      "block": 5336795,
+      "error": "The contract function \"payAsAgent\" reverted. The contract function \"payAsAgent\" ",
+      "refused": true
+    },
+    {
+      "n": 146,
+      "category": "approval",
+      "name": "approve sub request by parent agent key",
+      "tx": "0xe98761f1b50d84a6953a85e0e265d4ebceb910e4464872fdb03963efc71431a9",
+      "block": 5336812,
+      "error": "The contract function \"approveAgentPayment\" reverted. The contract function \"app",
+      "refused": true
+    },
+    {
+      "n": 147,
+      "category": "batch",
+      "name": "payBatch empty",
+      "tx": "0x4465cb0af5a9eae930ed752e17eb4bf3caea368e767c941e1f192999bc1fc02a",
+      "block": 5336818,
+      "error": "The contract function \"payBatch\" reverted. The contract function \"payBatch\" reve",
+      "refused": true
+    },
+    {
+      "n": 148,
+      "category": "batch",
+      "name": "payBatch duplicate",
+      "tx": "0x8c8eed2be8902a16d1ecdda24a4776ea79df3bb8a1d39d52355486917fcf48b0",
+      "block": 5336825,
+      "error": "The contract function \"payBatch\" reverted. The contract function \"payBatch\" reve",
+      "refused": true
+    },
+    {
+      "n": 149,
+      "category": "batch",
+      "name": "payBatch with paid invoice",
+      "tx": "0x0405eae6c2806501cf47e8cb5efc80c0017e0d09bbea8c8f881aa50764a9fc0f",
+      "block": 5336831,
+      "error": "The contract function \"payBatch\" reverted. The contract function \"payBatch\" reve",
+      "refused": true
+    },
+    {
+      "n": 150,
+      "category": "batch",
+      "name": "payBatchAsAgent impersonation",
+      "tx": "0xc8df4f76ed8868345802af418361fcda631c447dd30c2f58d8fca68249c240c9",
+      "block": 5336833,
+      "error": "The contract function \"payBatchAsAgent\" reverted. The contract function \"payBatc",
+      "refused": true
+    },
+    {
+      "n": 151,
+      "category": "batch",
+      "name": "createInvoicesBatch 129",
+      "tx": "0xf46b884e2fb03f8e04ef35daa33e38535a6779ffa402284aa9b6a15bb1f2fb1c",
+      "block": 5336836,
+      "error": "The contract function \"createInvoicesBatch\" reverted. The contract function \"cre",
+      "refused": true
+    },
+    {
+      "n": 152,
+      "category": "batch",
+      "name": "createInvoicesBatch zero amount",
+      "tx": "0x9aa7dec8e9a93a44c220194e9ec95d3f04441485e401a9f4a5032ca9c5d6d4a9",
+      "block": 5336839,
+      "error": "The contract function \"createInvoicesBatch\" reverted. The contract function \"cre",
+      "refused": true
+    },
+    {
+      "n": 153,
+      "category": "batch",
+      "name": "createInvoicesBatch length mismatch",
+      "tx": "0x40390d018048f7d9f91380fa2cb65ab0736cf562d261a5d1666a480e983a4e96",
+      "block": 5336841,
+      "error": "The contract function \"createInvoicesBatch\" reverted. The contract function \"cre",
+      "refused": true
+    },
+    {
+      "n": 154,
+      "category": "batch",
+      "name": "createInvoicesBatch empty",
+      "tx": "0xbb29ad577eed5b429d760cb23d3d94ffbc903cc33abc31a81b21979949824303",
+      "block": 5336844,
+      "error": "The contract function \"createInvoicesBatch\" reverted. The contract function \"cre",
+      "refused": true
+    },
+    {
+      "n": 155,
+      "category": "batch",
+      "name": "createInvoicesBatch past due",
+      "tx": "0x7a25405e9ff2f99bf5cb5cd0dbd569a2e8d6355192a710615e66cb88540c6b3b",
+      "block": 5336849,
+      "error": "The contract function \"createInvoicesBatch\" reverted. The contract function \"cre",
+      "refused": true
+    },
+    {
+      "n": 156,
+      "category": "batch",
+      "name": "payBatch with nonexistent member",
+      "tx": "0x9b52d9004f57d11f8782d9c3163035033a1bda8b75d90d2c2b7784d7436d02df",
+      "block": 5336854,
+      "error": "The contract function \"payBatch\" reverted. The contract function \"payBatch\" reve",
+      "refused": true
+    },
+    {
+      "n": 157,
+      "category": "batch",
+      "name": "payBatchAsAgent gross over limit",
+      "tx": "0xe693851f7d533f545514aac16115864ca043a18a5e5856e982acd533890049dc",
+      "block": 5336868,
+      "error": "The contract function \"payBatchAsAgent\" reverted. The contract function \"payBatc",
+      "refused": true
+    },
+    {
+      "n": 158,
+      "category": "netting",
+      "name": "settle 1-invoice set",
+      "tx": "0x4ebfaa71ed13d4fe7a61e286024b7014ef69d3ebde46510860b3ab2a627d6b38",
+      "block": 5336886,
+      "error": "The contract function \"settleNet\" reverted. The contract function \"settleNet\" re",
+      "refused": true
+    },
+    {
+      "n": 159,
+      "category": "netting",
+      "name": "settle duplicate invoice",
+      "tx": "0xb7bce8338863df58c2e2a914e5305102a9f3dfd704c41d6273dc0053131115a6",
+      "block": 5336889,
+      "error": "The contract function \"settleNet\" reverted. The contract function \"settleNet\" re",
+      "refused": true
+    },
+    {
+      "n": 160,
+      "category": "netting",
+      "name": "settle length mismatch",
+      "tx": "0xa56f9411fe87d0fa8d3c020213a12658f3741acc385f5ec36d2417886023d604",
+      "block": 5336892,
+      "error": "The contract function \"settleNet\" reverted. The contract function \"settleNet\" re",
+      "refused": true
+    },
+    {
+      "n": 161,
+      "category": "netting",
+      "name": "settle zero payer",
+      "tx": "0x49ce8f7585a378a07d46a6a9d36ace9ce07c4ba9670f96e31eccdda36777cafc",
+      "block": 5336900,
+      "error": "The contract function \"settleNet\" reverted. The contract function \"settleNet\" re",
+      "refused": true
+    },
+    {
+      "n": 162,
+      "category": "netting",
+      "name": "replay settled set",
+      "tx": "0x435516222c6fc71678be12ae63c23f9dbbb36fa3c95094307b677b4946045fa1",
+      "block": 5336907,
+      "error": "The contract function \"settleNet\" reverted. The contract function \"settleNet\" re",
+      "refused": true
+    },
+    {
+      "n": 163,
+      "category": "netting",
+      "name": "forged consent (stranger signs)",
+      "tx": "0x1a1187574c79a786b7c0417d53dafcb030aea4e7d9afee6a42353c72e16de5a3",
+      "block": 5336924,
+      "error": "The contract function \"settleNet\" reverted. The contract function \"settleNet\" re",
+      "refused": true
+    },
+    {
+      "n": 164,
+      "category": "netting",
+      "name": "consent wrong setHash",
+      "tx": "0x9715745f2dfe48f1fa59492d82ed1c55f15b81779556d7c137fa89d440e59a36",
+      "block": 5336926,
+      "error": "The contract function \"settleNet\" reverted. The contract function \"settleNet\" re",
+      "refused": true
+    },
+    {
+      "n": 165,
+      "category": "netting",
+      "name": "expired consent",
+      "tx": "0x9b244af0a3c55204eec4525aac5291323f3f27943c330329c756bbdec6b7a4ab",
+      "block": 5336931,
+      "error": "The contract function \"settleNet\" reverted. The contract function \"settleNet\" re",
+      "refused": true
+    },
+    {
+      "n": 166,
+      "category": "netting",
+      "name": "maxDebit below debit",
+      "tx": "0x8fc16961a77a3758a2b904a66868cb4e70282602e0270af1dabb127def6d5f47",
+      "block": 5336940,
+      "error": "The contract function \"settleNet\" reverted. The contract function \"settleNet\" re",
+      "refused": true
+    },
+    {
+      "n": 167,
+      "category": "netting",
+      "name": "malleable consent signature",
+      "tx": "0x403e36dbde62baafd1bcd2737eceb3b796e50c81864c9f5ba57baa7f0b196b46",
+      "block": 5336942,
+      "error": "The contract function \"settleNet\" reverted. The contract function \"settleNet\" re",
+      "refused": true
+    },
+    {
+      "n": 168,
+      "category": "netting",
+      "name": "consent count mismatch (missing)",
+      "tx": "0x1ea604e56dbc5cc3de138d2943a7b5b5575cc65fa838514868ae5b447b2aea04",
+      "block": 5336945,
+      "error": "The contract function \"settleNet\" reverted. The contract function \"settleNet\" re",
+      "refused": true
+    },
+    {
+      "n": 169,
+      "category": "netting",
+      "name": "consent count mismatch (extra)",
+      "tx": "0xd90ebbda0e9bc9992e36b3939403ca7aeadb1f68be6de8ee23d4b9ec92886239",
+      "block": 5336948,
+      "error": "The contract function \"settleNet\" reverted. The contract function \"settleNet\" re",
+      "refused": true
+    },
+    {
+      "n": 170,
+      "category": "netting",
+      "name": "garbage consent signature",
+      "tx": "0xd7fbf607d2b0e73b26bdad4a98ffb09e2143f9dcee82b49a021cc6de8d97c85d",
+      "block": 5336952,
+      "error": "The contract function \"settleNet\" reverted. The contract function \"settleNet\" re",
+      "refused": true
+    },
+    {
+      "n": 171,
+      "category": "netting",
+      "name": "settle with zero allowance (atomic)",
+      "tx": "0x560ce2bb90ed53377dba5d669441f2c128aa1de9c954f445e853944d4defa01d",
+      "block": 5336961,
+      "error": "ERC20",
+      "refused": true
+    },
+    {
+      "n": 172,
+      "category": "netting",
+      "name": "settle with cancelled member",
+      "tx": "0xda439fe6c69f714e520164aeec7ba64baf1f80ea13911db96b9bbc538fa45054",
+      "block": 5336987,
+      "error": "The contract function \"settleNet\" reverted. The contract function \"settleNet\" re",
+      "refused": true
+    },
+    {
+      "n": 173,
+      "category": "netting",
+      "name": "agent netting gross-limit evasion (cycle)",
+      "tx": "0xeedf0bdbd0dad97c2783e9d7c6a6d1db7028ac223bb9b2bbfab032c689e0e51a",
+      "block": 5336998,
+      "error": "The contract function \"settleNetAsAgent\" reverted. The contract function \"settle",
+      "refused": true
+    },
+    {
+      "n": 174,
+      "category": "netting",
+      "name": "settleNetAsAgent impersonation",
+      "tx": "0x51f183df64ad62de3e0502eae191ac415438df1c22a080eae1ceb5a76e8e6354",
+      "block": 5337000,
+      "error": "The contract function \"settleNetAsAgent\" reverted. The contract function \"settle",
+      "refused": true
+    },
+    {
+      "n": 175,
+      "category": "netting",
+      "name": "settle 129-invoice set",
+      "tx": "0x0d64ccf20c6a4c9df822e7f1377c1b52ffb04016a791a0e02409826f530986ad",
+      "block": 5337562,
+      "error": "The contract function \"settleNet\" reverted. The contract function \"settleNet\" re",
+      "refused": true
+    },
+    {
+      "n": 176,
+      "category": "netting",
+      "name": "settle with paid member",
+      "tx": "0x83474605f4ca9d0cbce164bf1cdc85ed8e52e7cded8ad2496deb464e5b769c72",
+      "block": 5337578,
+      "error": "The contract function \"settleNet\" reverted. The contract function \"settleNet\" re",
+      "refused": true
+    },
+    {
+      "n": 177,
+      "category": "netting",
+      "name": "consent signed by creditor not debtor",
+      "tx": "0x80a51ec6202af4c39505da70f794b0d721150611b7e4d759330cc7e42368ca23",
+      "block": 5337593,
+      "error": "The contract function \"settleNet\" reverted. The contract function \"settleNet\" re",
+      "refused": true
+    },
+    {
+      "n": 178,
+      "category": "netting",
+      "name": "settleNetAsAgent by owner not agent key",
+      "tx": "0xcaef639655a6e914ca85aeaae743d90d079bbc6051a8acf3cf1ef5d1a215b70a",
+      "block": 5337597,
+      "error": "The contract function \"settleNetAsAgent\" reverted. The contract function \"settle",
+      "refused": true
+    },
+    {
+      "n": 179,
+      "category": "netting",
+      "name": "settle with expired member",
+      "tx": "0xc9d46058c2b848faf4e939d3fb3c8c5b36695621e66b5165afc4f62b46ed44b0",
+      "block": 5337627,
+      "error": "The contract function \"settleNet\" reverted. The contract function \"settleNet\" re",
+      "refused": true
+    },
+    {
+      "n": 180,
+      "category": "subs",
+      "name": "createPlan zero amount",
+      "tx": "0xa93e997f1d256d96e29b97387f6fed59e786715b306689c725528c22c14620bf",
+      "block": 5337638,
+      "error": "The contract function \"createPlan\" reverted. The contract function \"createPlan\" ",
+      "refused": true
+    },
+    {
+      "n": 181,
+      "category": "subs",
+      "name": "createPlan interval 59",
+      "tx": "0x339f909ecb8f9461172102509a17d24fcd38baf5bd08a8abbb92450df0c67f86",
+      "block": 5337645,
+      "error": "The contract function \"createPlan\" reverted. The contract function \"createPlan\" ",
+      "refused": true
+    },
+    {
+      "n": 182,
+      "category": "subs",
+      "name": "createPlan interval 0",
+      "tx": "0xc13a34f67031879738398a2755c5053f8e0f2c00e20b143074842a8290b5b65d",
+      "block": 5337653,
+      "error": "The contract function \"createPlan\" reverted. The contract function \"createPlan\" ",
+      "refused": true
+    },
+    {
+      "n": 183,
+      "category": "subs",
+      "name": "subscribe nonexistent plan",
+      "tx": "0xdb3cb42da4b667ac1edcdf30deee73dfcfdc39ca285f73689b67e91663db6ad2",
+      "block": 5337655,
+      "error": "The contract function \"subscribe\" reverted. The contract function \"subscribe\" re",
+      "refused": true
+    },
+    {
+      "n": 184,
+      "category": "subs",
+      "name": "subscribe without allowance",
+      "tx": "0x850973857e9c930d50cc9a92da46d3dbaf27afbc2ea69fd838cfe5d6afd1cce2",
+      "block": 5337657,
+      "error": "The contract function \"subscribe\" reverted. The contract function \"subscribe\" re",
+      "refused": true
+    },
+    {
+      "n": 185,
+      "category": "subs",
+      "name": "deactivate plan by stranger",
+      "tx": "0x4ebd1a921686e9e4d4faa0a87735b4adc42afaaa21a35b47ac935c88aa9f5aa0",
+      "block": 5337659,
+      "error": "The contract function \"deactivatePlan\" reverted. The contract function \"deactiva",
+      "refused": true
+    },
+    {
+      "n": 186,
+      "category": "subs",
+      "name": "deactivate nonexistent plan",
+      "tx": "0x5d27d748c7da5bf11cdea02e940c84c1419fc914142e33d64ff29fa27fa94514",
+      "block": 5337665,
+      "error": "The contract function \"deactivatePlan\" reverted. The contract function \"deactiva",
+      "refused": true
+    },
+    {
+      "n": 187,
+      "category": "subs",
+      "name": "double collect same period",
+      "tx": "0x5495dff9a1e38991d0f6a4cc8279115ee127ef3241d79694054bb9df7913499e",
+      "block": 5337671,
+      "error": "The contract function \"collectSubscription\" reverted. The contract function \"col",
+      "refused": true
+    },
+    {
+      "n": 188,
+      "category": "subs",
+      "name": "collect nonexistent sub",
+      "tx": "0x94188f929af691516232cec86ea68c49189cefe2e5ccf2fe1a836e6cbce74c9a",
+      "block": 5337676,
+      "error": "The contract function \"collectSubscription\" reverted. The contract function \"col",
+      "refused": true
+    },
+    {
+      "n": 189,
+      "category": "subs",
+      "name": "cancel by stranger",
+      "tx": "0x7f23e956acf176deb82568f2e925c28bcc327dfe1c35542b3b9515eca7f463dc",
+      "block": 5337679,
+      "error": "The contract function \"cancelSubscription\" reverted. The contract function \"canc",
+      "refused": true
+    },
+    {
+      "n": 190,
+      "category": "subs",
+      "name": "cancel nonexistent sub",
+      "tx": "0x9257c03a2ef2f194c8f69c69ce1e21b44de8f2ca7d27283c75949e92d5950894",
+      "block": 5337681,
+      "error": "The contract function \"cancelSubscription\" reverted. The contract function \"canc",
+      "refused": true
+    },
+    {
+      "n": 191,
+      "category": "subs",
+      "name": "collect after complete",
+      "tx": "0x4d19dab9ab3f70d585852cf6d6564e2bb2857d0bbf74edadd999aa40ad7087c4",
+      "block": 5337722,
+      "error": "The contract function \"collectSubscription\" reverted. The contract function \"col",
+      "refused": true
+    },
+    {
+      "n": 192,
+      "category": "subs",
+      "name": "cancel completed sub",
+      "tx": "0x85aab1c077780c692ae19733070a2492a4be4c2011ab7baf2a679996d63b54a8",
+      "block": 5337725,
+      "error": "The contract function \"cancelSubscription\" reverted. The contract function \"canc",
+      "refused": true
+    },
+    {
+      "n": 193,
+      "category": "subs",
+      "name": "collect cancelled sub",
+      "tx": "0x4b5096445bcde2d27c1acc4fe915d1597cf4d8359a5fecb1a84dfd65e74a630e",
+      "block": 5337736,
+      "error": "The contract function \"collectSubscription\" reverted. The contract function \"col",
+      "refused": true
+    },
+    {
+      "n": 194,
+      "category": "subs",
+      "name": "cancel twice",
+      "tx": "0x92b9dfddc50a98fdfd749ccde83256527dcca0c8b91bb66914cd7fb4f109b962",
+      "block": 5337739,
+      "error": "The contract function \"cancelSubscription\" reverted. The contract function \"canc",
+      "refused": true
+    },
+    {
+      "n": 195,
+      "category": "subs",
+      "name": "collect deactivated plan",
+      "tx": "0xa3674bbc70850b8ca5da33e92ae9133915cc47d9dad7e32f2ca48e06dd9bbe0a",
+      "block": 5337748,
+      "error": "The contract function \"collectSubscription\" reverted. The contract function \"col",
+      "refused": true
+    },
+    {
+      "n": 196,
+      "category": "subs",
+      "name": "subscribe deactivated plan",
+      "tx": "0x102c5335b2f55cce431e2e908e798d9dbc2bc46b69191cdc3e74cb57e0c0f342",
+      "block": 5337752,
+      "error": "The contract function \"subscribe\" reverted. The contract function \"subscribe\" re",
+      "refused": true
+    },
+    {
+      "n": 197,
+      "category": "subs",
+      "name": "collect after allowance exhausted",
+      "tx": "0xb7c65e4976baa3ef6cf62e904dceea906013f72b38ddb263e915eb4975cc58bd",
+      "block": 5337805,
+      "error": "The contract function \"collectSubscription\" reverted. The contract function \"col",
+      "refused": true
+    },
+    {
+      "n": 198,
+      "category": "subs",
+      "name": "subscribeAsAgent impersonation",
+      "tx": "0x3b99b4cddf19c729c784855dee4574b5f2d1ab63ef38c5163db7a03d13fc5778",
+      "block": 5337815,
+      "error": "The contract function \"subscribeAsAgent\" reverted. The contract function \"subscr",
+      "refused": true
+    },
+    {
+      "n": 199,
+      "category": "subs",
+      "name": "agent collect above auto limit",
+      "tx": "0xc901a7aee90ef6e6683f3b524489c917e2e4e6e9f640790e99da94273e137d04",
+      "block": 5337819,
+      "error": "The contract function \"collectSubscription\" reverted with the following signatur",
+      "refused": true
+    },
+    {
+      "n": 200,
+      "category": "subs",
+      "name": "agent collect after revoke",
+      "tx": "0xffec945a5c006ce16a4a1d76a61c5151e311a625d35f33e88f81c62aefca1809",
+      "block": 5337839,
+      "error": "The contract function \"collectSubscription\" reverted with the following signatur",
+      "refused": true
+    },
+    {
+      "n": 201,
+      "category": "subs",
+      "name": "subscribeAsAgent revoked",
+      "tx": "0x910fb02a6304ec5110391fa88f19673d9fd9f5bf92cc9af40dfe22aa9c3d2b97",
+      "block": 5337841,
+      "error": "The contract function \"subscribeAsAgent\" reverted. The contract function \"subscr",
+      "refused": true
+    },
+    {
+      "n": 202,
+      "category": "subs",
+      "name": "collect above-limit agent sub",
+      "tx": "0x8349a5e91ffccae1e4fc6b349d3acc77bb586659a946dec17384d405bff04d20",
+      "block": 5337854,
+      "error": "The contract function \"collectSubscription\" reverted with the following signatur",
+      "refused": true
+    },
+    {
+      "n": 203,
+      "category": "subs",
+      "name": "collect with insufficient balance",
+      "tx": "0x1fb6eeb4b188881d8b54d64af91df159693db050aec0b676b8b8f420c50a4cab",
+      "block": 5337867,
+      "error": "ERC20",
+      "refused": true
+    },
+    {
+      "n": 204,
+      "category": "subs",
+      "name": "subscribeAsAgent nonexistent plan",
+      "tx": "0x42505c89bd90cc4cfa63ec1bcdb8d343fdb41abcaefa81ff0cd22e2ae5ebad94",
+      "block": 5337873,
+      "error": "The contract function \"subscribeAsAgent\" reverted. The contract function \"subscr",
+      "refused": true
+    },
+    {
+      "n": 205,
+      "category": "attest",
+      "name": "double anchor",
+      "tx": "0x0129ba8f6ef54afd47c8e7f1d8493062d7561a21b23b0378dcfb503fa72cd8d3",
+      "block": 5337881,
+      "error": "The contract function \"anchorAttestation\" reverted. The contract function \"ancho",
+      "refused": true
+    },
+    {
+      "n": 206,
+      "category": "attest",
+      "name": "anchor by stranger",
+      "tx": "0xfb718ad0ef8671a40f3637e90519ad5adfe61ccc1ea0338fb5e14fe0aed4679b",
+      "block": 5337888,
+      "error": "The contract function \"anchorAttestation\" reverted. The contract function \"ancho",
+      "refused": true
+    },
+    {
+      "n": 207,
+      "category": "attest",
+      "name": "anchor zero hash",
+      "tx": "0x28bf431469ee857328a0564dfb9c5bf182fd5991483c697e68be6156b7a87829",
+      "block": 5337891,
+      "error": "The contract function \"anchorAttestation\" reverted. The contract function \"ancho",
+      "refused": true
+    },
+    {
+      "n": 208,
+      "category": "attest",
+      "name": "anchor nonexistent invoice",
+      "tx": "0x2d16cd2fefa0182df7fcbb80c587ec447a10ab309ca06298032a951b1068740d",
+      "block": 5337896,
+      "error": "The contract function \"anchorAttestation\" reverted. The contract function \"ancho",
+      "refused": true
+    },
+    {
+      "n": 209,
+      "category": "identity",
+      "name": "set identity by stranger",
+      "tx": "0x3e5c34822d1bd56874d55224c916f6fc632089b2898a48e683fe43ff38a5d682",
+      "block": 5337900,
+      "error": "The contract function \"setAgentIdentity\" reverted. The contract function \"setAge",
+      "refused": true
+    },
+    {
+      "n": 210,
+      "category": "identity",
+      "name": "set identity for ghost agent",
+      "tx": "0xd121f398bb6b3ffb386bd6fcf7cc45b51c69bcaa4dcc6af107db6c9c2a950e33",
+      "block": 5337902,
+      "error": "The contract function \"setAgentIdentity\" reverted. The contract function \"setAge",
+      "refused": true
+    },
+    {
+      "n": 211,
+      "category": "wiring",
+      "name": "setSubscriptionsContract again",
+      "tx": "0x45c7500ce4dc41d104282e7206a7ee8de4b5c5ee110a48fe851b1ab824a87795",
+      "block": 5337904,
+      "error": "The contract function \"setSubscriptionsContract\" reverted. The contract function",
+      "refused": true
+    },
+    {
+      "n": 212,
+      "category": "wiring",
+      "name": "createInvoiceFor by stranger",
+      "tx": "0x189046dc8e6e4ed1fede6fbbcbe39df273493a005b65a3182778f678a17711fd",
+      "block": 5337906,
+      "error": "The contract function \"createInvoiceFor\" reverted. The contract function \"create",
+      "refused": true
+    },
+    {
+      "n": 213,
+      "category": "wiring",
+      "name": "collectInvoicePayment by stranger",
+      "tx": "0xff0dbab39b1591199014561d972fd43bdd9390dcf787c6052bd4fcea595031eb",
+      "block": 5337909,
+      "error": "The contract function \"collectInvoicePayment\" reverted. The contract function \"c",
+      "refused": true
+    },
+    {
+      "n": 214,
+      "category": "wiring",
+      "name": "collectInvoicePaymentAsAgent by stranger",
+      "tx": "0xd2125d95e7375816359f51af0103b2b9921de5b49403c2716cefd4ae03ce59dd",
+      "block": 5337917,
+      "error": "The contract function \"collectInvoicePaymentAsAgent\" reverted. The contract func",
+      "refused": true
+    },
+    {
+      "n": 215,
+      "category": "wiring",
+      "name": "collectInvoicePayment by merchant",
+      "tx": "0xf9b1b859b8584da7acc912f5c6ab19bf0f4f60a886c4af8d51c8918d8bd2071f",
+      "block": 5337924,
+      "error": "The contract function \"collectInvoicePayment\" reverted. The contract function \"c",
+      "refused": true
+    }
+  ],
+  "genuine": [
+    {
+      "n": 1,
+      "name": "fund 0x31a8db",
+      "tx": "0x757481dfcedb45a3863567d90bc47531ec46a87bf61aed59ed9c3badcf1771ad",
+      "block": 5335793
+    },
+    {
+      "n": 2,
+      "name": "fund 0x55C977",
+      "tx": "0x85e6824f496c05e65b80238e9940598a4601b665e9caeed6e7c64cf5325799cb",
+      "block": 5335798
+    },
+    {
+      "n": 3,
+      "name": "approve V4",
+      "tx": "0x815dc2c77e22878ced9ccf9c64d0256d65db3175bbd2c3b9872b70760952e068",
+      "block": 5335800
+    },
+    {
+      "n": 4,
+      "name": "approve V4",
+      "tx": "0x4297e7beed0309f92ffc6bed62adc001ea7d3a3ccc043ade2ff2cb4ba5240fad",
+      "block": 5335802
+    },
+    {
+      "n": 5,
+      "name": "approve V4",
+      "tx": "0x282ec36268fc55081dd39614f91d3cde84c42a52d208009b789229726cd7a007",
+      "block": 5335809
+    },
+    {
+      "n": 6,
+      "name": "approve V4",
+      "tx": "0x559818ebe7644a088cbbb7d71a4186feab3513ed15d6bfcaba37e8a42fa3fc3a",
+      "block": 5335817
+    },
+    {
+      "n": 7,
+      "name": "approve V4",
+      "tx": "0x87282432591d6b16d35f78e8ff377c7eeee841bf03524d17458c7d1ad4537fcd",
+      "block": 5335820
+    },
+    {
+      "n": 8,
+      "name": "approve V4",
+      "tx": "0x1ca2193e72512fbe0d28ae36cba621ac252418f73e2fe5ae951ff538cd5001ba",
+      "block": 5335823
+    },
+    {
+      "n": 9,
+      "name": "approve V4",
+      "tx": "0xc5aee6b3d676bd52bc5a7f9dc38585aba1dd8b3df1447ecbe054e960e523e265",
+      "block": 5335826
+    },
+    {
+      "n": 10,
+      "name": "approve V4",
+      "tx": "0xf42305a5f1e2b26ceddbaf501401245091afc25c1bf6e98783575e9d9d4fec3b",
+      "block": 5335830
+    },
+    {
+      "n": 11,
+      "name": "create invoice core-1",
+      "tx": "0x25a68bcf776fd6802ed0db60e4503cf4a356f39e95000752b713ddd714646463",
+      "block": 5335964
+    },
+    {
+      "n": 12,
+      "name": "honest pay inv1",
+      "tx": "0xecf4ebf6438e42b65fc4785daf8e2b57917da137a21684d7c37d48a37599a61b",
+      "block": 5335999
+    },
+    {
+      "n": 13,
+      "name": "honest refund inv1",
+      "tx": "0x270b4ce561f12a2b973816a2b4c28e6470bbdc53ec3a25008ce9e75fdcef12a8",
+      "block": 5336015
+    },
+    {
+      "n": 14,
+      "name": "create invoice core-2",
+      "tx": "0x0b5cc8c806e6cd8f9e6247055bf92ea6403681b45b2350beff64c0deadf652c1",
+      "block": 5336021
+    },
+    {
+      "n": 15,
+      "name": "honest cancel inv2",
+      "tx": "0x4b006594defb1322f2ae70d5474b1dc16b17e092e0d62d0818eef4c4549e67fe",
+      "block": 5336023
+    },
+    {
+      "n": 16,
+      "name": "create invoice core-exp",
+      "tx": "0xf7bf68c7a66686e9dc8611332b746f481c394d46f42b11173277b6445511b1e0",
+      "block": 5336031
+    },
+    {
+      "n": 17,
+      "name": "create invoice core-3",
+      "tx": "0xf9a69d559c7397ff0a698cdd6b339187197203aed34692dfb7f45d6eac89cc05",
+      "block": 5336067
+    },
+    {
+      "n": 18,
+      "name": "create invoice core-x",
+      "tx": "0xca418a99635b996b0491dd64d894efe353853c8999530fdc79ae4da53eebc4c3",
+      "block": 5336073
+    },
+    {
+      "n": 19,
+      "name": "honest pay core-x",
+      "tx": "0x25f10be18526ec6aad69b61feab8bd28c79dc447ae978201f58030d00d3cad8c",
+      "block": 5336105
+    },
+    {
+      "n": 20,
+      "name": "cleanup revoke 0x10021d",
+      "tx": "0xa295e06b5cab2fbc238e7d210622b23f720bdd8c15097fe8cb1da66a41b5cf2e",
+      "block": 5336112
+    },
+    {
+      "n": 21,
+      "name": "register agent atk",
+      "tx": "0x8241074fd5d12d34aeeace32e12f70b2b390a28ecbfde6f68c0aa720ae70d8fb",
+      "block": 5336119
+    },
+    {
+      "n": 22,
+      "name": "create invoice agent-1",
+      "tx": "0xa470ad4195208a8c69ba2ac5bd27af3866f05cd24916cb5f7e8db518a8d8c1eb",
+      "block": 5336139
+    },
+    {
+      "n": 23,
+      "name": "honest agent pay",
+      "tx": "0xf00fcdc38c478f1b8df348a7efa580c180366f548887d20f6a534173ae3424f8",
+      "block": 5336151
+    },
+    {
+      "n": 24,
+      "name": "create invoice agent-over",
+      "tx": "0xb513f2153f968b1e2059abc5fe06d424b94b605752d90950688b6161279a5906",
+      "block": 5336153
+    },
+    {
+      "n": 25,
+      "name": "create invoice agent-over",
+      "tx": "0xed858b3f73509d4131994351b6281e4736f025e57009f07c752b8445ef2c1777",
+      "block": 5336160
+    },
+    {
+      "n": 26,
+      "name": "create invoice agent-over",
+      "tx": "0xfcf75881ce0d4e704f507ecae68c09292494ebd368ee921cb88925dad821042e",
+      "block": 5336167
+    },
+    {
+      "n": 27,
+      "name": "set allowlist only",
+      "tx": "0x7ec864f2d4c27e8d172c3b2af69e2822157d5eab9ada183496e22bc8ad7000da",
+      "block": 5336176
+    },
+    {
+      "n": 28,
+      "name": "allowlist merchant",
+      "tx": "0xf77645c726b9209e1b87677387df9a90e2fb75c713367fc0e95abfd5970f2b09",
+      "block": 5336179
+    },
+    {
+      "n": 29,
+      "name": "create invoice agent-allowlist",
+      "tx": "0xb794cb6c94b5033496a4d083885bc1e2e738f4eb62a7c4ea5bb65b067cd6ff14",
+      "block": 5336181
+    },
+    {
+      "n": 30,
+      "name": "create invoice agent-allowlist",
+      "tx": "0x3350bf689035336d7d70cd2e7946f1e7587e41e7cf2df8a40608c2a322921aec",
+      "block": 5336190
+    },
+    {
+      "n": 31,
+      "name": "create invoice agent-allowlist",
+      "tx": "0x795984e5ce9bda502c5cb6a427457457b7a45e0e6faf750246cab74a8b3b52c5",
+      "block": 5336198
+    },
+    {
+      "n": 32,
+      "name": "allowlist off",
+      "tx": "0x1a214d3fe9725835794476d3cf1ff306347c2453c516f9905b8b64ed6a94ed39",
+      "block": 5336215
+    },
+    {
+      "n": 33,
+      "name": "create invoice agent-exp",
+      "tx": "0xc85b964d1b369c4ed3ff3d604140e2ecdfc6e2e93b5732b141521f3efa12c63e",
+      "block": 5336218
+    },
+    {
+      "n": 34,
+      "name": "create invoice agent-cancelled",
+      "tx": "0x906087deee9ec55980ed98d005cbcbe360375c9796805c6fa65c34bcb466946b",
+      "block": 5336233
+    },
+    {
+      "n": 35,
+      "name": "cancel agent-cancelled",
+      "tx": "0x1fae43c9fb190c92891f26864caed45657242aa3d453da2b4b981af6b94b0ea7",
+      "block": 5336237
+    },
+    {
+      "n": 36,
+      "name": "create invoice agent-over2",
+      "tx": "0x884f394dd64e131fdd00bf539c02a11717e576521efbcafc8183caafe6944136",
+      "block": 5336252
+    },
+    {
+      "n": 37,
+      "name": "create invoice agent-over2",
+      "tx": "0xc994393f0c6a2cd59c1d90033a0eae136ce0977b2b148bec34e3b2636208da1a",
+      "block": 5336266
+    },
+    {
+      "n": 38,
+      "name": "create invoice agent-over2",
+      "tx": "0x54fab8c83888dd9609afe3878723f469a83d65b4aaf6b7b60d98cc2e6d157616",
+      "block": 5336274
+    },
+    {
+      "n": 39,
+      "name": "create invoice gasless-1",
+      "tx": "0x80ee07af96131f63fd32e1ef955334bddbb7745171d4bb00b2ddd38fb7259934",
+      "block": 5336282
+    },
+    {
+      "n": 40,
+      "name": "honest gasless pay",
+      "tx": "0xa54224ce22a4108c68ec3a4170802ca89560da7e30ed39dff53e735f71549167",
+      "block": 5336305
+    },
+    {
+      "n": 41,
+      "name": "create invoice agent-gasless",
+      "tx": "0x6ffc443da57702157f23cb590cfd00ccd6391804eb3f843fe1478ae2d80d6e21",
+      "block": 5336317
+    },
+    {
+      "n": 42,
+      "name": "honest agent gasless",
+      "tx": "0x46673c3e0316c0ec85fc12bb6d126ab16719c525462f8e11d3bb7f5c2b71efd9",
+      "block": 5336320
+    },
+    {
+      "n": 43,
+      "name": "create invoice agent-gasless-2",
+      "tx": "0xa2452eb4458924dcc5c04992f9c0985dd97b850319cb91f15c9101f86a8173d3",
+      "block": 5336325
+    },
+    {
+      "n": 44,
+      "name": "revoke agent",
+      "tx": "0x83cf58fa8b1db47416ead611e216b74ec759ff4a1ad0821e3fe2b9bb5e7301cb",
+      "block": 5336330
+    },
+    {
+      "n": 45,
+      "name": "re-register agent",
+      "tx": "0xd51eba090f011e483676eff3b994df3cc75a4211f9f6d1a56256a50a3e6f205f",
+      "block": 5336348
+    },
+    {
+      "n": 46,
+      "name": "register sub",
+      "tx": "0x59140720fae1e7a260d930a4cbe8c4e5999f2e24df1d92b4ef8e18f39e1dec1c",
+      "block": 5336350
+    },
+    {
+      "n": 47,
+      "name": "create invoice sub-1",
+      "tx": "0x540bec5e4d87734d29b440ab06d0aa4556355fe401231ee6ab8cfda8fa1a79d3",
+      "block": 5336366
+    },
+    {
+      "n": 48,
+      "name": "honest sub pay (chain debit)",
+      "tx": "0x7563c23db9252c49fdece7648ab6960b0e564491f3aa8743e3f345adf1392865",
+      "block": 5336372
+    },
+    {
+      "n": 49,
+      "name": "create invoice sub-2",
+      "tx": "0x004caa7152611c2fa955eff60cfca627bd9d48e03bd761913b1316ac899017f9",
+      "block": 5336376
+    },
+    {
+      "n": 50,
+      "name": "set guardian",
+      "tx": "0x1682ff1e3403ef3262085e6b95817f5893411e60b975e497bc0809e2106210b9",
+      "block": 5336390
+    },
+    {
+      "n": 51,
+      "name": "create invoice guardian-1",
+      "tx": "0xf26b53e56a5017b28fd1f5961c1f74f3652342d6a5ff4c2cd60dae338c49ee32",
+      "block": 5336392
+    },
+    {
+      "n": 52,
+      "name": "guardian kill-switch",
+      "tx": "0x545c6adbfdd475dde152b1f081e5d9890553d539ae59b4b3fb173a7e16b6e2c4",
+      "block": 5336418
+    },
+    {
+      "n": 53,
+      "name": "create invoice sub-3",
+      "tx": "0xa9002fb4e320bd57cc2600605c6ec1fe400b40a949abf950e9b7e8f370abe7a5",
+      "block": 5336427
+    },
+    {
+      "n": 54,
+      "name": "re-register agent 2",
+      "tx": "0x167e8944d0536053cb98e7d07d1bec69d8aff2117ce6132a907cbe6cd19d8cf4",
+      "block": 5336434
+    },
+    {
+      "n": 55,
+      "name": "revoke sub record before re-register",
+      "tx": "0xf838c44c4cea4297970d7ca8b5bff76aa6c38ca92abbedcda13b0e72a923bc02",
+      "block": 5336436
+    },
+    {
+      "n": 56,
+      "name": "re-register sub",
+      "tx": "0xfe8b9a17b3d6bee0a60da22180153226108ac0e0602cce8a7c6aa564f715c490",
+      "block": 5336441
+    },
+    {
+      "n": 57,
+      "name": "revoke depth 2 record (prior run)",
+      "tx": "0x73dfc80794bf854b4f913db8c15ac4f4a3507452c5bd15543efa8a5401c7d7df",
+      "block": 5336444
+    },
+    {
+      "n": 58,
+      "name": "register depth 2",
+      "tx": "0xccdb61d70cd5c78ff417987033529f720cca438aef78424a0f94b71889437277",
+      "block": 5336449
+    },
+    {
+      "n": 59,
+      "name": "revoke depth 3 record (prior run)",
+      "tx": "0xc9e7eed3e9188489a04a085e4a43a9028bd09ed86a007ee50f6c09b4df875631",
+      "block": 5336453
+    },
+    {
+      "n": 60,
+      "name": "register depth 3",
+      "tx": "0xc06e56140a26e9a6ced1c3e35ff88778d8132aea4d4908c7fdafbdeaef59541c",
+      "block": 5336457
+    },
+    {
+      "n": 61,
+      "name": "revoke depth 4 record (prior run)",
+      "tx": "0x4b0b67760f405653d1e505f1ff834b662a53980dd585d4f4169d5d645dda359f",
+      "block": 5336460
+    },
+    {
+      "n": 62,
+      "name": "register depth 4",
+      "tx": "0xd1d605439db075c86bcfded642e7eeed51b9febd159768a9e4ba18d7d835998b",
+      "block": 5336464
+    },
+    {
+      "n": 63,
+      "name": "set auto limit 2000",
+      "tx": "0x4eb8db56410472498e1dc59d0515a660e65da8a4de3b5f4f409dd024838086ea",
+      "block": 5336470
+    },
+    {
+      "n": 64,
+      "name": "create invoice appr-direct",
+      "tx": "0x1017087a7e6881377cdc1746b0169f0748df22eb96af12028498395c7584e414",
+      "block": 5336478
+    },
+    {
+      "n": 65,
+      "name": "create invoice appr-direct",
+      "tx": "0xa8639a8a8df2a2b6a329b3dcd399bb3954d5388fe58e1a6c04c67a9d0b1c696c",
+      "block": 5336487
+    },
+    {
+      "n": 66,
+      "name": "create invoice appr-direct",
+      "tx": "0x37485c95d755b7881098ebf458629209145d397c4e7ad8244f3fe0db5cf39d14",
+      "block": 5336497
+    },
+    {
+      "n": 67,
+      "name": "create invoice appr-direct",
+      "tx": "0x725f992ccad454e01a8670822f3e9a22f6794a30855bed9066f7a38b358e31f0",
+      "block": 5336502
+    },
+    {
+      "n": 68,
+      "name": "create invoice appr-direct",
+      "tx": "0x2a58372bb63f1f054a0ff1e10595041f21c8f014815f93e3d15476cb333d8e61",
+      "block": 5336517
+    },
+    {
+      "n": 69,
+      "name": "create invoice appr-batch-small",
+      "tx": "0x7cba998e4cfd76596f043d2012e52c80f2a78918c2334df33ae57e9514222061",
+      "block": 5336528
+    },
+    {
+      "n": 70,
+      "name": "create invoice appr-batch-big",
+      "tx": "0xecca7c06f4127802e5164dd767a16f7da042459a464049cda730bacbbccf7689",
+      "block": 5336532
+    },
+    {
+      "n": 71,
+      "name": "create invoice appr-queue",
+      "tx": "0x589de3dcebabb298662b60ce6ab62a819d3f6d2d594258e3a159ee60589892ae",
+      "block": 5336542
+    },
+    {
+      "n": 72,
+      "name": "agent requests approval",
+      "tx": "0x273647ff59d749fafbd26210e3dab77dbc8a6098b2c9b13a0f337a33080f64de",
+      "block": 5336564
+    },
+    {
+      "n": 73,
+      "name": "owner approves",
+      "tx": "0xc077181061b97a4d7b9ffea5f4ac2391d294202f5db3318fee995f2faa3babb9",
+      "block": 5336594
+    },
+    {
+      "n": 74,
+      "name": "create invoice appr-queue-2",
+      "tx": "0x6c251835cae7761a55622715b1e6089c960d60b3e7aa5629f17f792f3aff50b7",
+      "block": 5336613
+    },
+    {
+      "n": 75,
+      "name": "agent requests 2",
+      "tx": "0xb86c06462a23571ec550b329d56418a81598eb478053318af19d63fbbbfca85f",
+      "block": 5336616
+    },
+    {
+      "n": 76,
+      "name": "human pays queued invoice",
+      "tx": "0x22b37e98fd7df6ecf5ca9381215e1f182c42778969149c8f8c92bd5c9189fb46",
+      "block": 5336620
+    },
+    {
+      "n": 77,
+      "name": "create invoice appr-queue-3",
+      "tx": "0xb516df8fd73a689461bc8f2bd91896b9869461f7deffc8a5d41594ffe37d4cc3",
+      "block": 5336626
+    },
+    {
+      "n": 78,
+      "name": "agent requests 3",
+      "tx": "0x7c83ecb9779a3b63fc650104723ead1a36739fb58c5568790a836476b4fb3c3c",
+      "block": 5336629
+    },
+    {
+      "n": 79,
+      "name": "merchant cancels queued invoice",
+      "tx": "0x693818f84fb4f5e21da9d43f45ea03f594dc949afe677a486adb0d9fd4e29a61",
+      "block": 5336632
+    },
+    {
+      "n": 80,
+      "name": "allowlist only on",
+      "tx": "0xd432ca9c44fd039ede85c899599f5ec29ac5f92633e9a0d27ba534bf23fc6bc6",
+      "block": 5336639
+    },
+    {
+      "n": 81,
+      "name": "allowlist merchant on",
+      "tx": "0x4a04037edac2726d214a14419843f52e0c6b81991541f49a242d76a462173796",
+      "block": 5336642
+    },
+    {
+      "n": 82,
+      "name": "create invoice appr-queue-4",
+      "tx": "0x6806be928f9cbeb1b35be7f5bfb9939c9be5fc5ba5ae73521f419bfe9d1c5e4f",
+      "block": 5336645
+    },
+    {
+      "n": 83,
+      "name": "agent requests 4",
+      "tx": "0xe494c48c25985195bab5a3e2483fe733dfa09afb775416c31d1712cca2f4dfe7",
+      "block": 5336648
+    },
+    {
+      "n": 84,
+      "name": "allowlist merchant off",
+      "tx": "0x0002eafc827c770567fce738420a9cae374624676dc8fe243329f12a037c65a9",
+      "block": 5336651
+    },
+    {
+      "n": 85,
+      "name": "allowlist restore",
+      "tx": "0x3df5c54ea126b99442f779b42b485a89d5f8859a1bee94027ed60d536ed2f077",
+      "block": 5336661
+    },
+    {
+      "n": 86,
+      "name": "owner approves 4",
+      "tx": "0x142699be4a65c1be4364b65a531f59dfc532f71b60f7505f709fa702ec3046cf",
+      "block": 5336665
+    },
+    {
+      "n": 87,
+      "name": "allowlist only off",
+      "tx": "0x9c1a1f2a812558105a8701df347a1c58ecd28722202c0d8b06eeec595801a6ad",
+      "block": 5336668
+    },
+    {
+      "n": 88,
+      "name": "create invoice appr-queue-5",
+      "tx": "0xe77eaff56146b3fc5d2466a6884f970bb9ba7745cfb78d11c8ed52b5214f09b1",
+      "block": 5336672
+    },
+    {
+      "n": 89,
+      "name": "agent requests 5",
+      "tx": "0x3bac733be2784646fa89179a41fec5a940b7559a82ed29f7d9496259a552ee08",
+      "block": 5336674
+    },
+    {
+      "n": 90,
+      "name": "revoke agent (queue)",
+      "tx": "0xb29f216408ad0530e49b3842941daea4d9bdeeaccc8a751c369f3ee90079c470",
+      "block": 5336676
+    },
+    {
+      "n": 91,
+      "name": "re-register agent 3",
+      "tx": "0xbc9e801f13e3c1c94701d4b7ddf96a804fb09113347db8857f863dcbec981d49",
+      "block": 5336687
+    },
+    {
+      "n": 92,
+      "name": "set auto limit again",
+      "tx": "0xa4b5d68fe6f232b15263f76f6a09f3b7042ddd1f805eaa3a0cfbcd0372c7cf00",
+      "block": 5336689
+    },
+    {
+      "n": 93,
+      "name": "create invoice appr-gasless",
+      "tx": "0x442be9de55b2ffd4841d6d56d26bd3c52b8c0b9a2735aef24f241a85d3d8c95f",
+      "block": 5336694
+    },
+    {
+      "n": 94,
+      "name": "create invoice appr-net-1",
+      "tx": "0xd791f13aee7d83e424a02c6a4b16a864ac0130183834676e8fa52d2d35283c30",
+      "block": 5336706
+    },
+    {
+      "n": 95,
+      "name": "create invoice appr-net-2",
+      "tx": "0x9578751188f2c6e363c129e0c5bbb655cfeb66e167a9b194ece55c6c74bd5b6a",
+      "block": 5336714
+    },
+    {
+      "n": 96,
+      "name": "create invoice appr-over-chain",
+      "tx": "0x385eac9d38182f5f41fb78d5fc56130561f6239da5a99df6c64215a072aff03f",
+      "block": 5336719
+    },
+    {
+      "n": 97,
+      "name": "create invoice appr-queue-6",
+      "tx": "0x0c54d8d04fcad7f291f2e3085e12486e239255b8b453bfc1ba35cecd3f0d0161",
+      "block": 5336723
+    },
+    {
+      "n": 98,
+      "name": "agent requests 6",
+      "tx": "0x7d9b63382df81a2cf520f7863b834dafc39a3415287829d7707c18cb1319a990",
+      "block": 5336725
+    },
+    {
+      "n": 99,
+      "name": "owner cancels request (owner-or-agent cancel by design)",
+      "tx": "0xe5a464efe40e369146ee62b092939cd574ce36c73382c3611ce762bcf931c9ee",
+      "block": 5336727
+    },
+    {
+      "n": 100,
+      "name": "create invoice appr-queue-7",
+      "tx": "0x192dcad84d2912a844492870ec8dcc93050a9b1065a2f3951425e0e616738a60",
+      "block": 5336735
+    },
+    {
+      "n": 101,
+      "name": "agent requests 7",
+      "tx": "0xecacda546f7a994b5910af7182813ba4c942d586a23f80564ed90b28a98e01e1",
+      "block": 5336742
+    },
+    {
+      "n": 102,
+      "name": "owner allowance to zero",
+      "tx": "0x2fad5071fb021a6818c35f388befb21da44a6b328b84482267d898a68566b803",
+      "block": 5336752
+    },
+    {
+      "n": 103,
+      "name": "owner allowance restore",
+      "tx": "0xd65c5e16e7b5fc3ae4bcea774242d81ca219a24fe554d236e20dd41214c8ffd5",
+      "block": 5336759
+    },
+    {
+      "n": 104,
+      "name": "agent cancels own request",
+      "tx": "0x3abb9d80e3a51bac9a7ab0fa94fbb34481feb6b4360951bdbb970afe2e488871",
+      "block": 5336763
+    },
+    {
+      "n": 105,
+      "name": "create invoice appr-direct2",
+      "tx": "0x9808948be42228a787589af2ae19edda1dce5375e81656d1cc8af537c1a14c9d",
+      "block": 5336782
+    },
+    {
+      "n": 106,
+      "name": "create invoice appr-direct2",
+      "tx": "0xd6f4421c2a42bd5753ae7f770bbb45ad33f3a28f309c53dd133b1fae025983d8",
+      "block": 5336788
+    },
+    {
+      "n": 107,
+      "name": "create invoice appr-direct2",
+      "tx": "0x450948fc0f3f71ee6dfa0e156adb1192c63dfa8020763938fb4879a557338e6f",
+      "block": 5336793
+    },
+    {
+      "n": 108,
+      "name": "set sub auto limit",
+      "tx": "0xe9933b0457ba9b59d9b0d41cb111657c5fba1cc93494bae703406949d34fa720",
+      "block": 5336798
+    },
+    {
+      "n": 109,
+      "name": "create invoice appr-sub",
+      "tx": "0xf01e93e41fc3ec91d01526f8495ddc5a5e1ee71c6d1292951c83429c0e6a564c",
+      "block": 5336802
+    },
+    {
+      "n": 110,
+      "name": "sub requests approval",
+      "tx": "0xb1008711da202aaa7d37ef046b2b727bca60dc9d3f236c1ff063496ee252da90",
+      "block": 5336809
+    },
+    {
+      "n": 111,
+      "name": "owner approves sub request",
+      "tx": "0x52514bff124880989aca7a24ec0a47361af6cad207c5e09b40f225b9af7a8828",
+      "block": 5336814
+    },
+    {
+      "n": 112,
+      "name": "create invoice batch-1",
+      "tx": "0x75f4507a109c57e4c08ffca9adbfa4744b12024ced40886fc9814bc13fb0443b",
+      "block": 5336820
+    },
+    {
+      "n": 113,
+      "name": "create invoice batch-2",
+      "tx": "0x396b95818c8d9933fa0015411440cbb42a5ace4323a4c4c08a0d653870f93e47",
+      "block": 5336823
+    },
+    {
+      "n": 114,
+      "name": "honest payBatch",
+      "tx": "0x409fc71bd25187c5f0ce871d414280a58cb6e24c9623897aca16389dc09215e9",
+      "block": 5336828
+    },
+    {
+      "n": 115,
+      "name": "create invoice batch-gross-1",
+      "tx": "0xfb87022f77e9bd6f38e471d8843828f78611a2353edd2494fb35a223c4c89387",
+      "block": 5336860
+    },
+    {
+      "n": 116,
+      "name": "create invoice batch-gross-2",
+      "tx": "0xee9082776222f66756dadfcb86ed80627f4d499fd88598eb1b43f41f62aa2314",
+      "block": 5336865
+    },
+    {
+      "n": 117,
+      "name": "create invoice net-a",
+      "tx": "0xa6b29e0d5c5fdc78d7ba8403a30fcc7400b165ae6e7026960a84c1dd43ee1576",
+      "block": 5336876
+    },
+    {
+      "n": 118,
+      "name": "create invoice net-b",
+      "tx": "0xbd1ae374c07739357e96f7a54502add5e89dedcfbde1f72bf15467f3d136d1fc",
+      "block": 5336881
+    },
+    {
+      "n": 119,
+      "name": "create invoice net-c",
+      "tx": "0xec87062813487b943c5956bc581487a12ddef3561282c87ae554312f1272e4a6",
+      "block": 5336884
+    },
+    {
+      "n": 120,
+      "name": "honest zero-move settle",
+      "tx": "0x1753fabda58a0b37ae3fa0119fc080c8313d1e3375f3680870dc71a396580bc4",
+      "block": 5336903
+    },
+    {
+      "n": 121,
+      "name": "create invoice net2-a",
+      "tx": "0x4953541d8684d423c87996e49da13362eeae6820d835adbeeb5fcba399e8adbf",
+      "block": 5336910
+    },
+    {
+      "n": 122,
+      "name": "create invoice net2-b",
+      "tx": "0xefaee13dc8cc90723554cc23a9f594fdc40bb11eff5a770b070a16918393575f",
+      "block": 5336917
+    },
+    {
+      "n": 123,
+      "name": "payer allowance to zero",
+      "tx": "0xd38ccd07405db9fe366e9a7a6c34a25ce47c82c7b7a72b8a09860a34f55a9ffa",
+      "block": 5336957
+    },
+    {
+      "n": 124,
+      "name": "payer allowance restore",
+      "tx": "0xe40b89a16e38654eff73d17346ddcbe4d8a4e94e2e61f59f13bd574f60503d76",
+      "block": 5336965
+    },
+    {
+      "n": 125,
+      "name": "honest asymmetric settle",
+      "tx": "0xd4dc932599448c386fcd53caaa99b0a1bd3c545dac1cb1f633adcc86a0efd38d",
+      "block": 5336968
+    },
+    {
+      "n": 126,
+      "name": "create invoice net-a",
+      "tx": "0x79637a05185cc2b80592f523f883277dcf7fb96f636011867589e128f45b68a6",
+      "block": 5336971
+    },
+    {
+      "n": 127,
+      "name": "create invoice net-b",
+      "tx": "0xbc163c943f677ffb18dedc578c272a597e1a83c5273465a2cb2b08f9a7d5cb33",
+      "block": 5336976
+    },
+    {
+      "n": 128,
+      "name": "create invoice net-c",
+      "tx": "0xa3f4604423209b340f6804c97987d9c04ff3ae99dd5a4ca450f9d5922aa705c4",
+      "block": 5336980
+    },
+    {
+      "n": 129,
+      "name": "cancel net member",
+      "tx": "0x87900a1fad5e978f9ab01a02a6dd17d2063e9f192bc9845b4a2d2a06abae9fe7",
+      "block": 5336984
+    },
+    {
+      "n": 130,
+      "name": "set auto limit 0 for netting test",
+      "tx": "0xb9dd42538abef5b7fe06cfffbeba4053fc73d3950ae3e7cbde5608dcd8e77095",
+      "block": 5336989
+    },
+    {
+      "n": 131,
+      "name": "create invoice evade-1",
+      "tx": "0x35899de86059f1e021c23f049346dd95d6604631d9ca1efe427b4819f4525e7f",
+      "block": 5336991
+    },
+    {
+      "n": 132,
+      "name": "create invoice evade-2",
+      "tx": "0x35faff7d9a14583a1774ee9011cb0a3750d92e083f46253dcdd040fbf9713a24",
+      "block": 5336996
+    },
+    {
+      "n": 133,
+      "name": "create invoice many-0",
+      "tx": "0x6a0d10690e134a497e6aa6e528b1afd1e4f3894d6bd601981a079704656cebc1",
+      "block": 5337008
+    },
+    {
+      "n": 134,
+      "name": "create invoice many-1",
+      "tx": "0x7b71d35f4a32ab35e68b49ce0eaef280fbd30489679e51a3468b2ca106bf5c07",
+      "block": 5337013
+    },
+    {
+      "n": 135,
+      "name": "create invoice many-2",
+      "tx": "0x4077f3dca420a692ebcd3359d6e49e2fe2bda2007340dbd16edd184bc24c4e59",
+      "block": 5337017
+    },
+    {
+      "n": 136,
+      "name": "create invoice many-3",
+      "tx": "0x21ee246a4488ef298633fca14205e4d704aa878d2c2f804754cbfa9561376021",
+      "block": 5337022
+    },
+    {
+      "n": 137,
+      "name": "create invoice many-4",
+      "tx": "0x45b76f55e5d820bcf702831d3cca2ee9a45ebe6b2431b3d11ffbf5d7d3be1947",
+      "block": 5337025
+    },
+    {
+      "n": 138,
+      "name": "create invoice many-5",
+      "tx": "0x3eb7aca437e9b69c9b62ff587fada8d307069d06367d69c8ca9edd4d8c92febe",
+      "block": 5337031
+    },
+    {
+      "n": 139,
+      "name": "create invoice many-6",
+      "tx": "0xdf6accdc725b4db160da1ec3c56c55c8bb7e1f2e50baebf889e41708164b2013",
+      "block": 5337034
+    },
+    {
+      "n": 140,
+      "name": "create invoice many-7",
+      "tx": "0x8a105bc8b03f6ce7f5171f99ce289cc6b2d3927c019e4bee38c1144e0c9b99ac",
+      "block": 5337044
+    },
+    {
+      "n": 141,
+      "name": "create invoice many-8",
+      "tx": "0x04c971aaef59e358756fa396b2fb83cab4bbe8c7c9654bd102f37e7e636b1d1b",
+      "block": 5337047
+    },
+    {
+      "n": 142,
+      "name": "create invoice many-9",
+      "tx": "0x5d3a14b43a357411206c4213fcd28b9da79b388b161d0208dee03efcaf0e4e78",
+      "block": 5337049
+    },
+    {
+      "n": 143,
+      "name": "create invoice many-10",
+      "tx": "0xfd7913adf1705da666549b614ce6f3f018e5e20ed5f2e395486af91b65f939ac",
+      "block": 5337054
+    },
+    {
+      "n": 144,
+      "name": "create invoice many-11",
+      "tx": "0x588156ab84133a034ddb7f4a70aa0ed95316216e5d476e8724b52a301d190c12",
+      "block": 5337063
+    },
+    {
+      "n": 145,
+      "name": "create invoice many-12",
+      "tx": "0x8813d01e613410c1facfe2f43abb70ba91f13392362d3e2e4e209d7a568c20ab",
+      "block": 5337072
+    },
+    {
+      "n": 146,
+      "name": "create invoice many-13",
+      "tx": "0xf1db4471e997d0c88cfe7b17229316ad711364aaff19c6094aaaa919c00a5f2a",
+      "block": 5337081
+    },
+    {
+      "n": 147,
+      "name": "create invoice many-14",
+      "tx": "0xf7e6ba2e9505262bf463197f8679cf1ae2705d6dd8a9537fdbc93b0632052b8c",
+      "block": 5337085
+    },
+    {
+      "n": 148,
+      "name": "create invoice many-15",
+      "tx": "0xde314edc03e04c9c95f87c79e165bb1df27281ca2cc8a63f5747cbb92c8f7e2f",
+      "block": 5337087
+    },
+    {
+      "n": 149,
+      "name": "create invoice many-16",
+      "tx": "0xa8009a930f0f440b4043eb5200dfc021a4a43facd0b656490d330592fd63e56e",
+      "block": 5337090
+    },
+    {
+      "n": 150,
+      "name": "create invoice many-17",
+      "tx": "0x29454d179fb9b8c084f5af9aee3ebe5640bab6e739674c82cdcd0eea4a8696e6",
+      "block": 5337094
+    },
+    {
+      "n": 151,
+      "name": "create invoice many-18",
+      "tx": "0xc06da8484cee18f3e408f1fa307bbc60216b973c90ee7842f3bc0467ac90eecb",
+      "block": 5337097
+    },
+    {
+      "n": 152,
+      "name": "create invoice many-19",
+      "tx": "0xe7ca07994f898afddf72f2c80c7cf287eb9c681f82b1148b2e6a7ee6b44b0c1c",
+      "block": 5337104
+    },
+    {
+      "n": 153,
+      "name": "create invoice many-20",
+      "tx": "0x14a657b0eb4e0db502578e769b86bb40b85fb48291471412ec355a0e432396a5",
+      "block": 5337114
+    },
+    {
+      "n": 154,
+      "name": "create invoice many-21",
+      "tx": "0x3a4cb437fc517a659c73c24c97fe4ec0b580aaab217d8c82b25bf18919439d08",
+      "block": 5337116
+    },
+    {
+      "n": 155,
+      "name": "create invoice many-22",
+      "tx": "0x4dcd3225514d715898b642fe378a7c6d5fa0952ab039d71e8b7a8f68846d4b02",
+      "block": 5337123
+    },
+    {
+      "n": 156,
+      "name": "create invoice many-23",
+      "tx": "0xee80119503301ce0c51b2ddb94f1b51bf6510ab13a4ef9c3b724004b7db2253a",
+      "block": 5337125
+    },
+    {
+      "n": 157,
+      "name": "create invoice many-24",
+      "tx": "0x1f3aa8fa512980f0c7069bbbf4fbaed098fa07dd123c9b7cf1b3853d11405e77",
+      "block": 5337132
+    },
+    {
+      "n": 158,
+      "name": "create invoice many-25",
+      "tx": "0x709d1aefd264109ee6860dcfe2fab644244cc693026c67a796628f33a40ed88b",
+      "block": 5337134
+    },
+    {
+      "n": 159,
+      "name": "create invoice many-26",
+      "tx": "0xa7188fee10262ac3ccf322a4adfe7bc708f58800d3bc71656241e5187bef8f7f",
+      "block": 5337136
+    },
+    {
+      "n": 160,
+      "name": "create invoice many-27",
+      "tx": "0xb8215a250f9f96a1119b27ab2f243fa859094238f3b59c8d559e11463ab68b80",
+      "block": 5337140
+    },
+    {
+      "n": 161,
+      "name": "create invoice many-28",
+      "tx": "0x4f8e327eaf46ba6aa8dca0db94cb58c5f0d1da1fbe5f5a0693aeb1f22b561064",
+      "block": 5337144
+    },
+    {
+      "n": 162,
+      "name": "create invoice many-29",
+      "tx": "0x62419962209b20820a23328fadb83da3f8987cc816cd41aceff8bbd4665bb08b",
+      "block": 5337155
+    },
+    {
+      "n": 163,
+      "name": "create invoice many-30",
+      "tx": "0x76b1e3b7df5b1bd61ec2e392555d72a9d4fe72dc5bebb16079e8032d339d4ed2",
+      "block": 5337158
+    },
+    {
+      "n": 164,
+      "name": "create invoice many-31",
+      "tx": "0xc32ec24253d8abba706e3072f67cffa25fdeb8065c81ac59bd9ac9d56023a18d",
+      "block": 5337160
+    },
+    {
+      "n": 165,
+      "name": "create invoice many-32",
+      "tx": "0xd15b3c4c3cca09db18cc4618da43bbf0e398bb89c3ee5d88d2f72acc7209984b",
+      "block": 5337162
+    },
+    {
+      "n": 166,
+      "name": "create invoice many-33",
+      "tx": "0xbe47b35d8cb052e828b80c14b8a3a477c993406df2f5bfda6d7e422db66a02b2",
+      "block": 5337164
+    },
+    {
+      "n": 167,
+      "name": "create invoice many-34",
+      "tx": "0xd7524268567427afe1616bbafa358ac0a3a5d0246756d72f1cb4e2ddb9714c58",
+      "block": 5337166
+    },
+    {
+      "n": 168,
+      "name": "create invoice many-35",
+      "tx": "0xedeed598503413f1de3a42ed93b3c2ab3cd225ffe51a6979917f73f46e18ae7d",
+      "block": 5337168
+    },
+    {
+      "n": 169,
+      "name": "create invoice many-36",
+      "tx": "0x02198672d411959f99d62cf9e4ab20c5b91b13370903a2962a672e28d7c81ec5",
+      "block": 5337170
+    },
+    {
+      "n": 170,
+      "name": "create invoice many-37",
+      "tx": "0xf252fd11d2c68825750563eb89638972c7d8e8f7ff652c908223787d2e9697a4",
+      "block": 5337176
+    },
+    {
+      "n": 171,
+      "name": "create invoice many-38",
+      "tx": "0x799d5d96b3a9b7a98ac94dc5f1293e5bf0d4a09c06d37b0179857c2aab365174",
+      "block": 5337182
+    },
+    {
+      "n": 172,
+      "name": "create invoice many-39",
+      "tx": "0x905d8c5089328f329b96efb8062bcb384fbfbaff3f561aeda19ad897cab5ad09",
+      "block": 5337184
+    },
+    {
+      "n": 173,
+      "name": "create invoice many-40",
+      "tx": "0xe4b9d07f94014c9ae28e9dd860e207f6748b90a11d5d14ee05017f7c3239ada8",
+      "block": 5337189
+    },
+    {
+      "n": 174,
+      "name": "create invoice many-41",
+      "tx": "0x5f04f8593a00c87085d7a90881e3a69ff75f5f783ba4217be6b65808b9edf9b1",
+      "block": 5337193
+    },
+    {
+      "n": 175,
+      "name": "create invoice many-42",
+      "tx": "0x41ae6d22f17a6dfc19e3c78e701b41d37a48cfd5a9a840237d6ba81c2c294a68",
+      "block": 5337196
+    },
+    {
+      "n": 176,
+      "name": "create invoice many-43",
+      "tx": "0x9f2de4adee0830acaf3c4e826613d5692037ebeb4ae8dece464e1bfe4211fbd1",
+      "block": 5337201
+    },
+    {
+      "n": 177,
+      "name": "create invoice many-44",
+      "tx": "0x52aa88c48e30b806ecb5b64c0a272e9b532ff1860cb4bc002cb5e909c8896e99",
+      "block": 5337210
+    },
+    {
+      "n": 178,
+      "name": "create invoice many-45",
+      "tx": "0xb7c48d8ba3f430953b3c42b0fca1b785a882e6a27a29bbd7e5c0c143e51ea2c4",
+      "block": 5337215
+    },
+    {
+      "n": 179,
+      "name": "create invoice many-46",
+      "tx": "0x67abd41dce9025bc7ce7d48b6a656e48c544dd54e36219344335cbc017ee365d",
+      "block": 5337220
+    },
+    {
+      "n": 180,
+      "name": "create invoice many-47",
+      "tx": "0x1eaca30e3a8e8d9598131e6807ba4c7594dde1f09800da72481fd4dfafd5d017",
+      "block": 5337222
+    },
+    {
+      "n": 181,
+      "name": "create invoice many-48",
+      "tx": "0x4b199ce4381a7fa75c0dc73af1780b4de808ba62dcaf45cef2d451932ea3e81a",
+      "block": 5337227
+    },
+    {
+      "n": 182,
+      "name": "create invoice many-49",
+      "tx": "0xe10a58bcc0207df2fd5abbf8b1cb1af8d5ea7854ef9c439efc87cadf2394ecae",
+      "block": 5337233
+    },
+    {
+      "n": 183,
+      "name": "create invoice many-50",
+      "tx": "0x83c4101c5567433b870870b0ae95611917755608e83605f42b2f4abcd2ecc6a3",
+      "block": 5337235
+    },
+    {
+      "n": 184,
+      "name": "create invoice many-51",
+      "tx": "0x5edb8d8d01922e52f225b570120f6b785f7b3d6db2edd55007717e27ec1fc71c",
+      "block": 5337240
+    },
+    {
+      "n": 185,
+      "name": "create invoice many-52",
+      "tx": "0xb32c2d32d5103f93cf9af8198acd41779d2fc1acb276cb80a63f7a6114d32b21",
+      "block": 5337248
+    },
+    {
+      "n": 186,
+      "name": "create invoice many-53",
+      "tx": "0x0a0799136254afb155e59eda89572c05b1f7fb4d56dec690021c1ed4b0dcaae4",
+      "block": 5337255
+    },
+    {
+      "n": 187,
+      "name": "create invoice many-54",
+      "tx": "0x427b7dd6edc2130b2e9905aee3547e424210455f82ea701478a17a9e0a821ed3",
+      "block": 5337264
+    },
+    {
+      "n": 188,
+      "name": "create invoice many-55",
+      "tx": "0x56b25f0ed7bcbf1cbace0f64f859e2202fafb8a869f56540e4a4ebf22f269aa2",
+      "block": 5337268
+    },
+    {
+      "n": 189,
+      "name": "create invoice many-56",
+      "tx": "0xefe04d3efcf26cbac5648bc6274dab84c9c931108a6bd1c7eec1f920e70c41a7",
+      "block": 5337271
+    },
+    {
+      "n": 190,
+      "name": "create invoice many-57",
+      "tx": "0x1f231e186973ca371e3329f66dd60a9a5841a7b581303994d0ba7e324fdb2c96",
+      "block": 5337276
+    },
+    {
+      "n": 191,
+      "name": "create invoice many-58",
+      "tx": "0x5c3bf694f2b72d5ba3095082a63c9327dec4832c2425d3406d9f2fa6bf97bc90",
+      "block": 5337279
+    },
+    {
+      "n": 192,
+      "name": "create invoice many-59",
+      "tx": "0xe9b04159960f21a58c874c61e71ff9b2e720899f9a17d97254839b65f1016872",
+      "block": 5337282
+    },
+    {
+      "n": 193,
+      "name": "create invoice many-60",
+      "tx": "0xc262807b4fd380d540167c1469249ee6e8fbdab6240c857abf2cc5e3dd5c91fb",
+      "block": 5337288
+    },
+    {
+      "n": 194,
+      "name": "create invoice many-61",
+      "tx": "0x2aeb98c29ec5453c96134449081b183830d0fae7c0c570ca09ee8858c6cf0f35",
+      "block": 5337294
+    },
+    {
+      "n": 195,
+      "name": "create invoice many-62",
+      "tx": "0x2e091364aeaa491923b67f252d60ea52111144360ed99d030b172f292fa98e2b",
+      "block": 5337296
+    },
+    {
+      "n": 196,
+      "name": "create invoice many-63",
+      "tx": "0x6e37805af4cf01fc1f29cbf2fc23f58c7b8e7fd9138939ce1e2d40604debbbab",
+      "block": 5337298
+    },
+    {
+      "n": 197,
+      "name": "create invoice many-64",
+      "tx": "0x9afc3d4f5eb9ef67bd5f06f95ea47a914e3781879558ba0389b2407a0a607dc2",
+      "block": 5337300
+    },
+    {
+      "n": 198,
+      "name": "create invoice many-65",
+      "tx": "0xc8157ec80c680128ad7afaac1e7719aaa6c2ecfce39e274ae8a728087dbee9b8",
+      "block": 5337306
+    },
+    {
+      "n": 199,
+      "name": "create invoice many-66",
+      "tx": "0xbb0698c2c4744dc046ef134e4551595020fd8fc7903fa75df7d0eaa8af3b68a1",
+      "block": 5337308
+    },
+    {
+      "n": 200,
+      "name": "create invoice many-67",
+      "tx": "0x07c5dd7f7e87a8f830a3c72496239332a1739a6872f57d5e6921baecc8290046",
+      "block": 5337313
+    },
+    {
+      "n": 201,
+      "name": "create invoice many-68",
+      "tx": "0xfcd12d7d0ec1f3258a88e2721546f37be6f2c69e1457a7de64c50dc6920b125b",
+      "block": 5337315
+    },
+    {
+      "n": 202,
+      "name": "create invoice many-69",
+      "tx": "0x175b022f07c86a4df38e7fd7e2a2b37e42c807f86459884b3e08231f17e60306",
+      "block": 5337321
+    },
+    {
+      "n": 203,
+      "name": "create invoice many-70",
+      "tx": "0xba305857d9319f29f00c150ae9a6feea870f3b7020da2e415cccf118459ad102",
+      "block": 5337324
+    },
+    {
+      "n": 204,
+      "name": "create invoice many-71",
+      "tx": "0x03795bd00904d5e8c9488f8d0ef40ff4423ad6dabd550a1832a03c1ac85a1ada",
+      "block": 5337327
+    },
+    {
+      "n": 205,
+      "name": "create invoice many-72",
+      "tx": "0x0381d5696d46b93c5d452a1cc2bd13da62af7754865e286b93dbb2a02bf2e89d",
+      "block": 5337330
+    },
+    {
+      "n": 206,
+      "name": "create invoice many-73",
+      "tx": "0x62e2d2fda5519927e390fe43d070e47df664505dc5bda59a93550c8aaef64f09",
+      "block": 5337332
+    },
+    {
+      "n": 207,
+      "name": "create invoice many-74",
+      "tx": "0x6b4f388a33820cde199505ad82f8755145ad1d3ac033b994721abf1b032a9160",
+      "block": 5337336
+    },
+    {
+      "n": 208,
+      "name": "create invoice many-75",
+      "tx": "0x46e997880977c11721ae7b8a1addb1320068351d7b0654f721845bc1bfa0bb73",
+      "block": 5337339
+    },
+    {
+      "n": 209,
+      "name": "create invoice many-76",
+      "tx": "0x1b0ed2f306f5b257d23bc05a4731ecb7b051411e4f3172deda1c1a6bc65b7fc4",
+      "block": 5337343
+    },
+    {
+      "n": 210,
+      "name": "create invoice many-77",
+      "tx": "0x87199b5e6e0d5b5f7d737e9bf048561ced71b9575b594ba3945a5d6da202bba3",
+      "block": 5337348
+    },
+    {
+      "n": 211,
+      "name": "create invoice many-78",
+      "tx": "0x42509722eff043665be4ff889c9e1bd0f15e8a5545d84d60665e38a2de59e723",
+      "block": 5337351
+    },
+    {
+      "n": 212,
+      "name": "create invoice many-79",
+      "tx": "0x646e19ac8217f1d495c435f26b0288bf6ffa2f4e5e94baa66363e98fae9feebc",
+      "block": 5337356
+    },
+    {
+      "n": 213,
+      "name": "create invoice many-80",
+      "tx": "0x504f6eb5962df553d2598a782fa0aaf4cadb7d44fa4dff54d8148c1c16ceb285",
+      "block": 5337359
+    },
+    {
+      "n": 214,
+      "name": "create invoice many-81",
+      "tx": "0x59a4842dcbfa3e7c6809973c74a191e8be8c33a29f6db23100833c8e8f3d8b07",
+      "block": 5337364
+    },
+    {
+      "n": 215,
+      "name": "create invoice many-82",
+      "tx": "0xc5ed343a9569cfe960ac9b7264249b37783a82b52c19db6afb4973d47452c400",
+      "block": 5337367
+    },
+    {
+      "n": 216,
+      "name": "create invoice many-83",
+      "tx": "0xa398ca404bef7171151e5461722e5bd9a622be628800515e9a647a3e9cde6626",
+      "block": 5337370
+    },
+    {
+      "n": 217,
+      "name": "create invoice many-84",
+      "tx": "0x295f91729baf0ae673ce868626c7be56744dbb5a8b15f2b1074611912f307dfa",
+      "block": 5337372
+    },
+    {
+      "n": 218,
+      "name": "create invoice many-85",
+      "tx": "0x1edef78465f3a39a582d4e13e7b12aa5e84fb3f450ef9cfe260d745ec61226a9",
+      "block": 5337375
+    },
+    {
+      "n": 219,
+      "name": "create invoice many-86",
+      "tx": "0xbb4541fa4f56d8f1a2dfb07bc8478eb6bf07d5f490cdc522352ccaa8d064a329",
+      "block": 5337378
+    },
+    {
+      "n": 220,
+      "name": "create invoice many-87",
+      "tx": "0x7f8749bbd930c971dbb642f6fb65a01ee61f30c62a735656daeef9fa1d59897b",
+      "block": 5337380
+    },
+    {
+      "n": 221,
+      "name": "create invoice many-88",
+      "tx": "0xdbcb50eabee1508e55548a695357499dbe92f8e5108d4a686a5201fb3505f644",
+      "block": 5337386
+    },
+    {
+      "n": 222,
+      "name": "create invoice many-89",
+      "tx": "0x707753ee31e30f2526fcfa3b825834a47a474a22e46ad6093cb21933cbfc8f4d",
+      "block": 5337388
+    },
+    {
+      "n": 223,
+      "name": "create invoice many-90",
+      "tx": "0x5c3dd06671db3eeb55beebdab2a122586fd0d3d7265dd0cf413794d09871733a",
+      "block": 5337396
+    },
+    {
+      "n": 224,
+      "name": "create invoice many-91",
+      "tx": "0x38feb94d9eca40e62bc635fb8a8e3d4cae1258c842700edaa5bf67daa271a53a",
+      "block": 5337406
+    },
+    {
+      "n": 225,
+      "name": "create invoice many-92",
+      "tx": "0x5626c7f7da105cc167938953e7d97d11ff37315a062b39f3a4b94c0e36317b72",
+      "block": 5337414
+    },
+    {
+      "n": 226,
+      "name": "create invoice many-93",
+      "tx": "0x3c9ad1ea17bdbe6c12fbe75f10021387489e9121ce8c660a5b69947d03122bcf",
+      "block": 5337424
+    },
+    {
+      "n": 227,
+      "name": "create invoice many-94",
+      "tx": "0x9e8cf0408d06dc748f8868ef559e575b06e0838dff9074dcc8ba80fcfef8b38f",
+      "block": 5337426
+    },
+    {
+      "n": 228,
+      "name": "create invoice many-95",
+      "tx": "0xa22c20ebb1d2d672bf961ebbe69d82b7061ae1cd0d32d1bce2001a677efe95ef",
+      "block": 5337428
+    },
+    {
+      "n": 229,
+      "name": "create invoice many-96",
+      "tx": "0xea8680007269fe18adf816236cd4287c506460a494a44d3480d04ee25596b159",
+      "block": 5337430
+    },
+    {
+      "n": 230,
+      "name": "create invoice many-97",
+      "tx": "0x1bfa808693b7e79d643858a7a7f49818c432d03c89974dbe9ab47e01f17ffcad",
+      "block": 5337432
+    },
+    {
+      "n": 231,
+      "name": "create invoice many-98",
+      "tx": "0xa7728e9336944532239dba9241d456920ae3514e2a9e1d712d0a52602cfc8bdd",
+      "block": 5337437
+    },
+    {
+      "n": 232,
+      "name": "create invoice many-99",
+      "tx": "0xb065dcc0682d7990dce56e5615d954e66ba23aafc5deee2f74c0ee99410fea8c",
+      "block": 5337440
+    },
+    {
+      "n": 233,
+      "name": "create invoice many-100",
+      "tx": "0xe9b6c29adf5e04d27c036a5b2df65b6a405a200c7a926095ed127074ef43f63d",
+      "block": 5337444
+    },
+    {
+      "n": 234,
+      "name": "create invoice many-101",
+      "tx": "0xba5c20bd3d10c7c33d7502b8802b284e1c30ccf73ca0a2084902376041d72a48",
+      "block": 5337446
+    },
+    {
+      "n": 235,
+      "name": "create invoice many-102",
+      "tx": "0x30d7ce30578c8ddedd652440e2aa033c349374013dced2f5dafd958db2acf31e",
+      "block": 5337449
+    },
+    {
+      "n": 236,
+      "name": "create invoice many-103",
+      "tx": "0x49ae35761ffe4cbf5aacb103b85de09426aecd50191f50394410c219497d21bc",
+      "block": 5337454
+    },
+    {
+      "n": 237,
+      "name": "create invoice many-104",
+      "tx": "0x1a5d454b9cbf00b061a577139d92b56264fa90341cfc5fb1ab426aa3cc7b0cfb",
+      "block": 5337457
+    },
+    {
+      "n": 238,
+      "name": "create invoice many-105",
+      "tx": "0xdffc38f4313c0b3d03a0efd57c7d6df0b918b7c10263fce2f8e92fa51cef92bb",
+      "block": 5337461
+    },
+    {
+      "n": 239,
+      "name": "create invoice many-106",
+      "tx": "0xc59c95b4d7c3c8805b681c522a4504424f50e2b29afdd544f140cdbf3bc7168e",
+      "block": 5337463
+    },
+    {
+      "n": 240,
+      "name": "create invoice many-107",
+      "tx": "0xb95fe352cf8ad0db8bea5043e5edf3130ea4427ba6527f935af70b7bb53555b6",
+      "block": 5337469
+    },
+    {
+      "n": 241,
+      "name": "create invoice many-108",
+      "tx": "0x9924254c1008509dd7fa3c58dcca2d6e5467e3d4196c1412aae06878f68982ed",
+      "block": 5337473
+    },
+    {
+      "n": 242,
+      "name": "create invoice many-109",
+      "tx": "0x60c64a6b65973cdbcfa4d10be9e7c13cd0713750de912c79d82249d9c6a3bba2",
+      "block": 5337476
+    },
+    {
+      "n": 243,
+      "name": "create invoice many-110",
+      "tx": "0x24c15e668813fe772ef3ff3c40cdf009c66836cda32bc9ff50912fb50e5f4f72",
+      "block": 5337478
+    },
+    {
+      "n": 244,
+      "name": "create invoice many-111",
+      "tx": "0x33b574f6a591110c9f523016465bc9481977d95b3488df69c8ba847e9f26d244",
+      "block": 5337482
+    },
+    {
+      "n": 245,
+      "name": "create invoice many-112",
+      "tx": "0x346e4a4bd127954d3797ef7841f313c0b97e03b50b3b88497f46b1993ccb6298",
+      "block": 5337489
+    },
+    {
+      "n": 246,
+      "name": "create invoice many-113",
+      "tx": "0x18c988f2205379a16698b272bba36a354a3c8003fcdafc098b891b5913fb0672",
+      "block": 5337492
+    },
+    {
+      "n": 247,
+      "name": "create invoice many-114",
+      "tx": "0x7179de79595902114f768726cedab75254fced1d63eea84ce01f68c6ea129af9",
+      "block": 5337495
+    },
+    {
+      "n": 248,
+      "name": "create invoice many-115",
+      "tx": "0x1c060fce2743fb50b84119b1918b75d9d14cb1718f779d5ffc3dca08b6b25886",
+      "block": 5337503
+    },
+    {
+      "n": 249,
+      "name": "create invoice many-116",
+      "tx": "0x4ff2f3175c8fbe790da2f75b311c17d5835bb0a1e00b132a653372183172b859",
+      "block": 5337506
+    },
+    {
+      "n": 250,
+      "name": "create invoice many-117",
+      "tx": "0x077818a5c8183739c95df44cd90a971a5b7d7de3f24b2a8e747ae0b156705f45",
+      "block": 5337512
+    },
+    {
+      "n": 251,
+      "name": "create invoice many-118",
+      "tx": "0x96c44a5dd5c87b44ff8ad76cfb2824f897edae55a563db402b1ccbe1e455fb7c",
+      "block": 5337521
+    },
+    {
+      "n": 252,
+      "name": "create invoice many-119",
+      "tx": "0x9097ab635f59ab0347ffb5f26e93c8a8bac4fce308220a0bb9fc58ccdb8f8894",
+      "block": 5337523
+    },
+    {
+      "n": 253,
+      "name": "create invoice many-120",
+      "tx": "0x147b84814e964dbddceffe28e10957f8c95e1734653d648ff05c7e8b7f193491",
+      "block": 5337526
+    },
+    {
+      "n": 254,
+      "name": "create invoice many-121",
+      "tx": "0x090208b5e66cd3933aea035892c02f721b9b8465311bbf934432fa76775501f9",
+      "block": 5337532
+    },
+    {
+      "n": 255,
+      "name": "create invoice many-122",
+      "tx": "0x6a2ceebda0030d889bab11d73b4a5fd1aaf04424a5e72e1bbe992724f7a25ea6",
+      "block": 5337535
+    },
+    {
+      "n": 256,
+      "name": "create invoice many-123",
+      "tx": "0x7e08ce1d78380fdb017d474ceac17a46dcb3b90a16c48563bc70a1822d5f3e78",
+      "block": 5337540
+    },
+    {
+      "n": 257,
+      "name": "create invoice many-124",
+      "tx": "0xd779be044dc4214c1a9efa4331a277f62c8c14b045b0810dbca6a42c0aa14216",
+      "block": 5337543
+    },
+    {
+      "n": 258,
+      "name": "create invoice many-125",
+      "tx": "0x299e9f5e154cf5ba85bde6a30e65b8e81fd04d82ebf40f38fc36d911fb97aebb",
+      "block": 5337546
+    },
+    {
+      "n": 259,
+      "name": "create invoice many-126",
+      "tx": "0xac6c49ec06729149d51f4cced0af4d7b8ac831535e8be2d7c3d27f36314122a8",
+      "block": 5337551
+    },
+    {
+      "n": 260,
+      "name": "create invoice many-127",
+      "tx": "0x58b5139d80f3e952a4d8ee1836e56ff82840d707c44d19455ab72a78788109ec",
+      "block": 5337553
+    },
+    {
+      "n": 261,
+      "name": "create invoice many-128",
+      "tx": "0xdd340c1665429526b72b505fb07897f93933b65d3cf026d7e74e35f12ec2ebfc",
+      "block": 5337557
+    },
+    {
+      "n": 262,
+      "name": "create invoice net-a",
+      "tx": "0x6aea788a011a66c9088bb7d6ec62862abcbfec9c00d753ae54acaf4a23abd8a1",
+      "block": 5337565
+    },
+    {
+      "n": 263,
+      "name": "create invoice net-b",
+      "tx": "0xf2dba031ca95ab3297044fac1310c22a190c5db064e5609bcd9eb88d56279ff3",
+      "block": 5337571
+    },
+    {
+      "n": 264,
+      "name": "create invoice net-c",
+      "tx": "0xd2bf09834357792d36ec049e59010eb21e713b71a3e9322cca9b8810001dd8e6",
+      "block": 5337573
+    },
+    {
+      "n": 265,
+      "name": "pay one net4 member",
+      "tx": "0x6968adf9d837f5930fb314917745c0a23aa650d1b3c78a05685d3e9503059e15",
+      "block": 5337576
+    },
+    {
+      "n": 266,
+      "name": "create invoice net5-a",
+      "tx": "0x04f3d876259d53cd23c7b8b11193828dff8761a7f540ee8ab4b4a0acf5d1c4bc",
+      "block": 5337584
+    },
+    {
+      "n": 267,
+      "name": "create invoice net5-b",
+      "tx": "0x7e35a58909bd9cf0713114ced17945ace5330619161c1dc76e26adde03f6076b",
+      "block": 5337591
+    },
+    {
+      "n": 268,
+      "name": "create invoice net6-exp",
+      "tx": "0x68aa15923b6d3964ef018891bc330f52e14efe640ae7eba2c4dd70fbb1230298",
+      "block": 5337599
+    },
+    {
+      "n": 269,
+      "name": "create invoice net6-b",
+      "tx": "0xa3010aeef673cbd88649c0993deb4aa4569a19c42d2cd1c1d750ab575c21fbfd",
+      "block": 5337603
+    },
+    {
+      "n": 270,
+      "name": "create plan atk",
+      "tx": "0xd410fd27c9d0de18cad4710b801cb55cb9561a6e0ec215cb31e8ea842dff5683",
+      "block": 5337632
+    },
+    {
+      "n": 271,
+      "name": "subscribe atk",
+      "tx": "0x35fcf9e056bc7fc00161ed0e8fa5a001cb27ed08b256104a528ba66bc29ad230",
+      "block": 5337667
+    },
+    {
+      "n": 272,
+      "name": "collect period 1",
+      "tx": "0x632caddb428d31eae628d3a4935f2ba0dbfb8c1ebb0925addb899c7d0c31ce4c",
+      "block": 5337669
+    },
+    {
+      "n": 273,
+      "name": "collect period 2 (completes)",
+      "tx": "0xe0f866d5196f7f07dd2772a5823fd6db27419d84b3b8a453802084a9f996e701",
+      "block": 5337716
+    },
+    {
+      "n": 274,
+      "name": "subscribe atk 2",
+      "tx": "0x22c2e6a71f9641bddae148618f2f173db9ed2908ba50c3185cf60a5dca8df01c",
+      "block": 5337727
+    },
+    {
+      "n": 275,
+      "name": "cancel sub 2",
+      "tx": "0xb3b414f73e0ac5d092458f14c59f8d6aadc15958026ea9fb8fb24301d985c90c",
+      "block": 5337731
+    },
+    {
+      "n": 276,
+      "name": "subscribe atk 3",
+      "tx": "0x770c6e200c61b3e931092012015eba417f49c8b945c95a813706b852317f8872",
+      "block": 5337742
+    },
+    {
+      "n": 277,
+      "name": "deactivate plan",
+      "tx": "0xef211a7cfe08ae26007d25fab7ac63225e7ad406f864fee5a0857ccf0c416c7d",
+      "block": 5337746
+    },
+    {
+      "n": 278,
+      "name": "create plan atk 2",
+      "tx": "0x70e43dd218818910017b49cf62369df5e70812e18b94a94c3f19bce0e447150b",
+      "block": 5337755
+    },
+    {
+      "n": 279,
+      "name": "partyB approve exact",
+      "tx": "0xd835658d3c6a6cd11d7b25e1fc808bad3c040d5013e1f472103440ff1604abca",
+      "block": 5337757
+    },
+    {
+      "n": 280,
+      "name": "subscribe atk 4",
+      "tx": "0x2d89658205c1b6cd6e0c3ce89a450726e7fe2de868bc040cab2f80f35f924dc5",
+      "block": 5337763
+    },
+    {
+      "n": 281,
+      "name": "collect atk4 p1",
+      "tx": "0x7bd5668d0c89a90f1c88dbeadd67fa2a9cc31244d0811db7bdcb50ebcc40c568",
+      "block": 5337770
+    },
+    {
+      "n": 282,
+      "name": "set auto limit 2000 (subs)",
+      "tx": "0xfd679ef38545ffc0463650e62fc65c09a417f9379adb19909f7cf00a8904f0c1",
+      "block": 5337807
+    },
+    {
+      "n": 283,
+      "name": "create plan atk 3",
+      "tx": "0xaed588f610425a9ca965b2a676a286e6f7e2372f2a444614d00746be853b402b",
+      "block": 5337813
+    },
+    {
+      "n": 284,
+      "name": "agent subscribes",
+      "tx": "0x3be987213faf25a4a5a2406502007f41fe5edd00f88a35ea1d7df7d110505f62",
+      "block": 5337817
+    },
+    {
+      "n": 285,
+      "name": "raise auto limit",
+      "tx": "0x49e2c034c7ef9ff90bc11a64df9ccd8121b92972727c56ae0a35614117c225cf",
+      "block": 5337825
+    },
+    {
+      "n": 286,
+      "name": "agent collect ok",
+      "tx": "0x9fdc204c4b2fb807ba27015296db07ae3a3ef402ec90ef89e1ef2235b86fc032",
+      "block": 5337827
+    },
+    {
+      "n": 287,
+      "name": "revoke agent (subs)",
+      "tx": "0x11b643f75e91a7ea6b2b9984b7462c33582e62d9494d4f77dd39ba4e72a9da5d",
+      "block": 5337829
+    },
+    {
+      "n": 288,
+      "name": "re-register agent 4",
+      "tx": "0x000d7e4258390ef4353e653d23d10743aa1d78b07fd27da96ea2aabb33e77f11",
+      "block": 5337843
+    },
+    {
+      "n": 289,
+      "name": "create plan atk 4 (big)",
+      "tx": "0x600765321a683540b49146629b256387d62a4b3310dddb29b9b00a9384f5ea67",
+      "block": 5337847
+    },
+    {
+      "n": 290,
+      "name": "agent subscribes above-limit plan (no money moves)",
+      "tx": "0x6fbc511ea68a40cad769f14f1002b06fb96463087d2ff0de7d94d4a34cf756ef",
+      "block": 5337850
+    },
+    {
+      "n": 291,
+      "name": "partyC approve big",
+      "tx": "0x7ae917835a837b97edf0247fd7ef0d21ee7d52828d55c41c5eff6cbd324671e5",
+      "block": 5337859
+    },
+    {
+      "n": 292,
+      "name": "partyC subscribes big plan",
+      "tx": "0x23034f8780940c30559cf4f32443397008185538b84fb795c6855f800a8165b7",
+      "block": 5337863
+    },
+    {
+      "n": 293,
+      "name": "create invoice attest-1",
+      "tx": "0xb62d8be15e55cb9145b7305be3758b6899b64233872963c4f724d7cc898867c4",
+      "block": 5337875
+    },
+    {
+      "n": 294,
+      "name": "anchor attestation",
+      "tx": "0xdc596d654f145dff8e9b9cc5ea1d9fdee489e09ee60217ce1c3786955203b1a6",
+      "block": 5337879
+    },
+    {
+      "n": 295,
+      "name": "create invoice attest-2",
+      "tx": "0x8c9cf338ace2095c7b1475a040cfceea40688919aa6dd0d3e605803e3544702f",
+      "block": 5337885
+    },
+    {
+      "n": 296,
+      "name": "create invoice ctrl-pay-0",
+      "tx": "0x5dee8f0e1fc1c032d7aee1663997b2c3b6b8b32e38f3f59f919e26006fbf546e",
+      "block": 5337930
+    },
+    {
+      "n": 297,
+      "name": "control pay 0",
+      "tx": "0x9d2732022c5bab058f3d5cfbf479de3692a100e2e1d00bcbd8330b45b926fc35",
+      "block": 5337934
+    },
+    {
+      "n": 298,
+      "name": "create invoice ctrl-pay-1",
+      "tx": "0x61eb7fc755484c1c3abe2e75aa6988c2a97bfdc334c75ea85df8c1822ee41507",
+      "block": 5337938
+    },
+    {
+      "n": 299,
+      "name": "control pay 1",
+      "tx": "0xf50ca972beb4664dfb05866edb8a73a8888f2d03b1e783183fa54bffcb0a10ff",
+      "block": 5337940
+    },
+    {
+      "n": 300,
+      "name": "create invoice ctrl-pay-2",
+      "tx": "0x58c98dc8c8ba509d54bfdd14325cb26d41b489cf615501954f6412db67f1ca69",
+      "block": 5337943
+    },
+    {
+      "n": 301,
+      "name": "control pay 2",
+      "tx": "0xc4a493ab4be00f7762f88a032db2aa7f9d74613c58b71778e69133da1c18e61c",
+      "block": 5337948
+    },
+    {
+      "n": 302,
+      "name": "create invoice ctrl-pay-3",
+      "tx": "0xde9e215e53be3e833fff656e366898e85fe6ef3ab4460ca54ea358db05b754a9",
+      "block": 5337951
+    },
+    {
+      "n": 303,
+      "name": "control pay 3",
+      "tx": "0xd639674fe64706bb9e35d6cc2f0a71cb34986e5307be96dd91aa18f0f1051cc2",
+      "block": 5337957
+    },
+    {
+      "n": 304,
+      "name": "create invoice ctrl-pay-4",
+      "tx": "0x7584463b8edcba33dcfc89fd71373eea30fca2a33630e467258963fc42554c12",
+      "block": 5337960
+    },
+    {
+      "n": 305,
+      "name": "control pay 4",
+      "tx": "0x0defd70ffe7d7da86267e14bcaf5ac79f6dd2dadb40848ca7d3a55864ce5f0db",
+      "block": 5337962
+    },
+    {
+      "n": 306,
+      "name": "create invoice ctrl-pay-5",
+      "tx": "0xf98bfd4e4949f8ac8c02edd555752367c3a47c7c66a1294b88bf851cff89619e",
+      "block": 5337965
+    },
+    {
+      "n": 307,
+      "name": "control pay 5",
+      "tx": "0xc4cdb9c814313637a974b9fc2c354075ebcf4ffad6e4b20516783026942a39ce",
+      "block": 5337967
+    },
+    {
+      "n": 308,
+      "name": "create invoice ctrl-agent-0",
+      "tx": "0x8c48e064f927c92428000f0af5f7ca72b6630f7b23ce3df4d3cfe4232ed8428e",
+      "block": 5337969
+    },
+    {
+      "n": 309,
+      "name": "control agent pay 0",
+      "tx": "0xa916cbebcbfee452449e6bd912050283b93d64be6f0f715923ad19b69307b9e1",
+      "block": 5337971
+    },
+    {
+      "n": 310,
+      "name": "create invoice ctrl-agent-1",
+      "tx": "0x36945bf1cacb9566dd8798535844d2671852ce877332de9e81bc750df5a19418",
+      "block": 5337976
+    },
+    {
+      "n": 311,
+      "name": "control agent pay 1",
+      "tx": "0x83ba6b422b160eaa28b2ee1f8c6e46b011e201e648728abe501aefb1774f3620",
+      "block": 5337980
+    },
+    {
+      "n": 312,
+      "name": "create invoice ctrl-agent-2",
+      "tx": "0xf4e5c034529f1d48f317ff0d6c266718ef2e37d99957c4c9ec309aaeed506045",
+      "block": 5337986
+    },
+    {
+      "n": 313,
+      "name": "control agent pay 2",
+      "tx": "0xf84b0fddfc41903a5d5bf482821100cf7888a4b6e9fdb4c6bbca7d7b3a1b4b2d",
+      "block": 5337989
+    },
+    {
+      "n": 314,
+      "name": "create invoice ctrl-agent-3",
+      "tx": "0x4b21153ac2118162ccdb95beb54814d164b7e4278048678adfabfd07e6915d44",
+      "block": 5337995
+    },
+    {
+      "n": 315,
+      "name": "control agent pay 3",
+      "tx": "0xde0d22de5a101f33bf16d349b60ff50a996ec759b0cf89236804f74af526182b",
+      "block": 5337999
+    },
+    {
+      "n": 316,
+      "name": "create invoice ctrl-batch-0",
+      "tx": "0xbddd24de67473452a07475552b05424f93b381420b53b9b386f5e4ac49f08dc7",
+      "block": 5338002
+    },
+    {
+      "n": 317,
+      "name": "create invoice ctrl-batch-1",
+      "tx": "0x5625d4cdc4c62e67bfb9ca01dc45871557007e3410411900a4174cc8a447399b",
+      "block": 5338005
+    },
+    {
+      "n": 318,
+      "name": "create invoice ctrl-batch-2",
+      "tx": "0x35ac8bcedd9fbe099df940aa5a574a478770608bff6f73a3385792137c4775c3",
+      "block": 5338010
+    },
+    {
+      "n": 319,
+      "name": "create invoice ctrl-batch-3",
+      "tx": "0xf02df0ec7d63c3b401ba4fc94af4df9d2194b7e586de85a02caf44739869d4f7",
+      "block": 5338016
+    },
+    {
+      "n": 320,
+      "name": "control payBatch",
+      "tx": "0x3bc6955cb284a52f7bdc3273c949b41fc6ab897b2ccf568fe9e34a21e99a885b",
+      "block": 5338021
+    },
+    {
+      "n": 321,
+      "name": "create invoice net-a",
+      "tx": "0xb19e7566bf4d336d0250b5b728b4e1b29acb46bd74dd0682f9876827377a33d1",
+      "block": 5338027
+    },
+    {
+      "n": 322,
+      "name": "create invoice net-b",
+      "tx": "0xd67d83c42d8396b995b4b66db2a61610dd357c1600291d6128e12510d394e24c",
+      "block": 5338031
+    },
+    {
+      "n": 323,
+      "name": "create invoice net-c",
+      "tx": "0x438e943e3c7a2ad85763da529b6f56008294570f1f089caea308cdafaef6419c",
+      "block": 5338035
+    },
+    {
+      "n": 324,
+      "name": "control settle cycle",
+      "tx": "0x25576b4731fe90fd36501ee4d64dc3dea24d0e4c5a8c1b965aa4220fc0a2c6d6",
+      "block": 5338038
+    }
+  ],
+  "startedAt": "2026-12-10T04:55:57.293Z",
+  "totals": {
+    "attacks": 215,
+    "attacksRefused": 215,
+    "genuine": 324,
+    "contractBalance": "0"
+  },
+  "finishedAt": "2026-12-10T06:23:44.543Z"
+}
