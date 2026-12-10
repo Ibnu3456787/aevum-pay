@@ -573,6 +573,38 @@ on-chain (`fileTxsMissingOnChain: []`); contract tUSD8 balance 0.
 settlements** (V2: 903/129, §G; V3 epoch: 12,288/96, §H; V4 epoch:
 8,192/64) — all re-verifiable from `NetSettled` events, all non-custodial.
 
+### Epoch-2 addendum (10–11 Dec 2026)
+
+A second, larger V4 netting epoch ran 10 Dec ~07:52 WIB → 11 Dec
+03:15 WIB against the same AevumPayV4 contract (no redeploy): two
+disjoint 10-actor groups, 128 invoices per settlement (the
+contract's `MAX_NET_SET`), every settlement simulated before
+broadcast and verified from its `NetSettled` event + `isPaid`
+spot-check + custody-zero check.
+
+- **Epoch-2: 558,720 payments settled in 4,365 settlements**
+  (g0: 2,152 sets / 275,456; g1: 2,213 sets / 283,264).
+  Gross 1,117,438,953 units (1,117.439 tUSD8) → netMoved
+  19,231,521 units (19.232 tUSD8): **98.28% of value never moved**.
+- Blocks 5,324,749 → 5,362,335. Sample txs: first
+  `0x03930425b0b2006f7919db71d1512beebeb8288aa48c65c435bdeb371417bba9`,
+  last `0xa78f1bad0ca5a3c9754222ed4757ca6bd01271cf703a185b4effd395fa70f746`.
+  Per-set receipts: `tools/v4-epoch2-g0-results.json`,
+  `tools/v4-epoch2-g1-results.json`.
+- **Independent verification** (`examples/v4-verify-epoch2.mjs`,
+  re-reads every `NetSettled` event from chain, blocks
+  5,324,600 → 5,362,335): chain window 4,370 settlements /
+  558,733 payments; epoch-2 files 4,365 / 558,720 — the
+  5-settlement / 13-payment difference is foreign small
+  settlements from `0x66dc9149…` in the same window (§J campaign
+  activity), not epoch-2 sets. Every epoch-2 tx present on-chain,
+  per-tx mismatches 0, contract tUSD8 balance 0, sampled
+  invoices Paid 18/18.
+
+**Combined live netting (V2 + V3 + V4 + epoch-2): 580,103 payments
+netted in 4,654 settlements** — all re-verifiable from
+`NetSettled` events, all non-custodial.
+
 ## §J — V4 live attack campaign (10 Dec 2026): 215/215 attacks refused on-chain
 
 Script: `examples/v4-attack-campaign.mjs`; record: `tools/v4-attack-results.json`.

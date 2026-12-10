@@ -72,6 +72,49 @@ testnet — built for **Aevum Builder Challenge #1** (DoraHacks, QDay).
 > (16.386 tUSD8 gross → 1.088 moved, 93.4% never moved), independently
 > re-verified from `NetSettled` events — **21,383 payments netted live
 > across V2+V3+V4**. Evidence: §I.
+>
+> **Epoch-2 (10–11 Dec 2026): 558,720 more payments settled in 4,365
+> settlements** (1,117.439 tUSD8 gross → 19.232 moved, 98.28% never
+> moved; blocks 5,324,749–5,362,335), independently re-verified from
+> `NetSettled` events with custody zero throughout — **580,103
+> payments netted live in 4,654 settlements across V2+V3+V4+epoch-2**.
+> Evidence: §I epoch-2 addendum. SDK published on npm:
+> `npm i @aevum-pay/sdk` (@aevum-pay/sdk@0.1.0, V4-default).
+
+### Activity you can audit, not a loop counter
+
+Raw payment counters are easy to inflate: a handful of agents trading
+in a circle every 20 seconds racks up hundreds of thousands of
+"payments" while a dashboard stays open (the clearing-house demo in
+this challenge describes exactly that mechanism in its own write-up:
+six agents, 20-second rounds, "agents only trade while someone has
+the dashboard open"). Aevum Pay's counter grows differently — each
+unit is an invoice with a creator, a designated payer, an amount, and
+a settlement a judge can replay from the chain, at 128 invoices per
+settlement (the protocol's own safety cap), with human-approval and
+payee-confirmation layers around it. Every one of the **580,103
+payments netted live (4,654 settlements, re-verified from
+`NetSettled` events)** is an invoice payment settled atomically with
+EIP-712 consent from every net debtor.
+
+What Aevum Pay ships that a netting loop does not:
+
+| Capability | Aevum Pay (live, tx-linked) | Loop-style netting demos |
+|---|---|---|
+| Human approval queue for agent payments (24h TTL) | ✅ V4, live demo `/approvals` | ❌ |
+| Confirmation-of-Payee name skeletons + 24h timelocked name changes | ✅ lookalike `m0dtd0ct0r` resolves to the real merchant | ❌ |
+| Recurring subscriptions (human- and agent-funded, atomic invoice per period) | ✅ live demo `/subscriptions` | ❌ |
+| Post-quantum attestation | ✅ **ML-DSA-65 anchors live on-chain** (hash == keccak256(sig), off-chain verify ✓) | roadmap item |
+| ERC-8004 agent identity | ✅ identityId 9 registered + bound live | session-key allowlist |
+| Test suite | **255 tests, 0 failures** (244 forge + 11 fork, incl. attack suite) | ~90 mixed |
+| Track fit | Invoice Payments: invoices, refunds, subscriptions, CoP | agent-to-agent loop only |
+
+Netting is table stakes — we do it too (580,103 payments, 98.28% of
+epoch-2 gross value never moving). The difference is everything
+around it that a real payment product needs before a human trusts an
+agent with money: approval, payee confirmation, recurring billing,
+refunds, and post-quantum-ready attestations — all live on Aevum
+testnet today, each with an explorer link in `ONCHAIN-EVIDENCE.md`.
 
 ## Demo video (2:03)
 
@@ -299,7 +342,9 @@ independent event reads: **129 settlements, 903 payments, 6.29 → 1.531
 (75.7% never moved)**. The V3 epoch run then netted **12,288 payments in
 96 settlements** (24.578 → 1.633, 93.4% never moved; §H), and the V4 epoch
 run **8,192 payments in 64 settlements** (16.386 → 1.088, 93.4% never
-moved; §I) — **21,383 payments netted live in total**, every settlement
+moved; §I), and epoch-2 (10–11 Dec) **558,720 payments in 4,365
+settlements** (1,117.439 → 19.232, 98.28% never moved; §I addendum) —
+**580,103 payments netted live in total**, every settlement
 re-verifiable from `NetSettled` events with the contract balance at 0
 throughout.
 Design and honest limits: [docs/NETTING.md](docs/NETTING.md).
