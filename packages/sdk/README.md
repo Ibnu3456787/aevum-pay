@@ -21,14 +21,6 @@ npm install @aevum-pay/sdk viem
 
 `viem` (^2.57.0) is a peer dependency. Node ≥ 18.
 
-> **Pre-publish:** until the npm release lands, install from git — the package builds itself via its `prepare` script:
->
-> ```bash
-> pnpm add "git+https://github.com/<owner>/aevum-pay.git#path:packages/sdk" viem
-> ```
->
-> Inside this monorepo it is a workspace package: add `"@aevum-pay/sdk": "workspace:*"`. The `examples/` folder links it with a `file:` dependency.
-
 ## Quickstart — merchant + buyer
 
 ```ts
@@ -111,7 +103,7 @@ Prefer to drive it manually? `signNetConsent`, `collectNetConsents` and `settleN
 | `publicClient` | built from `rpcUrl` | Pre-built viem public client. |
 | `rpcUrl` | `https://rpc-test.qday.info` | RPC endpoint. |
 | `chain` | `aevumTestnet` (44005) | Chain definition. |
-| `address` | AevumPayV2 testnet deployment | AevumPay contract address. |
+| `address` | AevumPayV4 testnet deployment | AevumPay contract address. |
 | `tokenAddress` | tUSD8 | Token address. |
 | `gasPrice` | `2_000_000n` wei | Legacy gas price (works on Aevum testnet). |
 | `gasMultiplier` | `2n` | Multiplier on `eth_estimateGas` before flooring. |
@@ -184,6 +176,9 @@ Prefer to drive it manually? `signNetConsent`, `collectNetConsents` and `settleN
 | RPC | `https://rpc-test.qday.info` |
 | Explorer | https://explorer-test.qday.info |
 | AevumPayV2 | `0xea545EB6131951670C311D16B4E08BEf52D86575` |
+| AevumPayV4 (SDK default) | `0x54f2eef29193f2d0d084e02961ca350fcd96a6a2` |
+| AevumSubscriptions | `0x0b28340fb62882cd0724620d4440d20ed2e18ea7` |
+| ERC-8004 identity | agent identityId **9** |
 | tUSD8 | `0x456569838f1d43009A91ebA4263147Afd7233483` (6 decimals) |
 | Faucets | https://faucet.qday.info/en · QDay Discord `/faucet` |
 
@@ -202,7 +197,7 @@ node netting-example.mjs    # 4 parties, 6 invoices, gross 0.017 → 0.004 moves
 
 ## Contract versions
 
-The SDK targets **AevumPayV2** (`AEVUM_PAY_ABI_VERSION = 2`). All ABIs live in one module (`src/abi.ts`, generated from the Foundry artifact by `scripts/gen-abi.mjs`); a future V3 drops in by regenerating that module and re-pointing the `aevumPayAbi` / `AEVUM_PAY_ADDRESS` aliases — the client surface stays the same shape.
+The SDK ships all contract generations. The default client targets **AevumPayV4** — human approval queue (24h TTL), confirmation-of-payee name skeletons with timelock, atomic subscriptions via **AevumSubscriptions**, bound to the project's ERC-8004 agent identity (identityId 9), plus the whole V3 surface (batch creation, netting, sub-agent delegation, guardian kill-switch). V2/V3 remain selectable by constructing the client with `{ address: AEVUM_PAY_V2_ADDRESS }` / `{ version: 3 }`; V4-only methods revert with a clear error on an older client. All ABIs live in one module (`src/abi.ts`, generated from the Foundry artifact by `scripts/gen-abi.mjs`); a future version drops in by regenerating that module and re-pointing the `AEVUM_PAY_ADDRESS` alias — the client surface stays the same shape.
 
 ## License
 
